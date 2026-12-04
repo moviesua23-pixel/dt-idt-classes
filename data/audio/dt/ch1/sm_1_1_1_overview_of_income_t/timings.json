@@ -2,8 +2,8 @@
   {
     "slide_idx": 1,
     "start_ms": 0,
-    "end_ms": 3000,
-    "duration_ms": 3000,
+    "end_ms": 18880,
+    "duration_ms": 18880,
     "cues": [
       {
         "part": 1,
@@ -11,19 +11,23 @@
         "label": "Overview of Income Tax Law in India",
         "file_slug": "slide1_01_heading",
         "text": "Welcome to Direct Tax! Today nammal start cheyyunnat Indian Income Tax Law-nte ultimate Constitutional basis aanu. India-yil tax levy cheyyan ulla complete legal framework and authority namma Constitution nannayi define cheythittund.",
-        "duration_ms": 3000,
+        "drive_file_id": "1mPkdELSw75yGliDwT-j-FJW5Xx9XVMER",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1mPkdELSw75yGliDwT-j-FJW5Xx9XVMER",
+        "file_name": "slide1_01_heading.mp3",
+        "audio_file": "dt/ch1/q1/slide1_01_heading.mp3",
+        "duration_ms": 18880,
         "slide_rel_start_ms": 0,
-        "slide_rel_end_ms": 3000,
+        "slide_rel_end_ms": 18880,
         "global_start_ms": 0,
-        "global_end_ms": 3000
+        "global_end_ms": 18880
       }
     ]
   },
   {
     "slide_idx": 2,
-    "start_ms": 3780,
-    "end_ms": 6780,
-    "duration_ms": 3000,
+    "start_ms": 19660,
+    "end_ms": 43660,
+    "duration_ms": 24000,
     "cues": [
       {
         "part": 1,
@@ -31,19 +35,23 @@
         "label": "Article 265 - Authority of Law",
         "file_slug": "slide2_01_para",
         "text": "First and most important mandate is Article 265. Government-nnu simple executive order vazhi tax levy cheyyan aavilla. Article 265 strictly specifies that no tax can be levied or collected except by authority of law. A proper enactment by Parliament or State Legislature is mandatory.",
-        "duration_ms": 3000,
+        "duration_ms": 24000,
         "slide_rel_start_ms": 0,
-        "slide_rel_end_ms": 3000,
-        "global_start_ms": 3780,
-        "global_end_ms": 6780
+        "slide_rel_end_ms": 24000,
+        "global_start_ms": 19660,
+        "global_end_ms": 43660,
+        "drive_file_id": "1EF7LGzs_aZyX_ME-LCWgy6Du8OIcPA2C",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1EF7LGzs_aZyX_ME-LCWgy6Du8OIcPA2C",
+        "file_name": "slide2_01_para.mp3",
+        "audio_file": "dt/ch1/q1/slide2_01_para.mp3"
       }
     ]
   },
   {
     "slide_idx": 3,
-    "start_ms": 7560,
-    "end_ms": 10560,
-    "duration_ms": 3000,
+    "start_ms": 44440,
+    "end_ms": 71240,
+    "duration_ms": 26800,
     "cues": [
       {
         "part": 1,
@@ -51,19 +59,23 @@
         "label": "Element 1",
         "file_slug": "slide3_01_element1",
         "text": "Article 246 read with Seventh Schedule clear-aayi power divide cheyyunnu. Legislative power three lists vazhiyannu distribute cheythirikkunnat: List I Union List with exclusive power to Parliament, List II State List with exclusive power to State Legislatures, and List III Concurrent List where both Parliament and State Legislatures have joint power.",
-        "duration_ms": 3000,
+        "duration_ms": 26800,
         "slide_rel_start_ms": 0,
-        "slide_rel_end_ms": 3000,
-        "global_start_ms": 7560,
-        "global_end_ms": 10560
+        "slide_rel_end_ms": 26800,
+        "global_start_ms": 44440,
+        "global_end_ms": 71240,
+        "drive_file_id": "1ka5gJuvUYTMVMIBYMdXQ5XYVCVMqSWZx",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1ka5gJuvUYTMVMIBYMdXQ5XYVCVMqSWZx",
+        "file_name": "slide3_01_element1.mp3",
+        "audio_file": "dt/ch1/q1/slide3_01_element1.mp3"
       }
     ]
   },
   {
     "slide_idx": 4,
-    "start_ms": 11340,
-    "end_ms": 14340,
-    "duration_ms": 3000,
+    "start_ms": 72020,
+    "end_ms": 97340,
+    "duration_ms": 25320,
     "cues": [
       {
         "part": 1,
@@ -71,19 +83,23 @@
         "label": "Entry 82 of Union List (List I",
         "file_slug": "slide4_01_proviso",
         "text": "Now, Central Income Tax-nte exact source aathaanu? Entry 82 of List I in the Seventh Schedule empowers Parliament to levy taxes on income. However, zero out that exception: agricultural income is specifically excluded from Entry 82. Parliament-nnu agricultural income-mel tax levy cheyyan authority illaa.",
-        "duration_ms": 3000,
+        "duration_ms": 25320,
         "slide_rel_start_ms": 0,
-        "slide_rel_end_ms": 3000,
-        "global_start_ms": 11340,
-        "global_end_ms": 14340
+        "slide_rel_end_ms": 25320,
+        "global_start_ms": 72020,
+        "global_end_ms": 97340,
+        "drive_file_id": "1INPsr3_3mBlvi2Sh3Dl6GPR3CKOaUlCv",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1INPsr3_3mBlvi2Sh3Dl6GPR3CKOaUlCv",
+        "file_name": "slide4_01_proviso.mp3",
+        "audio_file": "dt/ch1/q1/slide4_01_proviso.mp3"
       }
     ]
   },
   {
     "slide_idx": 5,
-    "start_ms": 15120,
-    "end_ms": 18120,
-    "duration_ms": 3000,
+    "start_ms": 98120,
+    "end_ms": 121200,
+    "duration_ms": 23080,
     "cues": [
       {
         "part": 1,
@@ -91,11 +107,15 @@
         "label": "Scope of Parliament's Power under Entry 82",
         "file_slug": "slide5_01_trap",
         "text": "Exam point of view-yil itra strictly mind-il vekkuka: Parliament can levy tax on income, but strictly excluding agricultural income. Entry 82-nte language precisely 'taxes on income other than agricultural income' ennaanu. So state list powers don't overlap with Central Direct Tax provisions.",
-        "duration_ms": 3000,
+        "duration_ms": 23080,
         "slide_rel_start_ms": 0,
-        "slide_rel_end_ms": 3000,
-        "global_start_ms": 15120,
-        "global_end_ms": 18120
+        "slide_rel_end_ms": 23080,
+        "global_start_ms": 98120,
+        "global_end_ms": 121200,
+        "drive_file_id": "12FVU2D6_btLUxBoFGBYNaeBBiDAQQe0q",
+        "stream_url": "https://drive.google.com/uc?export=download&id=12FVU2D6_btLUxBoFGBYNaeBBiDAQQe0q",
+        "file_name": "slide5_01_trap.mp3",
+        "audio_file": "dt/ch1/q1/slide5_01_trap.mp3"
       }
     ]
   }
