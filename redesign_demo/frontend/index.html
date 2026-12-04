@@ -4072,7 +4072,7 @@ function buildModelFromPipeline(data) {
     const sp = availableScreenplays[spKey] || availableScreenplays[`q${qNum}`] || p?.screenplay || q.screenplay || null;
     
     let prompt = (q.presentation_prompt || p?.presentation_prompt || "").trim();
-    const isKinetic = prompt.length > 0 && !prompt.startsWith("{") && !prompt.startsWith("[") && (prompt.includes("SLIDE") || prompt.includes("shape (") || prompt.includes("DIALOGUE:"));
+    const isKinetic = prompt.length > 0 && !prompt.startsWith("{") && !prompt.startsWith("[") && (prompt.includes("SLIDE") || prompt.includes("shape (") || prompt.includes("layout (") || prompt.includes("DIALOGUE:"));
     if (!isKinetic) {
       prompt = synthesizeKineticPrompt(q, p, sp);
     }
@@ -4109,7 +4109,7 @@ function buildModelFromPipeline(data) {
     const sp = availableScreenplays[spKey] || availableScreenplays[`q${qNum}`] || p.screenplay || matchingQ?.screenplay || null;
 
     let prompt = (p.presentation_prompt || matchingQ?.presentation_prompt || "").trim();
-    const isKinetic = prompt.length > 0 && !prompt.startsWith("{") && !prompt.startsWith("[") && (prompt.includes("SLIDE") || prompt.includes("shape (") || prompt.includes("DIALOGUE:"));
+    const isKinetic = prompt.length > 0 && !prompt.startsWith("{") && !prompt.startsWith("[") && (prompt.includes("SLIDE") || prompt.includes("shape (") || prompt.includes("layout (") || prompt.includes("DIALOGUE:"));
     if (!isKinetic) {
       prompt = synthesizeKineticPrompt(matchingQ || { title: p.topic_title, secs: p.statutory_sections }, p, sp);
     }
@@ -5565,7 +5565,7 @@ function renderTheaterModalHtml(q, p){
   const mm = getMindMapForQuestion(q, p);
   const badgeTitle = mm && mm.root ? `${mm.root.badge} · ${mm.doctrine}` : p.doctrine;
   let rawPrompt = (p.presentation_prompt || q.presentation_prompt || "").trim();
-  const isKineticText = rawPrompt.length > 0 && !rawPrompt.startsWith("{") && !rawPrompt.startsWith("[") && (rawPrompt.includes("SLIDE") || rawPrompt.includes("shape (") || rawPrompt.includes("DIALOGUE:"));
+  const isKineticText = rawPrompt.length > 0 && !rawPrompt.startsWith("{") && !rawPrompt.startsWith("[") && (rawPrompt.includes("SLIDE") || rawPrompt.includes("shape (") || rawPrompt.includes("layout (") || rawPrompt.includes("DIALOGUE:"));
   if (!isKineticText) {
     const sp = getScreenplayForQuestion(q, p);
     rawPrompt = synthesizeKineticPrompt(q, p, sp);
@@ -5589,6 +5589,7 @@ function renderTheaterModalHtml(q, p){
         <div class="vtheater-mode-tabs" style="display:inline-flex; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); padding:3px; border-radius:10px; gap:4px;">
           <button id="tab-btn-kinetic" class="btn-theater-tab active" onclick="window.switchTheaterMode('kinetic')">🎬 Kinetic Presentation</button>
           <button id="tab-btn-mindmap" class="btn-theater-tab" onclick="window.switchTheaterMode('mindmap')">🌳 Statutory Tree</button>
+          <button id="tab-btn-prompt" class="btn-theater-tab" onclick="window.switchTheaterMode('prompt')">📝 Col G Prompt</button>
         </div>
       </div>
 
@@ -5612,6 +5613,21 @@ function renderTheaterModalHtml(q, p){
       <!-- 2. Mindmap View -->
       <div class="ppt-mindmap-view" id="ppt-mindmap-view" style="display:none;">
         ${renderMindMapCanvasHtml(mm, q, p)}
+      </div>
+
+      <!-- 3. Col G Prompt View & Live Editor -->
+      <div id="theater-prompt-view" style="display:none; width:100%; height:100%; max-width:1120px; margin:0 auto; padding:24px; flex-direction:column; gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; color:#e2e8f0;">
+          <div>
+            <strong style="font-size:1rem;">📝 Kinetic Presentation Prompt (Google Sheet Col G)</strong>
+            <div style="font-size:0.78rem; color:#94a3b8;">Edit or copy the prompt below, then click <b>Run on Stage</b> to preview immediately.</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('theater-prompt-editor').value)" style="background:#334155; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer;">📋 Copy Prompt</button>
+            <button type="button" onclick="window.runTheaterEditedPrompt()" style="background:#2563eb; color:#fff; border:none; border-radius:8px; padding:8px 16px; font-weight:700; cursor:pointer;">▶ Run on Stage</button>
+          </div>
+        </div>
+        <textarea id="theater-prompt-editor" style="flex:1; width:100%; min-height:420px; padding:14px; border-radius:12px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-family:'JetBrains Mono',monospace; font-size:0.84rem; line-height:1.55; resize:none;">${esc(rawPrompt)}</textarea>
       </div>
     </div>
 
@@ -7243,7 +7259,7 @@ function makePlayer(p, q){
   if (!text || typeof text !== "string") return false;
   const trimmed = text.trim();
   if (trimmed.startsWith("{") || trimmed.startsWith("[")) return false;
-  return trimmed.includes("SLIDE") || trimmed.includes("shape (") || trimmed.includes("DIALOGUE:");
+  return trimmed.includes("SLIDE") || trimmed.includes("shape (") || trimmed.includes("layout (") || trimmed.includes("DIALOGUE:");
  };
  let promptText = ((q.is_kinetic_prompt || p.is_kinetic_prompt) && isKineticPromptText(rawPrompt)) ? rawPrompt : "";
  if (!promptText) {
@@ -7259,25 +7275,37 @@ function makePlayer(p, q){
   activeTheaterMode = mode;
   const kineticStage = document.getElementById("kinetic-studio-stage");
   const mmView = document.getElementById("ppt-mindmap-view");
+  const promptView = document.getElementById("theater-prompt-view");
   const tabKinetic = document.getElementById("tab-btn-kinetic");
   const tabMindmap = document.getElementById("tab-btn-mindmap");
+  const tabPrompt = document.getElementById("tab-btn-prompt");
+
+  if(kineticStage) kineticStage.style.display = mode === "kinetic" ? "flex" : "none";
+  if(mmView) mmView.style.display = mode === "mindmap" ? "block" : "none";
+  if(promptView) promptView.style.display = mode === "prompt" ? "flex" : "none";
+  if(tabKinetic) tabKinetic.classList.toggle("active", mode === "kinetic");
+  if(tabMindmap) tabMindmap.classList.toggle("active", mode === "mindmap");
+  if(tabPrompt) tabPrompt.classList.toggle("active", mode === "prompt");
 
   if(mode === "kinetic"){
-   if(kineticStage) kineticStage.style.display = "flex";
-   if(mmView) mmView.style.display = "none";
-   if(tabKinetic) tabKinetic.classList.add("active");
-   if(tabMindmap) tabMindmap.classList.remove("active");
    if(window.PRESENTATION_PLAYER && window.PRESENTATION_PLAYER.canvas){
     window.PRESENTATION_PLAYER.handleResize();
    }
-  } else {
-   if(kineticStage) kineticStage.style.display = "none";
-   if(mmView) mmView.style.display = "block";
-   if(tabKinetic) tabKinetic.classList.remove("active");
-   if(tabMindmap) tabMindmap.classList.add("active");
+  } else if(mode === "mindmap"){
    layoutMindMapTree(true);
    syncMindMap(audio.currentTime||0);
   }
+ };
+
+ window.runTheaterEditedPrompt = function(){
+  const ed = document.getElementById("theater-prompt-editor");
+  const txt = (ed ? ed.value : "").trim();
+  if(!txt || !window.SCRIPT_STUDIO || !window.PRESENTATION_PLAYER) return;
+  const parsed = window.SCRIPT_STUDIO.parse(txt);
+  window.switchTheaterMode("kinetic");
+  window.PRESENTATION_PLAYER.init("kinetic_stage_canvas");
+  window.PRESENTATION_PLAYER.loadPresentation(parsed);
+  window.PRESENTATION_PLAYER.play();
  };
 
  function calibrateScreenplayTimings(screenplay, audioTimings) {
@@ -8255,6 +8283,15 @@ render();
         <textarea id="ps_sheet_original" style="display:none"></textarea>
         <textarea id="ps_sheet_summary" rows="3" placeholder="Provision Summary (Col F — auto-filled when you pick a topic)" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.8rem;background:#fff;color:#0f172a"></textarea>
 
+        <!-- All 11 Corporate Layouts & 4 Shapes Quick Toolbar -->
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <span style="font-size:0.78rem;font-weight:800;color:#1e293b">🎨 All 11 Corporate Layouts &amp; 4 Shapes (Click to Insert or Preview All)</span>
+            <button type="button" onclick="window.loadAllLayoutsDemo()" style="background:#7c3aed;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:0.78rem;font-weight:700;cursor:pointer">▶ Play All Layouts &amp; Shapes Demo</button>
+          </div>
+          <div id="ps_layout_pills" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        </div>
+
         <textarea id="pdf_generated_prompt" rows="10" placeholder="Generated prompt (or paste any SLIDE 1: ... prompt here to preview & save to Google Sheet)..." style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;line-height:1.5;background:#fff;color:#0f172a"></textarea>
 
         <!-- Embedded Stage Preview -->
@@ -8290,6 +8327,58 @@ render();
     if (window.PROMPT_CREATOR && typeof window.PROMPT_CREATOR.init === 'function') {
       window.PROMPT_CREATOR.init();
     }
+    renderLayoutPills();
+  };
+
+  const LAYOUT_TEMPLATES = {
+    heading: "layout (heading) (Main Provision Title) (Section / Subtitle) (dialogue: \"Namaskaram! Let's learn this provision clearly.\")",
+    para: "layout (para) (Key Statutory Rule) (Short crisp summary of the provision.) (dialogue: \"Ee rule-inte core concept ithaanu.\")",
+    compare: "layout (compare) (Comparison: Old vs New) (Old Regime | New Regime) [ (Point 1 | Point 1) (Point 2 | Point 2) ] (dialogue: \"Randu regimes thammilulla difference nokkam.\")",
+    timeline: "layout (timeline) (Key Dates & Time Limits) [ (01 Apr 2026 | Effective Date) (31 Jul 2026 | Return Due Date) ] (dialogue: \"Important dates and deadlines ivide kaanam.\")",
+    proviso: "layout (proviso) (Proviso / Statutory Exception) (General Rule) (Provided that...) (dialogue: \"Pakshe oru important proviso undu, athu shradhikkuka.\")",
+    table: "layout (table) (Tax Rate / Slab Table) (Category | Rate | Limit) [ (Individual | 5% | ₹ 4L - ₹ 8L) (Senior | 20% | Above ₹ 12L) ] (dialogue: \"Ee table-il exact rates and limits koduthittundu.\")",
+    case: "layout (case) (Landmark Case Law) (Assessee vs CIT) (Facts) (Held: Principle laid down) (dialogue: \"Supreme Court-inte landmark judgment nokkam.\")",
+    flow: "layout (flow) (Step-by-Step Process) [ (Step 1: Identify) (Step 2: Compute) (Step 3: Apply Exemption) ] (dialogue: \"Step by step aayi process follow cheyyam.\")",
+    formula: "layout (formula) (Statutory Formula) (Taxable Value = A + B - C) (Where A = Consideration, B = Add-ons, C = Deduction) (dialogue: \"Calculation-nu ee formula use cheyyuka.\")",
+    trap: "layout (trap) (Common Exam Trap) (What Students Mistake) (Correct Statutory Position) (dialogue: \"Exam hall-il ee mistake varathe sookshikkuka!\")",
+    bento: "layout (bento) (Key Highlights) [ (Rule 1 | Summary 1) (Rule 2 | Summary 2) (Rule 3 | Summary 3) (Rule 4 | Summary 4) ] (dialogue: \"Main highlights ee 4 cards-il summary aayi koduthittundu.\")",
+    person: "shape (person) (Assessee / Officer) (center) (pop) (dialogue: \"Namaskaram! Assessee-ye nokkam.\")",
+    money: "shape (money) (₹ 10,00,000 Income) (center) (drop) (dialogue: \"Amount ₹ 10 Lakhs aanu.\")",
+    statutebook: "shape (statutebook) (Income-tax Act, 2025) (center) (fade) (dialogue: \"Statutory provision Act-il parayunnathu nokkam.\")",
+    calculation: "shape (calculation) (Tax Computation) [ (Gross Income | ₹ 10,00,000) (Less: Deduction | -₹ 1,50,000) (Net Taxable | ₹ 8,50,000) ] (center) (dialogue: \"Step-by-step computation ivide kaanam.\")"
+  };
+
+  function renderLayoutPills() {
+    const box = document.getElementById('ps_layout_pills');
+    if (!box || box.dataset.rendered) return;
+    box.dataset.rendered = '1';
+    Object.keys(LAYOUT_TEMPLATES).forEach(k => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isShape = ['person','money','statutebook','calculation'].includes(k);
+      btn.textContent = (isShape ? '◆ ' : '▣ ') + k;
+      btn.style.cssText = 'padding:4px 10px;border-radius:999px;border:1px solid #cbd5e1;background:' + (isShape ? '#eff6ff' : '#fff') + ';color:#0f172a;font-size:0.74rem;font-weight:700;cursor:pointer;';
+      btn.onclick = () => window.insertLayoutSnippet(k);
+      box.appendChild(btn);
+    });
+  }
+
+  window.insertLayoutSnippet = function(key) {
+    const box = document.getElementById('pdf_generated_prompt');
+    if (!box) return;
+    const existing = box.value.trim();
+    const slideNum = (existing.match(/SLIDE\s+\d+:/gi) || []).length + 1;
+    const snippet = `SLIDE ${slideNum}: ${key.toUpperCase()}\ntheme (indigo)\n${LAYOUT_TEMPLATES[key]}`;
+    box.value = existing ? `${existing}\n\n${snippet}` : snippet;
+    box.focus();
+  };
+
+  window.loadAllLayoutsDemo = function() {
+    const box = document.getElementById('pdf_generated_prompt');
+    if (!box) return;
+    const keys = Object.keys(LAYOUT_TEMPLATES);
+    box.value = keys.map((k, idx) => `SLIDE ${idx + 1}: ${k.toUpperCase()} Showcase\ntheme (indigo)\n${LAYOUT_TEMPLATES[k]}`).join('\n\n');
+    window.previewPromptInModal();
   };
 
   window.closePromptStudioModal = function() {
