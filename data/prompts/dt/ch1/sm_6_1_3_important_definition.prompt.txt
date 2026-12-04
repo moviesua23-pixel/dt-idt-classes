@@ -1,0 +1,35 @@
+SLIDE 1:
+NARRATION: Welcome back friends! Income Tax Act-ile fundamental concepts visual aayi padikkaam. Section 2(11) define cheyyunna Assessee aaranu ennathil 100% statutory clarity create cheyyaam.
+layout (heading) (Assessee — Section 2(11) | Definition & Scope)
+
+
+
+SLIDE 2:
+layout (para) (Scope of Assessee u/s 2(11)) (dialogue: "Section 2(11) Oru exhaustive list alla, inclusive definition aanu. Broad aayi Section 2(11) aareokke cover cheyyunnu ennu nokkaam.")
+(Tax or Money Payable) (Any person liable to pay tax or any other sum under Act.) (dialogue: "First category direct aanu! Income Tax Act prakaram tax, penalty, or interest owe cheyyunna ethoru person-um Assessee aanu.")
+(Assessment Proceedings) (Person against whom assessment proceedings are initiated for income, loss, or refund.) (dialogue: "Second category! Assessment proceedings initiate cheyyappetta person — whether for own income, loss sustained, or refund due — Assessee aakum.")
+(Representative Liability) (Person assessable in respect of income or loss of another person.) (dialogue: "Third category! Mattullavarude income-no loss-ino ningal legally assessable aanenkil, ningalum Section 2(11) prakaram Assessee aanu.")
+
+
+
+SLIDE 3:
+layout (proviso) (Deemed Status & Specific Categories u/s 2(11)) (dialogue: "Inimulla statutory fictions micro-level-il note cheyyu, exam-il repeated aayi test cheyyunna key areas aanu ivaya.")
+(rule) (General Charge: Person owing tax or statutory money under the Act.) (dialogue: "General rule: Income Tax Act-il money payable ulla ellavarum Primary Assessee status-il varum.")
+(proviso) (Deemed Assessee: Person deemed as assessee under statutory provisions.) (dialogue: "Provided that, legal fiction dwara person-ne Deemed Assessee aayi treat cheyyum — for example, deceased person-dae Income Tax matters manage cheyyunna Legal Representative.")
+(exception) (Deemed Assessee-in-Default: Person failing to comply with statutory obligations.) (dialogue: "Further provided that, statutory default cheythal Deemed Assessee-in-Default aakum! Like an employer failing to deduct TDS or deposit TDS under Section 201.")
+(explanation) (Proceedings cover own assessment, representative assessment, and refund claims.) (dialogue: "Explanation: Tax adakkaan illenkilum refund claim cheyyunnavarum, loss assessment proceeding initiate cheyyappettavarum Assessee thanne aanu.")
+
+
+
+SLIDE 4:
+layout (compare) (Person vs Assessee | Core Legal Distinction) (dialogue: "Exam-il repeated aayi test cheyyunna landmark principle: Every Assessee is a Person, but every Person is not an Assessee. Direct comparison nokkaam.")
+(Statutory Definition) (Section 2(31) defines generic entity categories.) (Section 2(11) defines specific tax-liable or proceeding-faced entities.) (dialogue: "Provision level-il Section 2(31) broad entity categories define cheyyumpo, Section 2(11) specific tax obligation ulla entities-ne identify cheyyunnu.")
+(Trigger / Condition) (No mandatory tax payment or proceeding required.) (Must owe tax/money, face proceedings, or default on TDS.) (dialogue: "Person aakaan tax adakkanam ennilla, but Assessee aakaan tax liability, proceeding, or statutory default mandatory aanu.")
+(Golden Principle) (All Assessees automatically qualify as a Person.) (All Persons do NOT automatically qualify as an Assessee.) (dialogue: "Golden Rule clear aanu: Ellaa Assessees-um Person aanu, pakshe tax liability or proceeding illatha entity merely a Person, not an Assessee.")
+
+
+
+SLIDE 5:
+layout (trap) (Exam Traps & Statutory Takeaways u/s 2(11)) (dialogue: "Exam questions-il marks lose aakaathirikkaan ee key traps mind-il vekkuku.")
+(trap) (Assuming nil tax liability or loss returns exclude a person from being an Assessee.) (dialogue: "Trap: Nil income or loss return file cheydha person Assessee alla ennu karutharuth! Assessment proceeding pending ulla eethu person-um Section 2(11) Assessee aanu.")
+(tip) (Always include Deemed Assessee and Assessee-in-Default in answers.) (dialogue: "Exam Tip: Assessee definition-il 100% marks kittaan Tax Payers, Legal Representatives u/s 159, and TDS Defaulters u/s 201 explicit aayi mention cheyyanam.")

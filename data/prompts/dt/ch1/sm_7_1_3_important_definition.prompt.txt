@@ -1,0 +1,27 @@
+SLIDE 1:
+NARRATION: Direct Tax-ile most fundamental section aaya Section 2(13) Assessment definition and operational types plain Manglish-il crisp aayi padikkaam.
+layout (heading) (Assessment Definition & Types — Section 2(13))
+
+
+
+SLIDE 2:
+layout (proviso) (Meaning & Scope of Assessment — Sec 2(13)) (dialogue: "Section 2(13) anusarichu Assessment-inte legal definition and statutory scope enthanennu nokkam.")
+(rule) (Official process by AO to determine Income, Tax Payable, or Loss) (dialogue: "Assessing Officer, assessee-yuda Total Income, Tax Payable, allenkil Taxable Loss official aayi compute cheyyunna process aanu Assessment.")
+(explanation) (Inclusive Definition: Explicitly includes Reassessment and Recomputation) (dialogue: "Section 2(13) is an inclusive definition! Ithil original assessment maathramalla, subsequent aayi nadathunna reassessment-um recomputation-um in-built aayi include aayittund.")
+
+
+
+SLIDE 3:
+layout (bento) (5 Statutory Types of Assessment) (dialogue: "Income Tax Law-il 5 main types of assessments aanu ullath. Statutory sections clear aayi ormathuvazhanam.")
+(Self-Assessment) (Sec 266: Self-computation of tax and return submission) (dialogue: "First step, Section 266 Self-assessment! Assessee swanthamayi tax calculate cheythu return submit cheyyunna primary process.")
+(Summary Assessment) (Sec 270(1): Initial processing of return for adjustments) (dialogue: "Second, Section 270(1) Summary Assessment! Return-ile arithmetical errors and prima facie adjustments process cheyyunna automated stage.")
+(Scrutiny Assessment) (Sec 270(10): In-depth examination of books and evidence by AO) (dialogue: "Third, Section 270(10) Scrutiny Assessment! AO notice ayachu, evidence and accounts verify cheythu Detailed Assessment Order pass aakkunnu.")
+(Best Judgment Assessment) (Sec 271: Ex-parte determination by AO on default) (dialogue: "Fourth, Section 271 Best Judgment Assessment! Assessee compliance cheythillel, AO labhicha information vachu ex-parte assessment nadathunnu.")
+(Income Escaping Assessment) (Sec 279: Assessment of escaped tax income) (dialogue: "Fifth, Section 279 Income Escaping Assessment! Assess cheyyaatha income issue ayaal, reassessment notice issue cheythu assessment reopen cheyyum.")
+
+
+
+SLIDE 4:
+layout (trap) (Exam Trap: Inclusive Scope of Sec 2(13)) (dialogue: "Exam-il multiple choice and descriptive questions-il varan chance ulla key trap point ithaanu!")
+(trap) (Restricting Assessment ONLY to initial original assessment order) (dialogue: "Pala students-um Assessment ennu paranjal original regular assessment maathramanennu misinterpret cheyyaarund.")
+(tip) (Sec 2(13) explicitly includes both Reassessment and Recomputation) (dialogue: "Always remember, Section 2(13) is inclusive! Reassessment-um recomputation-um legal definition-nte exact scope-il thanne verum.")

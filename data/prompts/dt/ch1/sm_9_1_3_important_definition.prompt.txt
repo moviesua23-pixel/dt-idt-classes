@@ -1,0 +1,94 @@
+SLIDE 1:
+NARRATION: Welcome back students! Today nammal direct tax-le highly critical topic aaya Definition of Income u/s 2(49) and Unexplained Income provisions detail aayi learn cheyyan pokukayanu.
+layout (heading) (Definition of Income & Key Concepts — Section 2(49))
+
+
+
+SLIDE 2:
+layout (bento) (Inclusive Scope of Income u/s 2(49) — Part 1) (dialogue: "Section 2(49) defines income in an inclusive manner comprising 24 statutory items. Business matram alla, widespread receipts complete aayi track cheyyunnu.")
+(Profits & Dividends) (Includes profits, gains, dividends, and voluntary trust/NPO contributions) (dialogue: "First point, regular PGBP profits, corporate dividends, and voluntary contributions received by NPOs and trusts sub-clause under-il direct income aakum.")
+(Employee Benefits) (Perquisites, allowances, employee PF and ESI contributions received by employer) (dialogue: "Salary perquisites, special allowances, micro-benefits, ending with employee PF or ESI collected by employer income aayi treat cheyyum unless deposited on time.")
+(Business Receipts) (Keyman insurance policy receipts, non-compete fees, and FMV of converted inventory) (dialogue: "Business policy receipts, keyman policy payout, non-compete agreement fees, clear FMV of stock converted into capital asset fully taxable income aanu.")
+(Forfeited Advance) (Forfeited advance money received during capital asset transfer negotiations) (dialogue: "Capital asset transfer negotiation cancel aayi receive cheytha advance money forfeit cheythal, Section 2(49) sub-clause under-il income dynamic aakum.")
+
+
+
+SLIDE 3:
+layout (bento) (Inclusive Scope of Income u/s 2(49) — Part 2) (dialogue: "Now let us cover the remaining inclusions under Section 2(49) dynamic definition.")
+(Capital Gains & Games) (Capital gains u/s 45 and winnings from lotteries, crosswords, or online games) (dialogue: "Section 45 capital gains and winnings from lotteries, card games, online games aggregate receipt inclusive scope-il cover aakum.")
+(Gifts & Insurance) (Gifts u/s 92(2)(m) and insurance payouts exceeding total premiums paid) (dialogue: "Deemed gifts received u/s 92(2)(m) and key life insurance policy payouts exceeding total premium paid standard income item aanu.")
+(Government Subsidies) (Govt subsidies taxable, excluding corpus grants and asset cost reducing subsidies) (dialogue: "Government subsidies and grants income aanu. Pakshe corpus grants and asset cost minus cheytha subsidies strictly exclude cheyyanam.")
+(Broad Coverage) (Covers 24 statutory items to tax diverse financial inflows) (dialogue: "Overall 24 statutory items encompass cheyyan tax law intentionally inclusive structure follow cheyyunnu.")
+
+
+
+SLIDE 4:
+layout (compare) (Core Principles: Application vs Diversion of Income) (Application of Income) (Diversion by Overriding Title) (dialogue: "Exam-il repeat aayi choikkunna core judicial distinction explicit aayi clear aakkanam.")
+(Point of Charge) (Income reaches assessee first, then applied to pay obligations) (Income diverted at source by overriding legal charge before reaching assessee) (dialogue: "Application-il income adyam assessee hand-il ethunnu. Then obligation meet cheyyan spend cheyyum. Dynamic legal obligation check cheyyanam.")
+(Taxability Result) (Fully TAXABLE — no deduction allowed for voluntary or post-income payments) (EXCLUDED from gross income — not taxable in the hands of assessee) (dialogue: "Application-il full tax pay cheyyanam. But diversion by overriding title-il, legal charge at source ulla kondu initial income completely non-taxable aanu.")
+(Net vs Gross Principle) (Tax levied on net income after allowable statutory deductions) (Gross receipts minus expenses determine real taxable quantum) (dialogue: "Remember students, direct tax always operates on net receipts after standard statutory deductions, not raw gross turnover.")
+
+
+
+SLIDE 5:
+layout (case) (Bank of Rajasthan Ltd. (SC) — Broken Period Interest) (dialogue: "Securities purchase and sale timing-il broken period interest capital-o revenue-o ennu Supreme Court landmark judgment clarify cheythu.")
+(facts) (Assessee bank paid broken period interest on purchase of government securities) (dialogue: "Bank government securities purchase cheytha apo paid broken period interest deduction claim cheythu.")
+(issue) (Whether broken period interest paid is capital expenditure or revenue expenditure?) (dialogue: "Question is, whether this broken period interest is capital outflow or deductible revenue expenditure?")
+(provision) (Section 2(49) Income definition & PGBP deduction rules for securities) (dialogue: "Classification depends on whether securities are held as stock-in-trade or capital investments.")
+(held) (Held as Stock-in-Trade (AFS/HFT): REVENUE expense. Held to Maturity (HTM): CAPITAL) (dialogue: "Supreme Court held that if securities are held as stock-in-trade under AFS/HFT, it is deductible REVENUE expenditure. HTM investments-in capital nature aanu.")
+
+
+
+SLIDE 6:
+layout (case) (Saurashtra Cement Ltd. (SC) — Liquidated Damages) (dialogue: "Plant delay timing compensation receipt revenue-o capital-o ennu e landmark case law clarify cheyyunnu.")
+(facts) (Assessee received liquidated damages from supplier for delay in supplying plant machinery) (dialogue: "Supplier plant and capital machinery supply cheyyan delay cheythappol contract damages assessee collect cheythu.")
+(issue) (Whether liquidated damages for delayed capital asset delivery are revenue or capital receipts?) (dialogue: "Whether liquidated damages received for delayed plant delivery are taxable revenue income or capital receipt?")
+(provision) (Section 2(49) read with Capital vs Revenue receipt distinction) (dialogue: "Receipt directly linked to capital apparatus acquisition test cheyyunnu.")
+(held) (Liquidated damages directly linked to capital asset supply are CAPITAL RECEIPTS) (dialogue: "Supreme Court ruled that delay compensation directly linked to capital asset installation is a non-taxable CAPITAL receipt!")
+
+
+
+SLIDE 7:
+layout (compare) (Five Heads Focus — Salary Deductions across Regimes) (Default Tax Regime) (Optional Tax Regime u/s 202(4)) (dialogue: "Five heads-il First Head Salary deductions default vs optional regime u/s 202(4) analyze cheyyam.")
+(Standard Deduction) (Fixed standard deduction of ₹75,000 available to all salary earners) (Fixed standard deduction of ₹50,000 applicable under optional tax regime u/s 202(4)) (dialogue: "Default tax regime-il revised standard deduction ₹75,000 labhikkum, whereas optional regime u/s 202(4)-il ceiling ₹50,000 aanu.")
+(Professional Tax) (NOT deductible under default regime) (Fully deductible u/s 16(iii) under optional regime) (dialogue: "Professional tax paid default regime-il deduction kittilla, pakshe optional regime choose cheythal u/s 16(iii) deductible aanu.")
+(Entertainment Allowance) (NOT deductible under default regime) (Deductible for Govt employees under optional regime) (dialogue: "Government employees-nu ulla entertainment allowance deduction dynamic optional regime-il matrame allowable aaku.")
+
+
+
+SLIDE 8:
+layout (proviso) (House Property Income Rules & Statutory Limits) (dialogue: "Second Head House Property rules and interest cap provisos strict aayi note cheyyuka.")
+(rule) (Max 2 self-occupied properties permitted to have NIL Annual Value) (dialogue: "Assessee-kk max 2 self-occupied residential properties-nu Gross Annual Value NIL aayi claim cheyyam.")
+(proviso) (NAV subject to flat 30% statutory deduction for let-out properties) (dialogue: "Net Annual Value calculate cheythu kazhinjal flat 30% statutory deduction compulsory aayi deduct cheyyum.")
+(exception) (Self-occupied housing loan interest capped at ₹30,000 or ₹2,00,000 in optional regime) (dialogue: "Optional regime-il self-occupied interest deduction: repair-nu maximum ₹30,000, acquisition/construction 5 years-in ullil full-ayi complete cheythal ₹2,00,000 cap!")
+(explanation) (Arrears & unrealized rent taxed u/s 23 in year of receipt after 30% deduction) (dialogue: "Under Section 23, arrears or unrealized rent received later are taxed in receipt year after mandatory 30% standard deduction.")
+
+
+
+SLIDE 9:
+layout (table) (Unexplained Income & Asset Provisions — Sec 102 to 106) [ (Section) (Statutory Description) (Taxability Rule) ] (dialogue: "Tax avoidance arrest cheyyan ulla Sections 102 to 106 Unexplained Income table analyze cheyyam.")
+(Sec 102) (Unexplained Cash Credits in books of accounts) (Deemed income if source unexplained) (dialogue: "Section 102 under-il books-il ulla cash credits source satisfactorily explain cheythillengil deemed income aakum.")
+(Sec 103) (Unexplained Investments not recorded in books) (Deemed income at full market value) (dialogue: "Section 103 covers unexplained investments where source or nature of funds is not offered to AO satisfaction.")
+(Sec 104) (Unexplained Money, Bullion, Jewellery, or VDA) (Deemed income in the relevant PY) (dialogue: "Section 104 deals with physical unexplained money, bullion, gold jewellery, or Virtual Digital Assets.")
+(Sec 105) (Unexplained Expenditure incurred by assessee) (Deemed income — ZERO deduction allowed) (dialogue: "Section 105 taxes unexplained expenditure. Statutory rule is strict: ZERO expense deduction allowed against this!")
+(Sec 106) (Hundi borrowings or repayments in cash/bearer cheque) (Deemed income of borrower/repayer) (dialogue: "Section 106 taxes hundi borrowings or repayments made via cash or bearer cheque as deemed income.")
+
+
+
+SLIDE 10:
+layout (bento) (Tax Rate & Penal Consequences u/s 107 & 195) (dialogue: "Unexplained receipts across Sec 102 to 106 are hit by punitive tax rates u/s 107 & 195.")
+(Flat Tax Rate) (Flat 30% statutory base tax rate under Section 107) (dialogue: "Section 107 prescribe cheyyunnat flat 30% base tax rate aanu, irrespective of slab rates.")
+(Mandatory Surcharge) (Fixed 25% surcharge levied on tax amount u/s 195) (dialogue: "Section 195 under-il 25% flat surcharge straightaway apply cheyyum, regardless of total income level.")
+(Health & Education Cess) (4% Health and Education Cess added on total tax + surcharge) (dialogue: "Standard 4% Health & Education cess is computed on the aggregate of tax and surcharge.")
+(Effective 39% Rate) (Total Effective Tax Rate = 39% on unexplained income) (dialogue: "Combine cheythal 30% + 25% surcharge + 4% cess = solid 39% effective tax rate impact!")
+(No Basic Exemption) (NO basic exemption limit benefit allowed against unexplained income) (dialogue: "Basic exemption limit threshold ipparathu apply cheyyan patulla — absolute flat tax!")
+(No Deductions / Set-off) (NO expense deductions and NO loss set-off permitted u/s 107) (dialogue: "Section 107 strictly prohibits any expense deduction, allowance, or current/brought forward loss set-off!")
+
+
+
+SLIDE 11:
+layout (trap) (Exam Traps on Income & Unexplained Provisions) (dialogue: "Exam room-il repeating traps avoid cheyyan e key rules mind-il vekkuka.")
+(trap) (Students apply slab rates or basic exemption limit to unexplained income u/s 102 to 106) (dialogue: "Common mistake is applying regular slab rates or basic exemption limit to cash credits u/s 102.")
+(tip) (Apply flat 39% effective rate u/s 107 & 195 with ZERO deductions and ZERO loss set-off) (dialogue: "Always apply flat 39% effective tax rate u/s 107 without any expense deduction, slab benefit, or loss set-off.")
+(trap) (Confusing optional regime u/s 202(4) Salary Standard Deduction ₹50,000 with default ₹75,000) (dialogue: "Don't mix salary standard deduction amounts across regimes!")
+(tip) (Use ₹75,000 standard deduction under Default Regime and ₹50,000 under Optional Regime u/s 202(4)) (dialogue: "Remember: Default regime offers ₹75,000 standard deduction, while optional regime u/s 202(4) caps it at ₹50,000!")

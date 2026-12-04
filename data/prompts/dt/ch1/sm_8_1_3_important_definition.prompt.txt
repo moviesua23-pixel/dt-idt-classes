@@ -1,0 +1,53 @@
+SLIDE 1:
+NARRATION: Namaskaram guys! Today we are discussing one of the most basic yet crucial statutory topics in Income Tax — the definition of Person under Section 2(77). Let us break down all 8 tax entities cleanly without missing any single detail.
+layout (heading) (Definition of Person — Section 2(77))
+
+
+
+SLIDE 2:
+layout (bento) (Natural Persons, HUF & Artificial Juridical Entities) (dialogue: "First, let us look at Individuals, HUF, and Artificial Juridical Persons under Section 2(77).")
+(Individual [Sec 2(77) & Sec 303]) (Natural human being; minors/lunatics assessed via guardians u/s 303, deceased via legal reps) (dialogue: "Natural human being-il minors and lunatics-ine guardians u/s 303 through assess cheyyam, and deceased persons-e legal representatives through assess cheyyam.")
+(Hindu Undivided Family (HUF)) (Lineally descended males from common ancestor, plus wives and daughters as per Hindu Law) (dialogue: "HUF-il common ancestor-il ninnu descend cheytha all males, plus wives and daughters varum as per Hindu Law.")
+(Artificial Juridical Person) (Residual legal entities created by law like Deities, Bar Council, and Universities) (dialogue: "Artificial Juridical Person-u natural form illengilum law-il separate entity aanu, like Deities, Bar Council, and Universities.")
+
+
+
+SLIDE 3:
+layout (matrix) (Company Definitions — Section 2(28)) (Domestic Company | Foreign Company) (Indian Company | Non-Indian / Foreign) (dialogue: "Now, let us examine how Companies are classified under Section 2(28), 2(42), 2(53), and 2(46).")
+(DOMESTIC COMPANY [Sec 2(42)]) (Indian company or foreign co making dividend arrangements in India) (dialogue: "Domestic Company u/s 2(42) means an Indian company or a foreign company making prescribed dividend arrangements in India.")
+(FOREIGN COMPANY [Sec 2(46)]) (Any company which is NOT a domestic company) (dialogue: "Foreign Company u/s 2(46) is simple — domestic company allatha ethu company-um foreign company aanu.")
+(INDIAN COMPANY [Sec 2(53)]) (Registered under Companies Act with registered office in India, including statutory corps) (dialogue: "Indian Company u/s 2(53) is formed & registered in India under Companies Act, with registered office in India, including statutory corporations.")
+(FOREIGN ENTITY [Sec 2(46)]) (Foreign corporate entity without Indian dividend payment arrangements) (dialogue: "Foreign corporate entities which do not make dividend payment arrangements in India will remain Foreign Companies u/s 2(46).")
+
+
+
+SLIDE 4:
+layout (proviso) (Widely Held vs Closely Held Company — Sec 2(29)) (dialogue: "Let us understand Widely Held Companies under Section 2(29) and Closely Held Companies.")
+(rule) (Listed Public Co / Govt or RBI holds ≥40% voting shares) (dialogue: "Widely Held Company u/s 2(29)-il Govt or RBI holds at least 40% shares, or listed Public Companies varum.")
+(proviso) (Section 8 Company & Nidhi / Mutual Benefit Society u/s 406) (dialogue: "Provided that Section 8 non-profit companies and Nidhi or Mutual Benefit Societies u/s 406-um widely held company-il include aakum.")
+(exception) (≥50% voting power held by Govt [40% for shipping, mfg, power, mining]) (dialogue: "Also, voting power at least 50% Govt or statutory co hold cheyyanam. Shipping, manufacturing, power, and mining-inu threshold limit 40% mathram aanu.")
+(explanation) (Closely Held Company: Public is NOT substantially interested) (dialogue: "Closely Held Company is simply a company where public is NOT substantially interested, such as private limited companies.")
+
+
+
+SLIDE 5:
+layout (para) (Partnership Entities — Sec 2(45), 2(74), 2(75)) (dialogue: "Moving to Partnership entities under Section 2(45), Section 2(74), and Section 2(75).")
+(Firm & Partnership [Sec 2(45) & 2(75)]) (Includes Partnership Act 1932 entities and LLPs under LLP Act 2008) (dialogue: "Firm u/s 2(45) and Partnership u/s 2(75) covers both traditional 1932 Partnership Act entities and LLPs under LLP Act, 2008.")
+(Partner Definition [Sec 2(74)]) (Includes minor admitted to the benefits of partnership for tax purposes) (dialogue: "Partner u/s 2(74) explicitly includes minors admitted to the benefits of partnership for tax computation purposes.")
+
+
+
+SLIDE 6:
+layout (compare) (AOP vs BOI Distinction) (Association of Persons (AOP)) (Body of Individuals (BOI)) (dialogue: "Let us compare Association of Persons and Body of Individuals clearly for exam clarity.")
+(Entity Composition) (Individuals and non-individuals (companies/firms) can combine) (Collection of INDIVIDUALS ONLY (no non-individuals allowed)) (dialogue: "AOP-il individuals and non-individuals like companies combine aakum. Pakshe BOI-il collection of INDIVIDUALS ONLY.")
+(Common Action / Intention) (Voluntary combination for common action to earn income) (Common intention may or may not be present) (dialogue: "AOP requires voluntary combination for common action to earn income. BOI-il common intention mandatory alla.")
+(Income Objective) (Treated as person u/s 2(77) whether formed to earn income or not) (Treated as person u/s 2(77) whether formed to earn income or not) (dialogue: "Both AOP and BOI are treated as persons u/s 2(77) whether formed to earn income or not.")
+(Taxability of Share) (Taxability depends on share of members u/s 86) (Share paid by BOI on which tax paid is non-taxable to member) (dialogue: "Important exam point — share of income from BOI on which tax was already paid by BOI is non-taxable to the member.")
+
+
+
+SLIDE 7:
+layout (proviso) (Local Authority Statutory Rules — Section 2(77)) (dialogue: "Finally, let us study Local Authority provisions under Section 2(77).")
+(rule) (Municipal committees, district boards, port commissioners are Local Authorities) (dialogue: "Local Authority includes municipal committees, district boards, and port commissioners.")
+(proviso) (Business income outside jurisdiction is FULLY TAXABLE) (dialogue: "Provided that if Local Authority earns business income outside its jurisdiction, that income is FULLY TAXABLE.")
+(exception) (Supply of water or electricity outside jurisdiction is EXEMPT) (dialogue: "Exceptional statutory benefit — supply of water or electricity outside jurisdiction remains EXEMPT from tax.")

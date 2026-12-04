@@ -1,0 +1,29 @@
+SLIDE 1:
+NARRATION: Welcome students! Income-tax law padikkumbol comprehensive understanding venam engil, key definitions-te structural interpretation pattern manassilaakanam. Direct Tax provisions-il terms engine define cheythirikkunnu ennu clear aayi nokkam.
+layout (heading) (IMPORTANT DEFINITIONS — OVERVIEW & INTERPRETATION — Section 2 & Section 17)
+
+
+
+SLIDE 2:
+layout (compare) (Types of Statutory Definitions in Income-tax Law) (General Definitions) (Specific / Chapter Definitions) (dialogue: "Income-tax Act-il defined terms-ne namukku pradhanaayi 2 main categories aayi thirikkaam.")
+(Statutory Anchor) (Section 2 General Definitions) (Section 17 & Chapter specific sections) (dialogue: "Section 2 general definitions provide cheyyunnu. Whereas Section 17 Salary chapter-ile perquisite polulla specific definitions-ne deal cheyyunnu.")
+(Scope of Application) (Applies across the entire Income-tax Act) (Applies strictly to that specific provision/chapter) (dialogue: "Section 2 definitions entire Act-inullil apply aakum. Ennaal Section 17 perquisite polulla chapter specific terms, aa section or chapter-inullil maathram apply aakum.")
+(Legal Binding Force) (Default definition unless context otherwise requires) (Strictly overrides general meaning for that provision) (dialogue: "Specific section-il define cheydha term-ne aa chapter-il strictly follow cheyyanam. Specific definition general dictionary meaning-ne completely override cheyyum.")
+
+
+
+SLIDE 3:
+layout (para) (Statutory Meaning vs Common Commercial Usage) (dialogue: "Income-tax Act-il chila words-nu ordinary commercial usage-ne kaallum valiya inclusive statutory meaning und.")
+(Wider Legal Scope) (Statutory definitions often extend scope beyond dictionary meanings) (dialogue: "Income-tax Act-ile defined terms common usage-ne kaallum much wider legal meaning carry cheyyunnu.")
+(Expanded Scope of Dividend) (Section 2(22) extends 'Dividend' beyond normal profit distributions) (dialogue: "For example, Dividend common usage-il ordinary dividend distribution aane. Pakshe Section 2 sub-section 22 deeming loans and advances-ne koodi dividend scope-il include cheyyunnu.")
+(Broad Definition of Transfer) (Section 2(47) includes relinquishment & compulsory acquisition as 'Transfer') (dialogue: "Athupole Transfer u/s 2 sub-section 47 normal sale-ne maathramalla, extinguishment of rights and compulsory acquisition-ne koodi transfer aayi treat cheyyunnu.")
+
+
+
+SLIDE 4:
+layout (flow) (Interpretation Hierarchy for Undefined Terms) (dialogue: "Ini suppose oru term Income-tax Act-il explicitly define cheythittilla engil, enthu cheyyum? Let's check the legal hierarchy step-by-step.")
+(step) (Is the term defined in the Income-tax Act?) (dialogue: "First step, check cheyyuka term Income-tax Act-il define cheythittundo ennu.")
+(yes) (Apply statutory definition strictly (e.g., Sec 2 or Sec 17)) (dialogue: "If yes, Income-tax Act-ile statutory definition strictly follow cheyyuka.")
+(no) (Refer to the General Clauses Act, 1897) (dialogue: "If no, second step aayi General Clauses Act, 1897-ile general statutory definition check cheyyuka.")
+(no) (Apply standard legal dictionary & trade usage meaning) (dialogue: "General Clauses Act-ilum undefined aanengil, standard legal dictionary and common commercial trade usage meaning apply cheyyuka.")
+(end) (Binding Legal Interpretation Established) (dialogue: "Ithanu Income-tax statutory interpretation-te final binding legal order!")

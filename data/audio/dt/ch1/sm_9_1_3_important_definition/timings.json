@@ -1,0 +1,694 @@
+[
+  {
+    "slide_idx": 2,
+    "start_ms": 0,
+    "end_ms": 16120,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "bento",
+        "label": "Inclusive Scope of Income u/s 2(49",
+        "file_slug": "slide2_01_bento",
+        "text": "Section 2(49) defines income in an inclusive manner comprising 24 statutory items. Business matram alla, widespread receipts complete aayi track cheyyunnu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 0,
+        "global_end_ms": 3000
+      },
+      {
+        "part": 2,
+        "shape": "clause",
+        "label": "Profits & Dividends",
+        "file_slug": "slide2_02_clause_b",
+        "text": "First point, regular PGBP profits, corporate dividends, and voluntary contributions received by NPOs and trusts sub-clause under-il direct income aakum.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 3280,
+        "global_end_ms": 6280
+      },
+      {
+        "part": 3,
+        "shape": "clause",
+        "label": "Employee Benefits",
+        "file_slug": "slide2_03_clause_c",
+        "text": "Salary perquisites, special allowances, micro-benefits, ending with employee PF or ESI collected by employer income aayi treat cheyyum unless deposited on time.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 6560,
+        "global_end_ms": 9560
+      },
+      {
+        "part": 4,
+        "shape": "clause",
+        "label": "Business Receipts",
+        "file_slug": "slide2_04_clause_d",
+        "text": "Business policy receipts, keyman policy payout, non-compete agreement fees, clear FMV of stock converted into capital asset fully taxable income aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 9840,
+        "global_end_ms": 12840
+      },
+      {
+        "part": 5,
+        "shape": "clause",
+        "label": "Forfeited Advance",
+        "file_slug": "slide2_05_clause_e",
+        "text": "Capital asset transfer negotiation cancel aayi receive cheytha advance money forfeit cheythal, Section 2(49) sub-clause under-il income dynamic aakum.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 13120,
+        "global_end_ms": 16120
+      }
+    ]
+  },
+  {
+    "slide_idx": 3,
+    "start_ms": 16900,
+    "end_ms": 33020,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "bento",
+        "label": "Inclusive Scope of Income u/s 2(49",
+        "file_slug": "slide3_01_bento",
+        "text": "Now let us cover the remaining inclusions under Section 2(49) dynamic definition.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 16900,
+        "global_end_ms": 19900
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "Capital Gains & Games",
+        "file_slug": "slide3_02_card_02",
+        "text": "Section 45 capital gains and winnings from lotteries, card games, online games aggregate receipt inclusive scope-il cover aakum.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 20180,
+        "global_end_ms": 23180
+      },
+      {
+        "part": 3,
+        "shape": "element",
+        "label": "Element 3",
+        "file_slug": "slide3_03_element3",
+        "text": "Deemed gifts received u/s 92(2)(m) and key life insurance policy payouts exceeding total premium paid standard income item aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 23460,
+        "global_end_ms": 26460
+      },
+      {
+        "part": 4,
+        "shape": "card",
+        "label": "Government Subsidies",
+        "file_slug": "slide3_04_card_04",
+        "text": "Government subsidies and grants income aanu. Pakshe corpus grants and asset cost minus cheytha subsidies strictly exclude cheyyanam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 26740,
+        "global_end_ms": 29740
+      },
+      {
+        "part": 5,
+        "shape": "card",
+        "label": "Broad Coverage",
+        "file_slug": "slide3_05_card_05",
+        "text": "Overall 24 statutory items encompass cheyyan tax law intentionally inclusive structure follow cheyyunnu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 30020,
+        "global_end_ms": 33020
+      }
+    ]
+  },
+  {
+    "slide_idx": 4,
+    "start_ms": 33800,
+    "end_ms": 46640,
+    "duration_ms": 12840,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "compare",
+        "label": "Core Principles: Application vs Diversion of Income",
+        "file_slug": "slide4_01_compare",
+        "text": "Exam-il repeat aayi choikkunna core judicial distinction explicit aayi clear aakkanam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 33800,
+        "global_end_ms": 36800
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "Point of Charge",
+        "file_slug": "slide4_02_card_02",
+        "text": "Application-il income adyam assessee hand-il ethunnu. Then obligation meet cheyyan spend cheyyum. Dynamic legal obligation check cheyyanam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 37080,
+        "global_end_ms": 40080
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "Taxability Result",
+        "file_slug": "slide4_03_card_03",
+        "text": "Application-il full tax pay cheyyanam. But diversion by overriding title-il, legal charge at source ulla kondu initial income completely non-taxable aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 40360,
+        "global_end_ms": 43360
+      },
+      {
+        "part": 4,
+        "shape": "card",
+        "label": "Net vs Gross Principle",
+        "file_slug": "slide4_04_card_04",
+        "text": "Remember students, direct tax always operates on net receipts after standard statutory deductions, not raw gross turnover.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 43640,
+        "global_end_ms": 46640
+      }
+    ]
+  },
+  {
+    "slide_idx": 5,
+    "start_ms": 47420,
+    "end_ms": 63540,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "case",
+        "label": "Bank of Rajasthan Ltd. (SC",
+        "file_slug": "slide5_01_case",
+        "text": "Securities purchase and sale timing-il broken period interest capital-o revenue-o ennu Supreme Court landmark judgment clarify cheythu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 47420,
+        "global_end_ms": 50420
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "facts",
+        "file_slug": "slide5_02_card_02",
+        "text": "Bank government securities purchase cheytha apo paid broken period interest deduction claim cheythu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 50700,
+        "global_end_ms": 53700
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "issue",
+        "file_slug": "slide5_03_card_03",
+        "text": "Question is, whether this broken period interest is capital outflow or deductible revenue expenditure?",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 53980,
+        "global_end_ms": 56980
+      },
+      {
+        "part": 4,
+        "shape": "element",
+        "label": "Element 4",
+        "file_slug": "slide5_04_element4",
+        "text": "Classification depends on whether securities are held as stock-in-trade or capital investments.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 57260,
+        "global_end_ms": 60260
+      },
+      {
+        "part": 5,
+        "shape": "element",
+        "label": "Element 5",
+        "file_slug": "slide5_05_element5",
+        "text": "Supreme Court held that if securities are held as stock-in-trade under AFS/HFT, it is deductible REVENUE expenditure. HTM investments-in capital nature aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 60540,
+        "global_end_ms": 63540
+      }
+    ]
+  },
+  {
+    "slide_idx": 6,
+    "start_ms": 64320,
+    "end_ms": 80440,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "case",
+        "label": "Saurashtra Cement Ltd. (SC",
+        "file_slug": "slide6_01_case",
+        "text": "Plant delay timing compensation receipt revenue-o capital-o ennu e landmark case law clarify cheyyunnu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 64320,
+        "global_end_ms": 67320
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "facts",
+        "file_slug": "slide6_02_card_02",
+        "text": "Supplier plant and capital machinery supply cheyyan delay cheythappol contract damages assessee collect cheythu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 67600,
+        "global_end_ms": 70600
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "issue",
+        "file_slug": "slide6_03_card_03",
+        "text": "Whether liquidated damages received for delayed plant delivery are taxable revenue income or capital receipt?",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 70880,
+        "global_end_ms": 73880
+      },
+      {
+        "part": 4,
+        "shape": "element",
+        "label": "Element 4",
+        "file_slug": "slide6_04_element4",
+        "text": "Receipt directly linked to capital apparatus acquisition test cheyyunnu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 74160,
+        "global_end_ms": 77160
+      },
+      {
+        "part": 5,
+        "shape": "card",
+        "label": "held",
+        "file_slug": "slide6_05_card_05",
+        "text": "Supreme Court ruled that delay compensation directly linked to capital asset installation is a non-taxable CAPITAL receipt!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 77440,
+        "global_end_ms": 80440
+      }
+    ]
+  },
+  {
+    "slide_idx": 7,
+    "start_ms": 81220,
+    "end_ms": 94060,
+    "duration_ms": 12840,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "compare",
+        "label": "Five Heads Focus \u2014 Salary Deductions across Regimes",
+        "file_slug": "slide7_01_compare",
+        "text": "Five heads-il First Head Salary deductions default vs optional regime u/s 202(4) analyze cheyyam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 81220,
+        "global_end_ms": 84220
+      },
+      {
+        "part": 2,
+        "shape": "element",
+        "label": "Element 2",
+        "file_slug": "slide7_02_element2",
+        "text": "Default tax regime-il revised standard deduction \u20b975,000 labhikkum, whereas optional regime u/s 202(4)-il ceiling \u20b950,000 aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 84500,
+        "global_end_ms": 87500
+      },
+      {
+        "part": 3,
+        "shape": "element",
+        "label": "Element 3",
+        "file_slug": "slide7_03_element3",
+        "text": "Professional tax paid default regime-il deduction kittilla, pakshe optional regime choose cheythal u/s 16(iii) deductible aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 87780,
+        "global_end_ms": 90780
+      },
+      {
+        "part": 4,
+        "shape": "card",
+        "label": "Entertainment Allowance",
+        "file_slug": "slide7_04_card_04",
+        "text": "Government employees-nu ulla entertainment allowance deduction dynamic optional regime-il matrame allowable aaku.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 91060,
+        "global_end_ms": 94060
+      }
+    ]
+  },
+  {
+    "slide_idx": 8,
+    "start_ms": 94840,
+    "end_ms": 110960,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "proviso",
+        "label": "House Property Income Rules & Statutory Limits",
+        "file_slug": "slide8_01_proviso",
+        "text": "Second Head House Property rules and interest cap provisos strict aayi note cheyyuka.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 94840,
+        "global_end_ms": 97840
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "rule",
+        "file_slug": "slide8_02_card_02",
+        "text": "Assessee-kk max 2 self-occupied residential properties-nu Gross Annual Value NIL aayi claim cheyyam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 98120,
+        "global_end_ms": 101120
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "proviso",
+        "file_slug": "slide8_03_card_03",
+        "text": "Net Annual Value calculate cheythu kazhinjal flat 30% statutory deduction compulsory aayi deduct cheyyum.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 101400,
+        "global_end_ms": 104400
+      },
+      {
+        "part": 4,
+        "shape": "card",
+        "label": "exception",
+        "file_slug": "slide8_04_card_04",
+        "text": "Optional regime-il self-occupied interest deduction: repair-nu maximum \u20b930,000, acquisition/construction 5 years-in ullil full-ayi complete cheythal \u20b92,00,000 cap!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 104680,
+        "global_end_ms": 107680
+      },
+      {
+        "part": 5,
+        "shape": "card",
+        "label": "explanation",
+        "file_slug": "slide8_05_card_05",
+        "text": "Under Section 23, arrears or unrealized rent received later are taxed in receipt year after mandatory 30% standard deduction.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 107960,
+        "global_end_ms": 110960
+      }
+    ]
+  },
+  {
+    "slide_idx": 9,
+    "start_ms": 111740,
+    "end_ms": 131140,
+    "duration_ms": 19400,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "element",
+        "label": "Element 1",
+        "file_slug": "slide9_01_element1",
+        "text": "Tax avoidance arrest cheyyan ulla Sections 102 to 106 Unexplained Income table analyze cheyyam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 111740,
+        "global_end_ms": 114740
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "Sec 102",
+        "file_slug": "slide9_02_card_02",
+        "text": "Section 102 under-il books-il ulla cash credits source satisfactorily explain cheythillengil deemed income aakum.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 115020,
+        "global_end_ms": 118020
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "Sec 103",
+        "file_slug": "slide9_03_card_03",
+        "text": "Section 103 covers unexplained investments where source or nature of funds is not offered to AO satisfaction.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 118300,
+        "global_end_ms": 121300
+      },
+      {
+        "part": 4,
+        "shape": "card",
+        "label": "Sec 104",
+        "file_slug": "slide9_04_card_04",
+        "text": "Section 104 deals with physical unexplained money, bullion, gold jewellery, or Virtual Digital Assets.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 121580,
+        "global_end_ms": 124580
+      },
+      {
+        "part": 5,
+        "shape": "card",
+        "label": "Sec 105",
+        "file_slug": "slide9_05_card_05",
+        "text": "Section 105 taxes unexplained expenditure. Statutory rule is strict: ZERO expense deduction allowed against this!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 124860,
+        "global_end_ms": 127860
+      },
+      {
+        "part": 6,
+        "shape": "card",
+        "label": "Sec 106",
+        "file_slug": "slide9_06_card_06",
+        "text": "Section 106 taxes hundi borrowings or repayments made via cash or bearer cheque as deemed income.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 16400,
+        "slide_rel_end_ms": 19400,
+        "global_start_ms": 128140,
+        "global_end_ms": 131140
+      }
+    ]
+  },
+  {
+    "slide_idx": 10,
+    "start_ms": 131920,
+    "end_ms": 154600,
+    "duration_ms": 22680,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "bento",
+        "label": "Tax Rate & Penal Consequences u/s 107 & 195",
+        "file_slug": "slide10_01_bento",
+        "text": "Unexplained receipts across Sec 102 to 106 are hit by punitive tax rates u/s 107 & 195.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 131920,
+        "global_end_ms": 134920
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "Flat Tax Rate",
+        "file_slug": "slide10_02_card_02",
+        "text": "Section 107 prescribe cheyyunnat flat 30% base tax rate aanu, irrespective of slab rates.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 135200,
+        "global_end_ms": 138200
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "Mandatory Surcharge",
+        "file_slug": "slide10_03_card_03",
+        "text": "Section 195 under-il 25% flat surcharge straightaway apply cheyyum, regardless of total income level.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 138480,
+        "global_end_ms": 141480
+      },
+      {
+        "part": 4,
+        "shape": "card",
+        "label": "Health & Education Cess",
+        "file_slug": "slide10_04_card_04",
+        "text": "Standard 4% Health & Education cess is computed on the aggregate of tax and surcharge.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 141760,
+        "global_end_ms": 144760
+      },
+      {
+        "part": 5,
+        "shape": "card",
+        "label": "Effective 39% Rate",
+        "file_slug": "slide10_05_card_05",
+        "text": "Combine cheythal 30% + 25% surcharge + 4% cess = solid 39% effective tax rate impact!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 145040,
+        "global_end_ms": 148040
+      },
+      {
+        "part": 6,
+        "shape": "card",
+        "label": "No Basic Exemption",
+        "file_slug": "slide10_06_card_06",
+        "text": "Basic exemption limit threshold ipparathu apply cheyyan patulla \u2014 absolute flat tax!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 16400,
+        "slide_rel_end_ms": 19400,
+        "global_start_ms": 148320,
+        "global_end_ms": 151320
+      },
+      {
+        "part": 7,
+        "shape": "card",
+        "label": "No Deductions / Set-off",
+        "file_slug": "slide10_07_card_07",
+        "text": "Section 107 strictly prohibits any expense deduction, allowance, or current/brought forward loss set-off!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 19680,
+        "slide_rel_end_ms": 22680,
+        "global_start_ms": 151600,
+        "global_end_ms": 154600
+      }
+    ]
+  },
+  {
+    "slide_idx": 11,
+    "start_ms": 155380,
+    "end_ms": 171500,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "trap",
+        "label": "Exam Traps on Income & Unexplained Provisions",
+        "file_slug": "slide11_01_trap",
+        "text": "Exam room-il repeating traps avoid cheyyan e key rules mind-il vekkuka.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 155380,
+        "global_end_ms": 158380
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "trap",
+        "file_slug": "slide11_02_card_02",
+        "text": "Common mistake is applying regular slab rates or basic exemption limit to cash credits u/s 102.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 158660,
+        "global_end_ms": 161660
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "tip",
+        "file_slug": "slide11_03_card_03",
+        "text": "Always apply flat 39% effective tax rate u/s 107 without any expense deduction, slab benefit, or loss set-off.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 161940,
+        "global_end_ms": 164940
+      },
+      {
+        "part": 4,
+        "shape": "element",
+        "label": "Element 4",
+        "file_slug": "slide11_04_element4",
+        "text": "Don't mix salary standard deduction amounts across regimes!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 165220,
+        "global_end_ms": 168220
+      },
+      {
+        "part": 5,
+        "shape": "element",
+        "label": "Element 5",
+        "file_slug": "slide11_05_element5",
+        "text": "Remember: Default regime offers \u20b975,000 standard deduction, while optional regime u/s 202(4) caps it at \u20b950,000!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 168500,
+        "global_end_ms": 171500
+      }
+    ]
+  }
+]
