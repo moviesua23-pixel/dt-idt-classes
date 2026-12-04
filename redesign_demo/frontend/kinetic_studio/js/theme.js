@@ -1,7 +1,7 @@
 // -*- coding: utf-8 -*-
 // static/js/theme.js
-// Statutory Kinetic Studio - Design Tokens & Theme System
-// Restrained, consistent, broadcast-quality design system (Stripe / Linear / Kurzgesagt inspired).
+// Statutory Kinetic Studio - Upgraded Colorful & Professional Design System
+// High-clarity semantic color architecture for CA Direct Tax & Indirect Tax classes.
 
 (function() {
   const THEME = {
@@ -12,20 +12,22 @@
     SAFE_MARGIN_Y: 32,
     GRID_UNIT: 8,
 
-    // 2. Palette: Slate Neutrals + Semantic Accents
+    // 2. Palette: Luminous Neutrals + Persistent Semantic Accents (60-30-10 System)
     colors: {
-      // Light Mode (Default)
+      // Light Mode (Default — Luminous Cool-White Stage)
       light: {
-        bg: "#F8FAFC",              // Slate-50 clean canvas
-        bgCard: "#FFFFFF",          // Pure white surface
-        bgMuted: "#F1F5F9",         // Slate-100 container
+        bg: "#F6F8FC",              // Luminous cool-white canvas
+        bgCard: "#FFFFFF",          // Pure white elevated card
+        bgMuted: "#EFF3FA",         // Soft cool container
         bgSubtle: "#E2E8F0",        // Slate-200 subtle fill
         border: "#CBD5E1",          // Slate-300 clean outline
         borderStrong: "#94A3B8",    // Slate-400
-        textPrimary: "#0F172A",     // Slate-900 high contrast
-        textSecondary: "#475569",   // Slate-600 readable body
+        textPrimary: "#0F172A",     // Slate-900 high contrast (AAA)
+        textSecondary: "#334155",   // Slate-700 crisp body
         textMuted: "#64748B",       // Slate-500 secondary meta
-        headerBg: "#FFFFFF",
+        headerBg: "#312E81",        // Deep Royal Indigo header
+        headerGradStart: "#1E1B4B",
+        headerGradEnd: "#4338CA",
         captionBg: "#FFFFFF",
       },
       // Dark Mode Variant
@@ -39,38 +41,52 @@
         textPrimary: "#F8FAFC",     // Slate-50
         textSecondary: "#CBD5E1",   // Slate-300
         textMuted: "#94A3B8",       // Slate-400
-        headerBg: "#131B2E",
+        headerBg: "#1E1B4B",
+        headerGradStart: "#0F172A",
+        headerGradEnd: "#312E81",
         captionBg: "#131B2E",
       },
-      // Semantic Accents (Max 2 accent colors per scene)
+      // Semantic Accents with Persistent Pastel Surface Tints
       accent: {
         indigo: {
           main: "#4F46E5",
           dark: "#312E81",
           light: "#EEF2FF",
+          tint: "#F5F7FF",
           border: "#C7D2FE",
-          label: "Parties & Contracts"
+          label: "Direct Tax, Main Provisions & Parties"
         },
         emerald: {
           main: "#059669",
-          dark: "#064E3B",
+          dark: "#065F46",
           light: "#ECFDF5",
+          tint: "#F2FBF7",
           border: "#A7F3D0",
-          label: "Valid, Compliant & Recovered"
+          label: "Indirect Tax, YES Paths, Valid & Additions"
         },
         amber: {
           main: "#D97706",
-          dark: "#78350F",
+          dark: "#92400E",
           light: "#FFFBEB",
+          tint: "#FFFDF2",
           border: "#FDE68A",
-          label: "Time, Limitation & Currency"
+          label: "Timelines, Provisos, Amendments & Limits"
         },
         crimson: {
-          main: "#DC2626",
-          dark: "#7F1D1D",
-          light: "#FEF2F2",
-          border: "#FECACA",
-          label: "Breach, Penalty & Exclusion"
+          main: "#E11D48",
+          dark: "#9F1239",
+          light: "#FFF1F2",
+          tint: "#FFF5F6",
+          border: "#FECDD3",
+          label: "Exam Traps, NO Paths, Exceptions & Deductions"
+        },
+        violet: {
+          main: "#7C3AED",
+          dark: "#5B21B6",
+          light: "#F5F3FF",
+          tint: "#FAF8FF",
+          border: "#DDD6FE",
+          label: "Case Law, Formulas & Special Rates"
         }
       }
     },
@@ -78,54 +94,55 @@
     // Current Mode ('light' | 'dark')
     mode: "light",
 
-    // 3. One Light Source & Two-Layer Shadow Recipe
-    // Top-left light source: dx=0, dy=2 to 8
+    // 3. Soft Layered Shadows (Elevated Ed-Tech Depth)
     shadows: {
       card: [
-        { x: 0, y: 1, blur: 3, color: "rgba(15, 23, 42, 0.04)" },  // Ambient
-        { x: 0, y: 4, blur: 12, color: "rgba(15, 23, 42, 0.08)" }  // Direct
+        { x: 0, y: 2, blur: 6, color: "rgba(30, 27, 75, 0.05)" },
+        { x: 0, y: 6, blur: 18, color: "rgba(30, 27, 75, 0.08)" }
       ],
       hover: [
-        { x: 0, y: 2, blur: 6, color: "rgba(15, 23, 42, 0.06)" },
-        { x: 0, y: 8, blur: 20, color: "rgba(15, 23, 42, 0.12)" }
+        { x: 0, y: 4, blur: 10, color: "rgba(79, 70, 229, 0.10)" },
+        { x: 0, y: 10, blur: 24, color: "rgba(30, 27, 75, 0.14)" }
       ],
       modal: [
-        { x: 0, y: 4, blur: 16, color: "rgba(15, 23, 42, 0.08)" },
-        { x: 0, y: 16, blur: 32, color: "rgba(15, 23, 42, 0.16)" }
+        { x: 0, y: 6, blur: 20, color: "rgba(15, 23, 42, 0.10)" },
+        { x: 0, y: 18, blur: 36, color: "rgba(15, 23, 42, 0.18)" }
       ]
     },
 
-    // 4. One Corner Radius Scale: 4 / 8 / 12px
+    // 4. Unified Corner Radius Scale: 6 / 10 / 14px
     radii: {
-      sm: 4,    // Small badge, status pill, tag
-      md: 8,    // Cards, inputs, buttons, tokens
-      lg: 12    // Stage frames, modal dialogs, parchments
+      sm: 6,
+      md: 10,
+      lg: 14
     },
 
-    // 5. One Stroke Width: 1.5px
-    strokeWidth: 1.5,
+    // 5. Consistent Vector Stroke Width: 2px
+    strokeWidth: 2.0,
 
-    // 6. Typography Scale (11 / 13 / 16 / 22 / 32px)
+    // 6. Unified Typography Scale (13px Minimum Floor + Malayalam Support)
     typography: {
-      caption: "500 11px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      captionBold: "700 11px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      body: "500 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      bodyBold: "700 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      title: "600 16px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      titleBold: "800 16px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      headline: "700 22px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      hero: "800 32px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
-      monoBadge: "700 11px 'JetBrains Mono', monospace",
-      monoStat: "700 16px 'JetBrains Mono', monospace",
+      caption: "600 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      captionBold: "700 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      body: "500 16px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      bodyBold: "700 16px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      title: "700 18px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      titleBold: "800 18px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      headline: "800 24px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      hero: "800 34px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif",
+      monoBadge: "700 12.5px 'JetBrains Mono', monospace",
+      monoStat: "700 17px 'JetBrains Mono', monospace",
       monoHero: "800 28px 'JetBrains Mono', monospace"
     },
 
-    // Get current color palette
     getThemeColors() {
       return this.colors[this.mode];
     },
 
-    // Toggle Dark/Light Mode
+    getSemanticPalette(name) {
+      return this.colors.accent[name] || this.colors.accent.indigo;
+    },
+
     setMode(mode) {
       if (mode === "dark" || mode === "light") {
         this.mode = mode;
@@ -135,7 +152,6 @@
       this.setMode(mode);
     },
 
-    // Check prefers-reduced-motion
     prefersReducedMotion() {
       if (typeof window !== "undefined" && window.matchMedia) {
         return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -143,14 +159,14 @@
       return false;
     },
 
-    // Ensure all critical fonts are preloaded before rendering the first frame
     async ensureFontsLoaded() {
       if (typeof document !== "undefined" && document.fonts && document.fonts.load) {
         try {
           await Promise.all([
             document.fonts.load("600 16px 'Plus Jakarta Sans'"),
+            document.fonts.load("800 22px 'Plus Jakarta Sans'"),
             document.fonts.load("700 16px 'JetBrains Mono'"),
-            document.fonts.load("500 13px 'Noto Sans Malayalam'")
+            document.fonts.load("500 16px 'Noto Sans Malayalam'")
           ]);
           return true;
         } catch (e) {
@@ -162,6 +178,5 @@
     }
   };
 
-  // Expose to window
   window.THEME = THEME;
 })();

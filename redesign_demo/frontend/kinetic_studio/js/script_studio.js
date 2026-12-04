@@ -2322,9 +2322,9 @@
 
     nodes.forEach(n => {
       n.w = n.level === 1 ? (baseW + 20) : (n.level === 2 ? baseW : (baseW - 10));
-      const font = n.level === 1 ? "700 17.5px 'Inter', -apple-system, sans-serif" :
-                   (n.level === 2 ? "600 15px 'Inter', -apple-system, sans-serif" :
-                                    "600 13.5px 'Inter', -apple-system, sans-serif");
+      const font = n.level === 1 ? "700 17.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" :
+                   (n.level === 2 ? "600 15px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" :
+                                    "600 13.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif");
       const maxTextW = n.w - 26;
 
       // Wrap text into multiple lines
@@ -3802,7 +3802,7 @@
     ctx.save();
     ctx.translate(0, 36);
 
-    ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 13.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif";
     const rawW = ctx.measureText(text).width;
 
     // Check if it fits on a single line comfortably (up to 240px wide)
@@ -3869,7 +3869,7 @@
     // Category / Role Tag on top of chip
     if (category) {
       const catText = category.toUpperCase();
-      ctx.font = "800 8.5px 'JetBrains Mono', monospace";
+      ctx.font = "700 11px 'JetBrains Mono', monospace";
       const catW = ctx.measureText(catText).width + 12;
       const catH = 14;
       const catX = -catW / 2;
@@ -3890,7 +3890,7 @@
     }
 
     // Main Text Label - Vertically and Horizontally Centered
-    ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 13.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif";
     ctx.fillStyle = themeColors.textPrimary || "#0F172A";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -5715,14 +5715,14 @@
     ctx.textBaseline = "middle";
     ctx.fillText("STATUTORY FORMULA COMPUTATION", cardX + 54, cardY + 20);
 
-    ctx.font = "700 9.5px 'JetBrains Mono', monospace";
+    ctx.font = "700 11.5px 'JetBrains Mono', monospace";
     ctx.fillStyle = "#64748B";
     ctx.fillText("MATHEMATICAL EQUATION ENGINE", cardX + 54, cardY + 35);
 
     // Right Badge
     const termCount = actor.formulaData.totalTerms || 1;
     const badgeText = `${termCount} ${termCount === 1 ? 'TERM' : 'TERMS'}`;
-    ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.font = "700 12px 'JetBrains Mono', monospace";
     const bW = ctx.measureText(badgeText).width + 26;
     const bX = cardX + cardW - bW - 16;
     const bY = cardY + 14;
@@ -5864,7 +5864,7 @@
 
     // Title
     ctx.fillStyle = "#F8FAFC";
-    ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+    ctx.font = "700 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.letterSpacing = "0.5px";
@@ -5878,7 +5878,7 @@
     });
     const metCount = visibleItems.filter(it => it.status && (it.status.val === "ok" || it.status.isOk === true)).length;
     const summaryText = `${metCount}/${N} MET`;
-    ctx.font = "600 11px 'Inter', -apple-system, sans-serif";
+    ctx.font = "600 11px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const sumW = ctx.measureText(summaryText).width + 20;
     const sumH = 22;
     const sumX = cardX + cardW - 20 - sumW;
@@ -5969,7 +5969,7 @@
 
       // Item Text Label
       ctx.fillStyle = "#F1F5F9";
-      ctx.font = "600 13.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "600 13.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.letterSpacing = "0.2px";
@@ -6000,7 +6000,7 @@
       ctx.stroke();
 
       ctx.fillStyle = isOk ? "#6EE7B7" : "#FCA5A5";
-      ctx.font = "700 10.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "700 10.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.letterSpacing = "0.4px";
@@ -6210,14 +6210,14 @@
         const gateTitle = gateItem.text || "Statutory Exemption Gate";
 
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "700 15px 'Inter', -apple-system, sans-serif";
+        ctx.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.letterSpacing = "0.3px";
         ctx.fillText(gateTitle, textStartX, gateY + 24);
 
         // Subtitle note
-        ctx.font = "600 11px 'Inter', -apple-system, sans-serif";
+        ctx.font = "600 11px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
         if (isUnlocked) {
           ctx.fillStyle = "#6EE7B7";
           ctx.fillText("ALL STATUTORY CONDITIONS MET • EXEMPTION UNLOCKED", textStartX, gateY + 46);
@@ -6254,7 +6254,7 @@
         ctx.stroke();
 
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+        ctx.font = "800 11.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.letterSpacing = "0.6px";
@@ -6416,7 +6416,7 @@
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 12); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#475569";
-    ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.font = "700 12px 'JetBrains Mono', monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(`${N} PRINCIPLES`, pillX + pillW / 2, pillY + pillH / 2);
 
@@ -6534,7 +6534,7 @@
     const pillX = cardX + cardW - pillW - 20; const pillY = cardY + 18;
     ctx.fillStyle = "#F0F9FF"; ctx.strokeStyle = "#BAE6FD"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 12); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#0369A1"; ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#0369A1"; ctx.font = "700 12px 'JetBrains Mono', monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(`${N} STAGES`, pillX + pillW / 2, pillY + pillH / 2);
 
@@ -6670,7 +6670,7 @@
     const pillX = cardX + cardW - pillW - 20; const pillY = cardY + 20;
     ctx.fillStyle = "#FFFBEB"; ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#92400E"; ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#92400E"; ctx.font = "700 12px 'JetBrains Mono', monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(`${N} CLAUSES`, pillX + pillW / 2, pillY + pillH / 2);
 
@@ -6761,7 +6761,7 @@
     const pillW = 80; const pillH = 22;
     const pillX = cardX + cardW - pillW - 24; const pillY = cardY + 17;
     ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 11); ctx.fill();
-    ctx.fillStyle = "#334155"; ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#334155"; ctx.font = "700 12px 'JetBrains Mono', monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(`${N} ITEMS`, pillX + pillW / 2, pillY + pillH / 2);
 
@@ -6878,7 +6878,7 @@
     const pillX = cardX + cardW - pillW - 20; const pillY = cardY + 19;
     ctx.fillStyle = "rgba(15, 23, 42, 0.8)"; ctx.strokeStyle = "#06B6D4"; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 12); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#38BDF8"; ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#38BDF8"; ctx.font = "700 12px 'JetBrains Mono', monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(`${N} DIRECTIVES`, pillX + pillW / 2, pillY + pillH / 2);
 
@@ -7135,17 +7135,17 @@
     // Auto-fit title font size
     const maxTextW = 980;
     let fontSize = 48;
-    let titleFont = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+    let titleFont = `800 ${fontSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
     let titleLines = wrapMindMapText(ctx, titleText, maxTextW, titleFont);
     while (titleLines.length > 3 && fontSize > 30) {
       fontSize -= 4;
-      titleFont = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+      titleFont = `800 ${fontSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
       titleLines = wrapMindMapText(ctx, titleText, maxTextW, titleFont);
     }
     const titleLineH = Math.round(fontSize * 1.24);
     const titleBlockH = titleLines.length * titleLineH;
 
-    const subFont = "600 24px 'Inter', -apple-system, sans-serif";
+    const subFont = "600 24px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const subLines = hasSubtitle ? wrapMindMapText(ctx, subtitleText, 880, subFont) : [];
     const subLineH = 34;
     const subBlockH = subLines.length * subLineH;
@@ -7257,7 +7257,7 @@
       ctx.strokeStyle = "rgba(165, 180, 252, 0.65)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
-      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+      ctx.font = "700 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.fillStyle = "#C7D2FE";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -7370,7 +7370,7 @@
     ctx.beginPath();
     ctx.roundRect(px, py, pillW, pillH, 13);
     ctx.fill();
-    ctx.font = "700 11px 'Inter', -apple-system, sans-serif";
+    ctx.font = "700 11px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     ctx.fillStyle = "#A5B4FC";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -7380,10 +7380,10 @@
     const textCenterX = bx + 136 + (bannerW - 152) / 2;
     const maxTextW = bannerW - 168;
     let fontSize = 22;
-    ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+    ctx.font = `800 ${fontSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
     while (fontSize > 15 && ctx.measureText(titleText).width > maxTextW) {
       fontSize -= 1;
-      ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.font = `800 ${fontSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
     }
     ctx.fillStyle = "#F8FAFC";
     ctx.textAlign = "center";
@@ -7408,7 +7408,7 @@
 
     const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
     const cardX = 90, cardW = 1100;
-    const textFont = "500 19.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 19.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 29;
     const textMaxW = cardW - 108;
 
@@ -7448,7 +7448,7 @@
       ctx.shadowBlur = isActive ? 18 : 10;
       ctx.shadowOffsetY = 4;
 
-      ctx.fillStyle = isActive ? "#F0F7FF" : "#FFFFFF";
+      ctx.fillStyle = isActive ? "#EEF2FF" : "#F8FAFF";
       ctx.beginPath();
       ctx.roundRect(box.x, drawY, box.w, box.h, 12);
       ctx.fill();
@@ -7466,12 +7466,12 @@
       }
 
       const badgeX = box.x + 22, badgeY = drawY + 20;
-      ctx.fillStyle = isActive ? "#2563EB" : "#E2E8F0";
+      ctx.fillStyle = isActive ? "#4F46E5" : "#E0E7FF";
       ctx.beginPath();
-      ctx.roundRect(badgeX, badgeY, 34, 28, 7);
+      ctx.roundRect(badgeX, badgeY, 36, 30, 8);
       ctx.fill();
-      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
-      ctx.fillStyle = isActive ? "#FFFFFF" : "#334155";
+      ctx.font = "800 13.5px 'JetBrains Mono', monospace";
+      ctx.fillStyle = isActive ? "#FFFFFF" : "#3730A3";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(String(i + 1).padStart(2, "0"), badgeX + 17, badgeY + 14.5);
@@ -7507,40 +7507,46 @@
     if (headAlpha <= 0.01) return;
     ctx.save();
     ctx.globalAlpha = headAlpha;
-    const hx = 70, hy = 28, hw = 1140, hh = 62;
+    const hx = 70, hy = 24, hw = 1140, hh = 64;
 
-    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
-    ctx.shadowBlur = 14;
-    ctx.shadowOffsetY = 4;
+    ctx.shadowColor = "rgba(49, 46, 129, 0.22)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 5;
 
-    ctx.fillStyle = "#FFFFFF";
+    // Royal Indigo Gradient Banner (cohesive with dark title slides, vibrant & authoritative)
+    const hdrGrad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
+    hdrGrad.addColorStop(0, "#1E1B4B");
+    hdrGrad.addColorStop(0.55, "#312E81");
+    hdrGrad.addColorStop(1, "#4338CA");
+    ctx.fillStyle = hdrGrad;
     ctx.beginPath();
-    ctx.roundRect(hx, hy, hw, hh, 12);
+    ctx.roundRect(hx, hy, hw, hh, 14);
     ctx.fill();
     ctx.shadowColor = "transparent";
 
+    // Subtle luminous top-edge sheen
+    ctx.strokeStyle = "rgba(165, 180, 252, 0.32)";
     ctx.lineWidth = 1.2;
-    ctx.strokeStyle = "#CBD5E1";
     ctx.stroke();
 
-    // Left Corporate Navy-Cobalt Bar
-    ctx.fillStyle = "#1E3A8A";
+    // Warm Amber-Gold Accent Bar on Left
+    ctx.fillStyle = "#F59E0B";
     ctx.beginPath();
-    ctx.roundRect(hx, hy, 6, hh, [12, 0, 0, 12]);
+    ctx.roundRect(hx + 8, hy + 12, 5, hh - 24, 2.5);
     ctx.fill();
 
-    // Category Tag Pill
-    ctx.font = "800 11px 'Inter', -apple-system, sans-serif";
-    const pillW = Math.max(118, ctx.measureText(badgeText).width + 26);
-    const pillH = 26, px = hx + 22, py = hy + (hh - pillH) / 2;
-    ctx.fillStyle = "#EFF6FF";
+    // Glowing Category Tag Pill
+    ctx.font = "800 12px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const pillW = Math.max(126, ctx.measureText(badgeText).width + 28);
+    const pillH = 28, px = hx + 24, py = hy + (hh - pillH) / 2;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
     ctx.beginPath();
-    ctx.roundRect(px, py, pillW, pillH, 6);
+    ctx.roundRect(px, py, pillW, pillH, 8);
     ctx.fill();
-    ctx.strokeStyle = "#BFDBFE";
+    ctx.strokeStyle = "rgba(199, 210, 254, 0.45)";
     ctx.lineWidth = 1;
     ctx.stroke();
-    ctx.fillStyle = "#1D4ED8";
+    ctx.fillStyle = "#FEF3C7";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(badgeText, px + pillW / 2, py + pillH / 2 + 0.5);
@@ -7550,26 +7556,30 @@
     const pl = window.PRESENTATION_PLAYER;
     if (pl && pl.data && Array.isArray(pl.data.scenes) && pl.data.scenes.length > 0) {
       const sText = `Slide ${(pl.currentSlideIdx || 0) + 1} / ${pl.data.scenes.length}`;
-      ctx.font = "700 11.5px 'Inter', -apple-system, sans-serif";
-      slidePillW = Math.max(76, ctx.measureText(sText).width + 20);
-      const spx = hx + hw - slidePillW - 18, spy = hy + (hh - 26) / 2;
-      ctx.fillStyle = "#F1F5F9";
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      slidePillW = Math.max(84, ctx.measureText(sText).width + 22);
+      const spx = hx + hw - slidePillW - 18, spy = hy + (hh - 28) / 2;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.35)";
       ctx.beginPath();
-      ctx.roundRect(spx, spy, slidePillW, 26, 6);
+      ctx.roundRect(spx, spy, slidePillW, 28, 8);
       ctx.fill();
-      ctx.fillStyle = "#475569";
+      ctx.strokeStyle = "rgba(199, 210, 254, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "#E0E7FF";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(sText, spx + slidePillW / 2, spy + 13.5);
+      ctx.fillText(sText, spx + slidePillW / 2, spy + 14.5);
     }
+
     const maxTitleW = hw - (textStartX - hx) - (slidePillW ? slidePillW + 34 : 24);
-    let titleSize = 21;
-    ctx.font = `700 ${titleSize}px 'Inter', -apple-system, sans-serif`;
+    let titleSize = 22;
+    ctx.font = `800 ${titleSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
     while (titleSize > 15 && ctx.measureText(headingText).width > maxTitleW) {
       titleSize -= 1;
-      ctx.font = `700 ${titleSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.font = `800 ${titleSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
     }
-    ctx.fillStyle = "#0F172A";
+    ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(headingText, textStartX, hy + hh / 2 + 1, maxTitleW);
@@ -7637,36 +7647,68 @@
     const centerX = 640;
 
     ctx.save();
-    // Left Column Banner (Executive Cobalt)
-    ctx.fillStyle = "#1E3A8A";
+    // Persistent Soft Pastel Column Backing Panels (Left Sky-Cobalt, Right Mint-Emerald)
+    ctx.save();
+    ctx.fillStyle = "#EFF6FF";
+    ctx.strokeStyle = "#BFDBFE";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(leftX - 10, hdrY - 4, sideW + 20, 694 - hdrY, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#ECFDF5";
+    ctx.strokeStyle = "#A7F3D0";
+    ctx.beginPath();
+    ctx.roundRect(rightX - 10, hdrY - 4, sideW + 20, 694 - hdrY, 16);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Left Column Banner (Vibrant Royal Blue Gradient)
+    const lHdrGrad = ctx.createLinearGradient(leftX, hdrY, leftX + sideW, hdrY);
+    lHdrGrad.addColorStop(0, "#1D4ED8");
+    lHdrGrad.addColorStop(1, "#2563EB");
+    ctx.fillStyle = lHdrGrad;
     ctx.beginPath();
     ctx.roundRect(leftX, hdrY, sideW, hdrH, 10);
     ctx.fill();
-    ctx.font = "800 15.5px 'Inter', -apple-system, sans-serif";
+    ctx.font = "800 15.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText((actor.leftCol || "Option A").toUpperCase(), leftX + sideW / 2, hdrY + hdrH / 2 + 0.5, sideW - 28);
 
-    // Right Column Banner (Forest Emerald)
-    ctx.fillStyle = "#065F46";
+    // Right Column Banner (Vibrant Emerald Gradient)
+    const rHdrGrad = ctx.createLinearGradient(rightX, hdrY, rightX + sideW, hdrY);
+    rHdrGrad.addColorStop(0, "#047857");
+    rHdrGrad.addColorStop(1, "#059669");
+    ctx.fillStyle = rHdrGrad;
     ctx.beginPath();
     ctx.roundRect(rightX, hdrY, sideW, hdrH, 10);
     ctx.fill();
     ctx.fillStyle = "#FFFFFF";
     ctx.fillText((actor.rightCol || "Option B").toUpperCase(), rightX + sideW / 2, hdrY + hdrH / 2 + 0.5, sideW - 28);
 
-    // Center VS Badge
-    ctx.fillStyle = "#FFFFFF";
+    // Center Warm Amber-Gold VS Badge
+    ctx.save();
+    ctx.shadowColor = "rgba(217, 119, 6, 0.35)";
+    ctx.shadowBlur = 12;
+    const vsGrad = ctx.createLinearGradient(centerX - 22, hdrY, centerX + 22, hdrY + hdrH);
+    vsGrad.addColorStop(0, "#F59E0B");
+    vsGrad.addColorStop(1, "#D97706");
+    ctx.fillStyle = vsGrad;
     ctx.beginPath();
-    ctx.arc(centerX, hdrY + hdrH / 2, 19, 0, Math.PI * 2);
+    ctx.arc(centerX, hdrY + hdrH / 2, 22, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "#CBD5E1";
-    ctx.lineWidth = 2;
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 2.5;
     ctx.stroke();
-    ctx.font = "800 12.5px 'Inter', -apple-system, sans-serif";
-    ctx.fillStyle = "#0F172A";
+    ctx.font = "800 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
     ctx.fillText("VS", centerX, hdrY + hdrH / 2 + 0.5);
+    ctx.restore();
     ctx.restore();
 
     if (rows.length === 0) return;
@@ -7674,7 +7716,7 @@
     if (lastIdx < 0) return;
 
     const viewTop = 152, viewBottom = 692, viewH = viewBottom - viewTop;
-    const textFont = "500 17.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 17.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 25;
 
     let curY = viewTop + 6;
@@ -7712,7 +7754,7 @@
 
       let cardY = drawY;
       if (b.item.basis) {
-        ctx.font = "700 11.5px 'Inter', -apple-system, sans-serif";
+        ctx.font = "700 11.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
         const basisTxt = b.item.basis.toUpperCase();
         const chipW = Math.min(460, Math.max(140, ctx.measureText(basisTxt).width + 28));
         ctx.fillStyle = isActive ? "#1E3A8A" : "#E2E8F0";
@@ -7765,7 +7807,7 @@
       ctx.beginPath();
       ctx.arc(centerX, cardY + b.cardH / 2, 13, 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+      ctx.font = "700 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.fillStyle = isActive ? "#FFFFFF" : "#475569";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -7796,7 +7838,7 @@
 
     const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
     const spineX = 205, cardX = 258, cardW = 922;
-    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 27;
 
     let curY = viewTop + 10;
@@ -7819,8 +7861,12 @@
     if (lastIdx >= 1) {
       const firstY = measured[0].y + measured[0].h / 2 - scrollY;
       const lastY = measured[lastIdx].y + measured[lastIdx].h / 2 - scrollY;
-      ctx.strokeStyle = "#94A3B8";
-      ctx.lineWidth = 3;
+      const spineGrad = ctx.createLinearGradient(spineX, firstY, spineX, Math.max(firstY + 1, lastY));
+      spineGrad.addColorStop(0, "#4F46E5");
+      spineGrad.addColorStop(0.5, "#0284C7");
+      spineGrad.addColorStop(1, "#059669");
+      ctx.strokeStyle = spineGrad;
+      ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.moveTo(spineX, firstY);
       ctx.lineTo(spineX, lastY);
@@ -7841,14 +7887,14 @@
       ctx.globalAlpha = eased;
 
       // Date Pill on left of spine
-      ctx.font = "700 12.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "700 12.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       const dLabel = (b.item.dateLabel || `STEP ${i + 1}`).toUpperCase();
       const dW = Math.min(155, Math.max(88, ctx.measureText(dLabel).width + 24));
-      ctx.fillStyle = isActive ? "#1E3A8A" : "#FFFFFF";
+      ctx.fillStyle = isActive ? "#4F46E5" : "#EEF2FF";
       ctx.beginPath();
       ctx.roundRect(spineX - dW - 22, cy - 16, dW, 32, 16);
       ctx.fill();
-      ctx.strokeStyle = isActive ? "#1E3A8A" : "#CBD5E1";
+      ctx.strokeStyle = isActive ? "#312E81" : "#A5B4FC";
       ctx.lineWidth = 1.4;
       ctx.stroke();
       ctx.fillStyle = isActive ? "#FFFFFF" : "#1E293B";
@@ -7875,7 +7921,7 @@
       ctx.shadowColor = isActive ? "rgba(37, 99, 235, 0.14)" : "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = isActive ? 16 : 8;
       ctx.shadowOffsetY = 3;
-      ctx.fillStyle = isActive ? "#F0F7FF" : "#FFFFFF";
+      ctx.fillStyle = isActive ? "#EEF2FF" : "#F8FAFF";
       ctx.beginPath();
       ctx.roundRect(b.x, drawY, b.w, b.h, 12);
       ctx.fill();
@@ -7915,7 +7961,7 @@
 
     const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
     const baseX = 90, baseW = 1100;
-    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 27;
 
     let curY = viewTop + 8;
@@ -7963,13 +8009,13 @@
       ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = isActive ? 16 : 8;
       ctx.shadowOffsetY = 3;
-      ctx.fillStyle = isActive ? b.st.activeBg : "#FFFFFF";
+      ctx.fillStyle = isActive ? b.st.pillBg : b.st.activeBg;
       ctx.beginPath();
       ctx.roundRect(b.x, drawY, b.w, b.h, 12);
       ctx.fill();
       ctx.shadowColor = "transparent";
       ctx.lineWidth = isActive ? 2.0 : 1.0;
-      ctx.strokeStyle = isActive ? b.st.color : "#CBD5E1";
+      ctx.strokeStyle = isActive ? b.st.color : b.st.color + "55";
       ctx.stroke();
 
       ctx.fillStyle = b.st.color;
@@ -7977,7 +8023,7 @@
       ctx.roundRect(b.x, drawY + 10, 5, b.h - 20, 2.5);
       ctx.fill();
 
-      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "800 11.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       const pw = ctx.measureText(b.st.label).width + 24;
       ctx.fillStyle = b.st.pillBg;
       ctx.beginPath();
@@ -8030,7 +8076,7 @@
       ctx.stroke();
     }
 
-    ctx.font = "700 14px 'Inter', -apple-system, sans-serif";
+    ctx.font = "700 14px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
@@ -8044,8 +8090,8 @@
     if (lastIdx < 0) return;
 
     const viewTop = hdrY + hdrH, viewBottom = 692, viewH = viewBottom - viewTop;
-    const textFont = "500 17px 'Inter', -apple-system, sans-serif";
-    const rateFont = "700 17px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 17px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const rateFont = "700 17px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 24;
 
     let curY = viewTop;
@@ -8141,7 +8187,7 @@
 
     const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
     const cardX = 90, cardW = 1100;
-    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 27;
 
     let curY = viewTop + 8;
@@ -8176,13 +8222,13 @@
       ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = isActive ? 16 : 8;
       ctx.shadowOffsetY = 3;
-      ctx.fillStyle = isActive ? b.st.activeBg : "#FFFFFF";
+      ctx.fillStyle = isActive ? b.st.pillBg : b.st.activeBg;
       ctx.beginPath();
       ctx.roundRect(b.x, drawY, b.w, b.h, 12);
       ctx.fill();
       ctx.shadowColor = "transparent";
       ctx.lineWidth = isActive ? 2.0 : 1.0;
-      ctx.strokeStyle = isActive ? b.st.color : "#CBD5E1";
+      ctx.strokeStyle = isActive ? b.st.color : b.st.color + "55";
       ctx.stroke();
 
       ctx.fillStyle = b.st.color;
@@ -8190,7 +8236,7 @@
       ctx.roundRect(b.x, drawY + 10, 5, b.h - 20, 2.5);
       ctx.fill();
 
-      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "800 11.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       const pw = ctx.measureText(b.st.label).width + 24;
       ctx.fillStyle = b.st.pillBg;
       ctx.beginPath();
@@ -8231,7 +8277,7 @@
     };
 
     const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
-    const textFont = "500 17.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 17.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 25;
 
     const rows = [];
@@ -8344,16 +8390,16 @@
       ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = isActive ? 16 : 8;
       ctx.shadowOffsetY = 3;
-      ctx.fillStyle = isActive ? st.activeBg : "#FFFFFF";
+      ctx.fillStyle = isActive ? st.pillBg : st.activeBg;
       ctx.beginPath();
       ctx.roundRect(x, cy, w, h, 12);
       ctx.fill();
       ctx.shadowColor = "transparent";
       ctx.lineWidth = isActive ? 2.0 : 1.2;
-      ctx.strokeStyle = isActive ? st.color : "#CBD5E1";
+      ctx.strokeStyle = isActive ? st.color : st.color + "66";
       ctx.stroke();
 
-      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "800 11.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.fillStyle = st.pillBg;
       ctx.beginPath();
       ctx.roundRect(x + 18, cy + 12, 86, 24, 6);
@@ -8425,16 +8471,16 @@
         ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
         ctx.shadowBlur = isActive ? 16 : 8;
         ctx.shadowOffsetY = 3;
-        ctx.fillStyle = isActive ? st.activeBg : "#FFFFFF";
+        ctx.fillStyle = isActive ? st.pillBg : st.activeBg;
         ctx.beginPath();
         ctx.roundRect(mr.x, cy, mr.w, mr.h, 12);
         ctx.fill();
         ctx.shadowColor = "transparent";
         ctx.lineWidth = isActive ? 2.0 : 1.2;
-        ctx.strokeStyle = isActive ? st.color : "#CBD5E1";
+        ctx.strokeStyle = isActive ? st.color : st.color + "66";
         ctx.stroke();
 
-        ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+        ctx.font = "800 11.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
         ctx.fillStyle = st.pillBg;
         ctx.beginPath();
         ctx.roundRect(mr.x + 18, cy + (mr.h - 30) / 2, 134, 30, 6);
@@ -8509,12 +8555,12 @@
   }
 
   function measureMathNode(ctx, node, fontSize) {
-    ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+    ctx.font = `800 ${fontSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
     if (node.type === "text" || node.type === "op") return { w: ctx.measureText(node.val).width, h: fontSize * 1.3, asc: fontSize * 0.65 };
     if (node.type === "sup") {
       const bm = measureMathNode(ctx, node.base, fontSize);
       const expSize = Math.max(11, Math.round(fontSize * 0.62));
-      ctx.font = `800 ${expSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.font = `800 ${expSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
       return { w: bm.w + ctx.measureText(node.exp).width + 2, h: bm.h + expSize * 0.45, asc: bm.asc + expSize * 0.3 };
     }
     if (node.type === "frac") {
@@ -8540,7 +8586,7 @@
   function drawMathNode(ctx, node, x, centerY, fontSize, color = "#FEF3C7") {
     const m = measureMathNode(ctx, node, fontSize);
     if (node.type === "text" || node.type === "op") {
-      ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.font = `800 ${fontSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
       ctx.fillStyle = node.type === "op" ? "#38BDF8" : color;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -8551,7 +8597,7 @@
       const bm = measureMathNode(ctx, node.base, fontSize);
       drawMathNode(ctx, node.base, x, centerY + 3, fontSize, color);
       const expSize = Math.max(11, Math.round(fontSize * 0.62));
-      ctx.font = `800 ${expSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.font = `800 ${expSize}px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif`;
       ctx.fillStyle = "#FBBF24";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -8621,7 +8667,11 @@
     ctx.shadowColor = "rgba(15, 23, 42, 0.16)";
     ctx.shadowBlur = 16;
     ctx.shadowOffsetY = 5;
-    ctx.fillStyle = "#0F172A";
+    const fGrad = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
+    fGrad.addColorStop(0, "#0F172A");
+    fGrad.addColorStop(0.55, "#1E1B4B");
+    fGrad.addColorStop(1, "#312E81");
+    ctx.fillStyle = fGrad;
     ctx.beginPath();
     ctx.roundRect(fx, fy, fw, fh, 14);
     ctx.fill();
@@ -8631,7 +8681,7 @@
     ctx.beginPath();
     ctx.roundRect(fx + fw / 2 - 74, fy + 10, 148, 22, 11);
     ctx.fill();
-    ctx.font = "800 10.5px 'Inter', -apple-system, sans-serif";
+    ctx.font = "800 10.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     ctx.fillStyle = "#FBBF24";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -8646,7 +8696,7 @@
 
     const viewTop = fy + fh + 14, viewBottom = 692, viewH = viewBottom - viewTop;
     const cardX = 90, cardW = 1100;
-    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 27;
 
     let curY = viewTop + 6;
@@ -8684,13 +8734,13 @@
       ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = isActive ? 16 : 8;
       ctx.shadowOffsetY = 3;
-      ctx.fillStyle = isActive ? vBg : "#FFFFFF";
+      ctx.fillStyle = vBg;
       ctx.beginPath();
       ctx.roundRect(b.x, drawY, b.w, b.h, 12);
       ctx.fill();
       ctx.shadowColor = "transparent";
       ctx.lineWidth = isActive ? 2.0 : 1.0;
-      ctx.strokeStyle = isActive ? vCol : "#CBD5E1";
+      ctx.strokeStyle = isActive ? vCol : vCol + "55";
       ctx.stroke();
 
       ctx.fillStyle = vCol;
@@ -8706,7 +8756,7 @@
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+      ctx.font = "700 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.fillStyle = vCol;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -8744,7 +8794,7 @@
 
     const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
     const cardX = 90, cardW = 1100;
-    const textFont = "500 19px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 19px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = 28;
     const hdrBandH = 44;
 
@@ -8780,13 +8830,13 @@
       ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = isActive ? 16 : 8;
       ctx.shadowOffsetY = 3;
-      ctx.fillStyle = isActive ? b.st.activeBg : "#FFFFFF";
+      ctx.fillStyle = isActive ? b.st.pillBg : b.st.activeBg;
       ctx.beginPath();
       ctx.roundRect(b.x, drawY, b.w, b.h, 12);
       ctx.fill();
       ctx.shadowColor = "transparent";
       ctx.lineWidth = isActive ? 2.0 : 1.0;
-      ctx.strokeStyle = isActive ? b.st.color : "#CBD5E1";
+      ctx.strokeStyle = isActive ? b.st.color : b.st.color + "55";
       ctx.stroke();
 
       ctx.fillStyle = b.st.hdrBg;
@@ -8799,7 +8849,7 @@
       ctx.roundRect(b.x, drawY + 10, 5, b.h - 20, 2.5);
       ctx.fill();
 
-      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "800 11.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       const pw = ctx.measureText(b.st.label).width + 24;
       ctx.fillStyle = b.st.pillBg;
       ctx.beginPath();
@@ -8810,7 +8860,7 @@
       ctx.textBaseline = "middle";
       ctx.fillText(b.st.label, b.x + 22 + pw / 2, drawY + 22.5);
 
-      ctx.font = "700 12px 'Inter', -apple-system, sans-serif";
+      ctx.font = "700 12px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.fillStyle = "#64748B";
       ctx.textAlign = "right";
       ctx.fillText(`ALERT #${String(i + 1).padStart(2, "0")}`, b.x + b.w - 22, drawY + 22.5);
@@ -8845,7 +8895,7 @@
     const gx = 70, gw = 1140, gap = 22;
     const tileW = (gw - gap * (cols - 1)) / cols;
 
-    const textFont = cols === 2 ? "500 21px 'Inter', -apple-system, sans-serif" : "500 18.5px 'Inter', -apple-system, sans-serif";
+    const textFont = cols === 2 ? "500 21px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" : "500 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const lineH = cols === 2 ? 31 : 27;
 
     let maxLines = 2;
@@ -8888,37 +8938,34 @@
       ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.14)" : "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = isActive ? 18 : 10;
       ctx.shadowOffsetY = 4;
-      ctx.fillStyle = isActive ? activeBg : "#FFFFFF";
+      ctx.fillStyle = activeBg;
       ctx.beginPath();
       ctx.roundRect(rx, ry, tileW, tileH, 14);
       ctx.fill();
       ctx.shadowColor = "transparent";
-      ctx.lineWidth = isActive ? 2.2 : 1.0;
-      ctx.strokeStyle = isActive ? accent : "#CBD5E1";
+      ctx.lineWidth = isActive ? 2.4 : 1.4;
+      ctx.strokeStyle = isActive ? accent : accent + "66";
       ctx.stroke();
 
-      ctx.fillStyle = "#F8FAFC";
+      // Saturated Accent-Colored Top Header Ribbon
+      ctx.fillStyle = accent;
       ctx.beginPath();
       ctx.roundRect(rx + 1, ry + 1, tileW - 2, headerBandH, [13, 13, 0, 0]);
       ctx.fill();
 
-      ctx.fillStyle = accent;
+      // Crisp Translucent White Number Pill on Colored Header
+      ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
       ctx.beginPath();
-      ctx.roundRect(rx + 16, ry + 13, 5, 22, 2.5);
+      ctx.roundRect(rx + tileW - 50, ry + 12, 34, 26, 7);
       ctx.fill();
-
-      ctx.fillStyle = accent;
-      ctx.beginPath();
-      ctx.roundRect(rx + tileW - 48, ry + 12, 32, 24, 6);
-      ctx.fill();
-      ctx.font = "800 12px 'Inter', -apple-system, sans-serif";
+      ctx.font = "800 12.5px 'JetBrains Mono', monospace";
       ctx.fillStyle = "#FFFFFF";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(String(i + 1).padStart(2, "0"), rx + tileW - 32, ry + 24.5);
+      ctx.fillText(String(i + 1).padStart(2, "0"), rx + tileW - 33, ry + 25.5);
 
-      ctx.font = "700 15px 'Inter', -apple-system, sans-serif";
-      ctx.fillStyle = "#0F172A";
+      ctx.font = "800 15.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      ctx.fillStyle = "#FFFFFF";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const cleanTitle = fitTextWithEllipsis(ctx, it.label || `Key Point ${i + 1}`, tileW - 92);
@@ -8952,7 +8999,7 @@
     ctx.beginPath();
     ctx.roundRect(bx, hdrY, bw, hdrH, [10, 10, 0, 0]);
     ctx.fill();
-    ctx.font = "700 14px 'Inter', -apple-system, sans-serif";
+    ctx.font = "700 14px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     ctx.fillStyle = "#FFFFFF";
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
@@ -8966,8 +9013,8 @@
     if (lastIdx < 0) return;
 
     const viewTop = hdrY + hdrH, viewBottom = 692, viewH = viewBottom - viewTop;
-    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
-    const totalFont = "700 18.5px 'Inter', -apple-system, sans-serif";
+    const textFont = "500 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const totalFont = "700 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
     const amtFont = "700 18px 'JetBrains Mono', 'Consolas', monospace";
     const lineH = 26;
 
@@ -9011,7 +9058,7 @@
 
       ctx.save();
       ctx.globalAlpha = eased;
-      ctx.fillStyle = isActive ? "#EFF6FF" : (b.isTotal ? "#F1F5F9" : (i % 2 === 0 ? "#FFFFFF" : "#F8FAFC"));
+      ctx.fillStyle = isActive ? "#EEF2FF" : (b.isTotal ? "#ECFDF5" : (b.item.op === "-" ? "#FFF5F6" : (i % 2 === 0 ? "#FFFFFF" : "#F8FAFF")));
       ctx.beginPath();
       ctx.roundRect(b.x, drawY, b.w, b.h, isLastRow ? [0, 0, 10, 10] : 0);
       ctx.fill();
@@ -9036,7 +9083,7 @@
       ctx.beginPath();
       ctx.roundRect(b.x + 22, drawY + (b.h - 30) / 2, 34, 30, 7);
       ctx.fill();
-      ctx.font = "800 17px 'Inter', -apple-system, sans-serif";
+      ctx.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
       ctx.fillStyle = opSt.color;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -9230,9 +9277,9 @@
       const totalBlockH = (lineCount - 1) * lineHeight;
       const startTextY = -totalBlockH / 2;
 
-      ctx.font = N.level === 1 ? "700 17.5px 'Inter', -apple-system, sans-serif" :
-                (N.level === 2 ? "600 15px 'Inter', -apple-system, sans-serif" :
-                                 "600 13.5px 'Inter', -apple-system, sans-serif");
+      ctx.font = N.level === 1 ? "700 17.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" :
+                (N.level === 2 ? "600 15px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" :
+                                 "600 13.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif");
       ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";

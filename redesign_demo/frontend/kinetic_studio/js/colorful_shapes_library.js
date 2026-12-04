@@ -9,14 +9,14 @@
 
   // Thematic Color Palettes (Stroke, Soft Fill, Border Ring, Glow)
   window.COLOR_THEMES = {
-    indigo:  { stroke: "#4F46E5", fill: "#EEF2FF", ring: "#C7D2FE", dark: "#3730A3", glow: "rgba(79, 70, 229, 0.25)" },
-    emerald: { stroke: "#059669", fill: "#ECFDF5", ring: "#A7F3D0", dark: "#047857", glow: "rgba(5, 150, 105, 0.25)" },
-    amber:   { stroke: "#D97706", fill: "#FFFBEB", ring: "#FDE68A", dark: "#B45309", glow: "rgba(217, 119, 6, 0.25)" },
-    crimson: { stroke: "#DC2626", fill: "#FEF2F2", ring: "#FECACA", dark: "#991B1B", glow: "rgba(220, 38, 38, 0.25)" },
-    sky:     { stroke: "#0284C7", fill: "#F0F9FF", ring: "#BAE6FD", dark: "#0369A1", glow: "rgba(2, 132, 199, 0.25)" },
-    purple:  { stroke: "#9333EA", fill: "#FAF5FF", ring: "#E9D5FF", dark: "#6B21A8", glow: "rgba(147, 51, 234, 0.25)" },
-    gold:    { stroke: "#CA8A04", fill: "#FEF08A", ring: "#FACC15", dark: "#854D0E", glow: "rgba(202, 138, 4, 0.25)" },
-    slate:   { stroke: "#334155", fill: "#F1F5F9", ring: "#CBD5E1", dark: "#0F172A", glow: "rgba(51, 65, 85, 0.15)" }
+    indigo:  { stroke: "#312E81", accent: "#4F46E5", fill: "#E0E7FF", duotone: "rgba(79, 70, 229, 0.22)", ring: "#A5B4FC", dark: "#1E1B4B", glow: "rgba(79, 70, 229, 0.24)" },
+    emerald: { stroke: "#065F46", accent: "#059669", fill: "#D1FAE5", duotone: "rgba(5, 150, 105, 0.22)", ring: "#6EE7B7", dark: "#064E3B", glow: "rgba(5, 150, 105, 0.24)" },
+    amber:   { stroke: "#92400E", accent: "#D97706", fill: "#FEF3C7", duotone: "rgba(217, 119, 6, 0.24)", ring: "#FCD34D", dark: "#78350F", glow: "rgba(217, 119, 6, 0.24)" },
+    crimson: { stroke: "#9F1239", accent: "#E11D48", fill: "#FFE4E6", duotone: "rgba(225, 29, 72, 0.22)", ring: "#FDA4AF", dark: "#881337", glow: "rgba(225, 29, 72, 0.24)" },
+    sky:     { stroke: "#075985", accent: "#0284C7", fill: "#E0F2FE", duotone: "rgba(2, 132, 199, 0.22)", ring: "#7DD3FC", dark: "#0C4A6E", glow: "rgba(2, 132, 199, 0.24)" },
+    purple:  { stroke: "#5B21B6", accent: "#7C3AED", fill: "#EDE9FE", duotone: "rgba(124, 58, 237, 0.22)", ring: "#C4B5FD", dark: "#4C1D95", glow: "rgba(124, 58, 237, 0.24)" },
+    gold:    { stroke: "#854D0E", accent: "#CA8A04", fill: "#FEF9C3", duotone: "rgba(202, 138, 4, 0.26)", ring: "#FDE047", dark: "#713F12", glow: "rgba(202, 138, 4, 0.24)" },
+    slate:   { stroke: "#1E293B", accent: "#475569", fill: "#E2E8F0", duotone: "rgba(71, 85, 105, 0.18)", ring: "#94A3B8", dark: "#0F172A", glow: "rgba(30, 41, 59, 0.16)" }
   };
 
   /**
@@ -41,12 +41,12 @@
       const attrs = item[1];
       if (tag === "path") {
         const p = new Path2D(attrs.d);
-        if (fillColor && attrs.fill && attrs.fill !== "none") ctx.fill(p);
+        if (fillColor && attrs.fill !== "none") ctx.fill(p);
         ctx.stroke(p);
       } else if (tag === "circle") {
         ctx.beginPath();
         ctx.arc(Number(attrs.cx), Number(attrs.cy), Number(attrs.r), 0, Math.PI * 2);
-        if (fillColor && attrs.fill && attrs.fill !== "none") ctx.fill();
+        if (fillColor && attrs.fill !== "none") ctx.fill();
         ctx.stroke();
       } else if (tag === "rect") {
         const rx = Number(attrs.rx || 0);
@@ -56,7 +56,7 @@
         } else {
           ctx.rect(Number(attrs.x), Number(attrs.y), Number(attrs.width), Number(attrs.height));
         }
-        if (fillColor && attrs.fill && attrs.fill !== "none") ctx.fill();
+        if (fillColor && attrs.fill !== "none") ctx.fill();
         ctx.stroke();
       } else if (tag === "line") {
         ctx.beginPath();
@@ -70,7 +70,7 @@
           ctx.moveTo(pts[0], pts[1]);
           for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i+1]);
           if (tag === "polygon") ctx.closePath();
-          if (fillColor && attrs.fill && attrs.fill !== "none") ctx.fill();
+          if (fillColor && attrs.fill !== "none") ctx.fill();
           ctx.stroke();
         }
       }
@@ -85,32 +85,55 @@
     const th = window.COLOR_THEMES[themeName] || window.COLOR_THEMES.indigo;
     ctx.save();
 
-    // Soft Drop Shadow / Glow
+    // Elevated Colored Ambient Glow
     ctx.shadowColor = th.glow;
-    ctx.shadowBlur = 10;
+    ctx.shadowBlur = 14;
     ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetY = 5;
 
-    // Background Pill / Circle
-    ctx.fillStyle = th.fill;
+    // Soft Pastel Outer Backdrop with Subtle Top-to-Bottom Gradient
+    const bgGrad = ctx.createLinearGradient(cx, cy - radius, cx, cy + radius);
+    bgGrad.addColorStop(0, "#FFFFFF");
+    bgGrad.addColorStop(0.28, th.fill);
+    bgGrad.addColorStop(1, th.fill);
+    ctx.fillStyle = bgGrad;
     ctx.strokeStyle = th.ring;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 2.0;
+
     ctx.beginPath();
     if (badgeType === "squircle" && ctx.roundRect) {
-      ctx.roundRect(cx - radius, cy - radius, radius * 2, radius * 2, radius * 0.35);
+      ctx.roundRect(cx - radius, cy - radius, radius * 2, radius * 2, radius * 0.38);
     } else {
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     }
     ctx.fill();
     ctx.stroke();
 
-    // Reset shadow for inner icon
+    // Crisp Inner Highlight Ring
     ctx.shadowColor = "transparent";
     ctx.shadowBlur = 0;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    if (badgeType === "squircle" && ctx.roundRect) {
+      ctx.roundRect(cx - radius + 2.5, cy - radius + 2.5, (radius - 2.5) * 2, (radius - 2.5) * 2, Math.max(4, radius * 0.32));
+    } else {
+      ctx.arc(cx, cy, Math.max(4, radius - 2.5), 0, Math.PI * 2);
+    }
+    ctx.stroke();
 
-    // Draw centered vector icon inside
-    const iconSize = radius * 1.15;
-    window.drawRawVectorIcon(ctx, shapeKey, cx - iconSize / 2, cy - iconSize / 2, iconSize, th.stroke, null, 2.2);
+    // Draw Centered Duotone Vector Icon (soft tinted fill + crisp dark-slate/semantic 2.2px stroke)
+    const iconSize = radius * 1.16;
+    window.drawRawVectorIcon(
+      ctx,
+      shapeKey,
+      cx - iconSize / 2,
+      cy - iconSize / 2,
+      iconSize,
+      th.stroke || "#1E293B",
+      th.duotone || null,
+      2.2
+    );
 
     ctx.restore();
   };
