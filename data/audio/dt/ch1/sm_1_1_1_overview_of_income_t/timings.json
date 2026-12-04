@@ -1,0 +1,194 @@
+[
+  {
+    "slide_idx": 1,
+    "start_ms": 0,
+    "end_ms": 16120,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "man",
+        "label": "CA Rajesh",
+        "file_slug": "slide1_01_man",
+        "text": "Namaskaram CA Final students! Section 4 study cheyyumpol basic chargeability test cheyyunna leading doctrine aanu Diversion of Income by Overriding Title versus Application of Income. Income diversion aayal Excluded from Total Income, but mere application aayal Total Income-il fully taxable aakum!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 0,
+        "global_end_ms": 3000
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "Diversion by Overriding Title: Obligation Attached at Source",
+        "file_slug": "slide1_02_card1",
+        "text": "Income assessee-kk reach cheyyunnathinu munp identical source-il thanne pre-existing legal obligation attach aayal, athu Diversion by Overriding Title aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 3280,
+        "global_end_ms": 6280
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "Application of Income: Utilization Post Accrual",
+        "file_slug": "slide1_03_card2",
+        "text": "Income first assessee-kk receive or accrue aakum, athinu shesham charitable or personal purpose-inu utilize cheythal athu mere Application of Income aanu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 6560,
+        "global_end_ms": 9560
+      },
+      {
+        "part": 4,
+        "shape": "card",
+        "label": "Source Test: Inception Requirement",
+        "file_slug": "slide1_04_card3",
+        "text": "Source Test strict aanu! Overriding title must exist at the very inception of the income stream, before assessee acquires any legal right.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 9840,
+        "global_end_ms": 12840
+      },
+      {
+        "part": 5,
+        "shape": "card",
+        "label": "Taxability Impact: Total Income Inclusion",
+        "file_slug": "slide1_05_card4",
+        "text": "Diversion aayal No Tax Liability in the hands of the earner. Application aayal Fully Taxable under Profits and Gains of Business or Profession or relevant head!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 13120,
+        "global_end_ms": 16120
+      }
+    ]
+  },
+  {
+    "slide_idx": 2,
+    "start_ms": 16900,
+    "end_ms": 33020,
+    "duration_ms": 16120,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "woman",
+        "label": "Tax Officer",
+        "file_slug": "slide2_01_woman",
+        "text": "Exam perspective-il Mr. Bhargava-yude case prominent layout aanu. Transaction sequence trace cheythu continuous flow clear-aayi evaluate cheyyam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 16900,
+        "global_end_ms": 19900
+      },
+      {
+        "part": 2,
+        "shape": "step",
+        "label": "Step 1: Legal Representation & Stipulation",
+        "file_slug": "slide2_02_step1",
+        "text": "Mr. Bhargava Supreme Court case defend cheyan agreed aayi on the condition that fee Public Charitable Trust-inu venam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 20180,
+        "global_end_ms": 23180
+      },
+      {
+        "part": 3,
+        "shape": "step",
+        "label": "Step 2: Direct Receipt of \u20b9 5 Lakh Professional Fees",
+        "file_slug": "slide2_03_step2",
+        "text": "Company client \u20b9 5 Lakhs professional fee Mr. Bhargava-ykk direct pay cheythu. Income right there Mr. Bhargava-yude hands-il accrue aayi.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 23460,
+        "global_end_ms": 26460
+      },
+      {
+        "part": 4,
+        "shape": "step",
+        "label": "Step 3: Post-Receipt Trust Deed Execution",
+        "file_slug": "slide2_04_step3",
+        "text": "Amount receive cheytha shesham Mr. Bhargava voluntary-aayi Trust Deed execute cheythu public charitable trust-ilekk execute cheythu.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 26740,
+        "global_end_ms": 29740
+      },
+      {
+        "part": 5,
+        "shape": "step",
+        "label": "Step 4: Assessment under Head PGBP",
+        "file_slug": "slide2_05_step4",
+        "text": "Client legal obligation impose cheyyathathukond, no overriding title exists at inception. Entire \u20b9 5 Lakhs Profits and Gains of Business or Profession head-il taxable aanu!",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 13120,
+        "slide_rel_end_ms": 16120,
+        "global_start_ms": 30020,
+        "global_end_ms": 33020
+      }
+    ]
+  },
+  {
+    "slide_idx": 3,
+    "start_ms": 33800,
+    "end_ms": 46640,
+    "duration_ms": 12840,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "clause",
+        "label": "Clause A: Pre-Existing Obligation Test",
+        "file_slug": "slide3_01_clause_a",
+        "text": "Income source-il third-party entitlement or legal charge pre-exist cheythal mathrame overriding title claim cheyyan patt\u0d42.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 3000,
+        "global_start_ms": 33800,
+        "global_end_ms": 36800
+      },
+      {
+        "part": 2,
+        "shape": "clause",
+        "label": "Clause B: Source Test at Inception",
+        "file_slug": "slide3_02_clause_b",
+        "text": "Assessee-kk legal right to receive accrue cheyyunnathinu MUNPU thanne income divert aayirikkanam.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 3280,
+        "slide_rel_end_ms": 6280,
+        "global_start_ms": 37080,
+        "global_end_ms": 40080
+      },
+      {
+        "part": 3,
+        "shape": "clause",
+        "label": "Clause C: Voluntary Disposition post Accrual",
+        "file_slug": "slide3_03_clause_c",
+        "text": "Assessee receipt-inu shesham voluntary-aayi legal trust create cheythal, athu pure Application of Income aayi red-flag cheyyum.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 6560,
+        "slide_rel_end_ms": 9560,
+        "global_start_ms": 40360,
+        "global_end_ms": 43360
+      },
+      {
+        "part": 4,
+        "shape": "clause",
+        "label": "Clause D: Taxability under Section 4 and Section 5",
+        "file_slug": "slide3_04_clause_d",
+        "text": "Application of Income aayathukond, professional earnings fully Total Income-il include cheythu Section 4 chargeability attract cheyyum.",
+        "duration_ms": 3000,
+        "slide_rel_start_ms": 9840,
+        "slide_rel_end_ms": 12840,
+        "global_start_ms": 43640,
+        "global_end_ms": 46640
+      }
+    ]
+  }
+]
