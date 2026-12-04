@@ -1542,7 +1542,12 @@
         }
         if (heading === "STATUTORY EXPLANATION" && tok) {
           heading = tok;
+        } else if (!bracketMatch && tok) {
+          paragraphs.push({ text: tok, dialogue: "" });
         }
+      }
+      if (!bracketMatch && paragraphs.length > 0 && headingDialogue) {
+        paragraphs.forEach(p => { if (!p.dialogue) p.dialogue = headingDialogue; });
       }
 
       if (bracketMatch) {
