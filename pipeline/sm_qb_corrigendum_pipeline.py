@@ -502,7 +502,14 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
                 subject=subj,
                 chapter_no=ch,
                 q_num=r_idx - 1,
+                cache_key=f"sm_{r_idx - 1}_{slug[:24]}",
             )
+            # Pre-save Prompt (Col G) immediately so progress isn't lost if TTS hits quota
+            _update_row("SM", r_idx, [
+                subj, ch, heading, sub_heading, orig_content,
+                prov_summary, prompt_dsl, existing_drive_id,
+            ])
+            print(f"  ✓ Pre-saved Kinetic Prompt (Col G) for Row {r_idx} ({unit_label}).")
 
         out_dir = os.path.join(PROJECT_ROOT, "data", "audio", subj.lower(), f"ch{ch}", f"sm_{r_idx - 1}_{slug[:24]}")
         drive_audio_id = synthesize_and_upload_prompt_audio(

@@ -92,7 +92,8 @@ def generate_presentation_prompt(
     ans_text: str = "",
     subject: str = "DT",
     chapter_no: Optional[int] = None,
-    q_num: Optional[int] = None
+    q_num: Optional[int] = None,
+    cache_key: Optional[str] = None
 ) -> str:
     """
     Calls Gemini API via KeyRotator to generate a structured Kinetic Presentation Prompt
@@ -100,16 +101,17 @@ def generate_presentation_prompt(
     Caches prompts to disk to save quota across resumption runs.
     """
     prompt_cache_file = None
-    if chapter_no is not None and q_num is not None:
+    if chapter_no is not None and (q_num is not None or cache_key is not None):
         cache_dir = os.path.join(PROJECT_ROOT, 'data', 'prompts', subject.lower(), f'ch{chapter_no}')
         os.makedirs(cache_dir, exist_ok=True)
-        prompt_cache_file = os.path.join(cache_dir, f"q{q_num}.prompt.txt")
+        fname_key = cache_key if cache_key else f"q{q_num}"
+        prompt_cache_file = os.path.join(cache_dir, f"{fname_key}.prompt.txt")
         if os.path.exists(prompt_cache_file):
             try:
                 with open(prompt_cache_file, 'r', encoding='utf-8') as f:
                     cached_prompt = f.read().strip()
                 if cached_prompt and not cached_prompt.startswith('{') and not cached_prompt.startswith('[') and len(cached_prompt) >= 500 and ('SLIDE 2' in cached_prompt or 'SCENE 2' in cached_prompt):
-                    print(f"  [PROMPT CACHE] Reusing cached Kinetic Studio prompt for {subject} Ch{chapter_no} Q{q_num}")
+                    print(f"  [PROMPT CACHE] Reusing cached Kinetic Studio prompt for {subject} Ch{chapter_no} {fname_key}")
                     return cached_prompt
             except Exception:
                 pass
