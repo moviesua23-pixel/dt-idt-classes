@@ -1712,14 +1712,33 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*compare(?:ison)?\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|compare|comparison)$/i.test(t));
+      let leftCol = filtered[1] || "Option A";
+      let rightCol = filtered[2] || "Option B";
+      if (filtered[1] && filtered[1].includes("|") && !filtered[2]) {
+        const parts = filtered[1].split("|").map(s => s.trim());
+        leftCol = parts[0] || leftCol;
+        rightCol = parts[1] || rightCol;
+      }
+      const inlineItems = [];
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 3) inlineItems.push({ basis: parts[0], left: parts[1], right: parts.slice(2).join(" "), dialogue });
+          else if (parts.length === 2) inlineItems.push({ basis: "", left: parts[0], right: parts[1], dialogue });
+          else if (parts.length === 1) inlineItems.push({ basis: "", left: parts[0], right: "", dialogue });
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "COMPARISON",
-        leftCol: filtered[1] || "Option A",
-        rightCol: filtered[2] || "Option B",
-        headingDialogue: dialogue
+        leftCol,
+        rightCol,
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -1742,12 +1761,23 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*timeline\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|timeline)$/i.test(t));
+      const inlineItems = [];
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 2) inlineItems.push({ dateLabel: parts[0], text: parts.slice(1).join(" "), dialogue });
+          else if (parts.length === 1) inlineItems.push({ dateLabel: "STEP", text: parts[0], dialogue });
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "STATUTORY TIMELINE",
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -1769,12 +1799,34 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*proviso\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|proviso)$/i.test(t));
+      const inlineItems = [];
+      filtered.slice(1).forEach((t, idx) => {
+        const tl = t.toLowerCase();
+        const kind = (idx === 0 && !/^(?:provided|proviso|exception|explanation)/i.test(tl))
+          ? "rule"
+          : (/^(?:exception|exclusion|notwithstanding)/i.test(tl) ? "exception" : (/^(?:explanation|note)/i.test(tl) ? "explanation" : "proviso"));
+        inlineItems.push({ kind, text: t, dialogue });
+      });
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          const kindRaw = (parts[0] || "").toLowerCase();
+          if (parts.length >= 2 && /^(?:rule|proviso|exception|explanation)$/i.test(kindRaw)) {
+            inlineItems.push({ kind: kindRaw, text: parts.slice(1).join(" "), dialogue });
+          } else {
+            inlineItems.push({ kind: inlineItems.length === 0 ? "rule" : "proviso", text: tok.trim(), dialogue });
+          }
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "PROVISION, PROVISO & EXCEPTIONS",
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -1814,14 +1866,27 @@
       const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
       const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|table)$/i.test(t));
-      const columns = bracketMatch
-        ? extractBalancedParentheses(bracketMatch[1]).map(c => c.trim()).filter(Boolean)
-        : filtered.slice(1);
+      let columns = [];
+      const inlineItems = [];
+      if (filtered[1] && filtered[1].includes("|")) {
+        columns = filtered[1].split("|").map(c => c.trim()).filter(Boolean);
+        if (bracketMatch) {
+          extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+            const cells = tok.split("|").map(c => c.trim()).filter(Boolean);
+            if (cells.length >= 1) inlineItems.push({ cells, dialogue });
+          });
+        }
+      } else {
+        columns = bracketMatch
+          ? extractBalancedParentheses(bracketMatch[1]).map(c => c.trim()).filter(Boolean)
+          : filtered.slice(1);
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "STATUTORY RATE & THRESHOLD TABLE",
         columns: columns.length >= 2 ? columns : ["Particulars", "Rate / Rule"],
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -1841,12 +1906,35 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*case(?:\s*law)?\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|case|case\s*law)$/i.test(t));
+      const inlineItems = [];
+      filtered.slice(1).forEach((t, idx) => {
+        const tl = t.toLowerCase();
+        let stage = idx === 0 ? "facts" : (idx === filtered.length - 2 ? "held" : "provision");
+        if (/^(?:held|ruling|decision)/i.test(tl)) stage = "held";
+        else if (/^(?:issue|question)/i.test(tl)) stage = "issue";
+        else if (/^(?:facts?|scenario)/i.test(tl)) stage = "facts";
+        inlineItems.push({ stage, text: t, dialogue });
+      });
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          const stage = (parts[0] || "").toLowerCase();
+          if (parts.length >= 2 && /^(?:facts|issue|provision|held)$/i.test(stage)) {
+            inlineItems.push({ stage, text: parts.slice(1).join(" "), dialogue });
+          } else {
+            inlineItems.push({ stage: "facts", text: tok.trim(), dialogue });
+          }
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "CASE STUDY & JUDICIAL RULING",
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -1887,12 +1975,27 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*flow(?:chart)?\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|flow|flowchart)$/i.test(t));
+      const inlineItems = [];
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          const kind = (parts[0] || "").toLowerCase();
+          if (parts.length >= 2 && /^(?:step|yes|no|end)$/i.test(kind)) {
+            inlineItems.push({ kind, text: parts.slice(1).join(" "), dialogue });
+          } else {
+            inlineItems.push({ kind: "step", text: tok.trim(), dialogue });
+          }
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "PROCESS & DECISION FLOW",
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -1933,13 +2036,25 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*formula\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|formula)$/i.test(t));
+      const inlineItems = [];
+      filtered.slice(2).forEach(t => inlineItems.push({ label: "NOTE", text: t, dialogue }));
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 2) inlineItems.push({ label: parts[0], text: parts.slice(1).join(" "), dialogue });
+          else if (parts.length === 1) inlineItems.push({ label: "COMPONENT", text: parts[0], dialogue });
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "STATUTORY FORMULA",
         formulaText: filtered[1] || filtered[0] || "Formula",
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -1966,12 +2081,31 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*(?:trap|alert|amendment)\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|trap|alert|amendment)$/i.test(t));
+      const inlineItems = [];
+      filtered.slice(1).forEach((t, idx) => {
+        const kind = idx === 0 ? "trap" : "tip";
+        inlineItems.push({ kind, text: t, dialogue });
+      });
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          const kind = (parts[0] || "").toLowerCase();
+          if (parts.length >= 2 && /^(?:trap|amendment|tip)$/i.test(kind)) {
+            inlineItems.push({ kind, text: parts.slice(1).join(" "), dialogue });
+          } else {
+            inlineItems.push({ kind: inlineItems.length === 0 ? "trap" : "tip", text: tok.trim(), dialogue });
+          }
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "EXAM TRAPS & AMENDMENTS",
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -2009,12 +2143,23 @@
     const isDecl = /^\s*(?:layout|shape)\s*\(\s*(?:bento|summary|grid)\s*\)/i.test(line);
 
     if (isDecl) {
-      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
       const filtered = clean.filter(t => !/^(?:layout|shape|bento|summary|grid)$/i.test(t));
+      const inlineItems = [];
+      if (bracketMatch) {
+        extractBalancedParentheses(bracketMatch[1]).forEach(tok => {
+          const parts = tok.split("|").map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 2) inlineItems.push({ label: parts[0], text: parts.slice(1).join(" "), dialogue });
+          else if (parts.length === 1) inlineItems.push({ label: "KEY POINT", text: parts[0], dialogue });
+        });
+      }
       return {
         isDeclaration: true,
         heading: filtered[0] || "AT-A-GLANCE REVISION GRID",
-        headingDialogue: dialogue
+        headingDialogue: dialogue,
+        inlineItems
       };
     }
 
@@ -3007,7 +3152,7 @@
             textLabel: parsedCompare.heading, heading: parsedCompare.heading,
             leftCol: parsedCompare.leftCol, rightCol: parsedCompare.rightCol,
             headingDialogue: parsedCompare.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedCompare.inlineItems ? [...parsedCompare.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3025,7 +3170,7 @@
             shapeId: lineShapeId, shapeType: "timeline_layout", shapeCategory: "layout", isTimelineLayout: true,
             textLabel: parsedTimelineL.heading, heading: parsedTimelineL.heading,
             headingDialogue: parsedTimelineL.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedTimelineL.inlineItems ? [...parsedTimelineL.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3043,7 +3188,7 @@
             shapeId: lineShapeId, shapeType: "proviso", shapeCategory: "layout", isProviso: true,
             textLabel: parsedProviso.heading, heading: parsedProviso.heading,
             headingDialogue: parsedProviso.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedProviso.inlineItems ? [...parsedProviso.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3062,7 +3207,7 @@
             textLabel: parsedTable.heading, heading: parsedTable.heading,
             columns: parsedTable.columns || ["Particulars", "Rate / Rule"],
             headingDialogue: parsedTable.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedTable.inlineItems ? [...parsedTable.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3080,7 +3225,7 @@
             shapeId: lineShapeId, shapeType: "case", shapeCategory: "layout", isCase: true,
             textLabel: parsedCase.heading, heading: parsedCase.heading,
             headingDialogue: parsedCase.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedCase.inlineItems ? [...parsedCase.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3098,7 +3243,7 @@
             shapeId: lineShapeId, shapeType: "flow", shapeCategory: "layout", isFlow: true,
             textLabel: parsedFlow.heading, heading: parsedFlow.heading,
             headingDialogue: parsedFlow.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedFlow.inlineItems ? [...parsedFlow.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3117,7 +3262,7 @@
             textLabel: parsedFormulaL.heading, heading: parsedFormulaL.heading,
             formulaText: parsedFormulaL.formulaText || "",
             headingDialogue: parsedFormulaL.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedFormulaL.inlineItems ? [...parsedFormulaL.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3135,7 +3280,7 @@
             shapeId: lineShapeId, shapeType: "trap", shapeCategory: "layout", isTrap: true,
             textLabel: parsedTrap.heading, heading: parsedTrap.heading,
             headingDialogue: parsedTrap.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedTrap.inlineItems ? [...parsedTrap.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
@@ -3153,7 +3298,7 @@
             shapeId: lineShapeId, shapeType: "bento", shapeCategory: "layout", isBento: true,
             textLabel: parsedBento.heading, heading: parsedBento.heading,
             headingDialogue: parsedBento.headingDialogue || "",
-            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: parsedBento.inlineItems ? [...parsedBento.inlineItems] : []
           };
           currentScene.actors.push(actor);
           if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
