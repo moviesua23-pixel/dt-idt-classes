@@ -7504,7 +7504,7 @@ function makePlayer(p, q){
   const curVtdPlay = $("#vtd-play");
   if(curVtdPlay) curVtdPlay.innerHTML = playing ? I.pause : I.play;
 
-  if(activeTheaterMode === "kinetic" && window.PRESENTATION_PLAYER && window.PRESENTATION_PLAYER.canvas && window.PRESENTATION_PLAYER.data?.scenes){
+  if(!window.__kineticSeqActive && activeTheaterMode === "kinetic" && window.PRESENTATION_PLAYER && window.PRESENTATION_PLAYER.canvas && window.PRESENTATION_PLAYER.data?.scenes){
    const scenes = window.PRESENTATION_PLAYER.data.scenes;
    const numScenes = scenes.length;
    if(numScenes > 0){
@@ -7689,8 +7689,9 @@ function makePlayer(p, q){
     const { sIdx, cue } = flatCues[idx];
     // Reveal ONLY up to this item on the canvas (settled past intro fade) and hold until audio finishes
     window.PRESENTATION_PLAYER.currentSlideIdx = sIdx;
-    window.PRESENTATION_PLAYER.slideElapsedMs = (cue.slide_rel_start_ms || 0) + 900;
+    window.PRESENTATION_PLAYER.currentTimeMs = (cue.slide_rel_start_ms || 0) + 900;
     window.PRESENTATION_PLAYER.isPlaying = false;
+    if (typeof window.PRESENTATION_PLAYER.renderTabs === "function") window.PRESENTATION_PLAYER.renderTabs();
     window.PRESENTATION_PLAYER.render();
 
     const vtdLabel = $("#vtd-label");
