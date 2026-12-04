@@ -7490,12 +7490,24 @@
   /**
    * Shared Corporate White Header Bar
    */
+  function fitTextWithEllipsis(ctx, str, maxW) {
+    const s = String(str || "").trim();
+    if (!s || ctx.measureText(s).width <= maxW) return s;
+    let lo = 0, hi = s.length;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (ctx.measureText(s.slice(0, mid) + "…").width <= maxW) lo = mid;
+      else hi = mid - 1;
+    }
+    return s.slice(0, lo) + "…";
+  }
+
   function drawLayoutStickyHeader(ctx, badgeText, headingText, timeMs, headStart, isSettle) {
     const headAlpha = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - (headStart || 0)) / 300));
     if (headAlpha <= 0.01) return;
     ctx.save();
     ctx.globalAlpha = headAlpha;
-    const hx = 70, hy = 18, hw = 1140, hh = 64;
+    const hx = 70, hy = 28, hw = 1140, hh = 62;
 
     ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
     ctx.shadowBlur = 14;
@@ -7534,12 +7546,28 @@
     ctx.fillText(badgeText, px + pillW / 2, py + pillH / 2 + 0.5);
 
     const textStartX = px + pillW + 18;
-    const maxTitleW = hw - (textStartX - hx) - 24;
-    let titleSize = 22;
-    ctx.font = `800 ${titleSize}px 'Inter', -apple-system, sans-serif`;
+    let slidePillW = 0;
+    const pl = window.PRESENTATION_PLAYER;
+    if (pl && pl.data && Array.isArray(pl.data.scenes) && pl.data.scenes.length > 0) {
+      const sText = `Slide ${(pl.currentSlideIdx || 0) + 1} / ${pl.data.scenes.length}`;
+      ctx.font = "700 11.5px 'Inter', -apple-system, sans-serif";
+      slidePillW = Math.max(76, ctx.measureText(sText).width + 20);
+      const spx = hx + hw - slidePillW - 18, spy = hy + (hh - 26) / 2;
+      ctx.fillStyle = "#F1F5F9";
+      ctx.beginPath();
+      ctx.roundRect(spx, spy, slidePillW, 26, 6);
+      ctx.fill();
+      ctx.fillStyle = "#475569";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(sText, spx + slidePillW / 2, spy + 13.5);
+    }
+    const maxTitleW = hw - (textStartX - hx) - (slidePillW ? slidePillW + 34 : 24);
+    let titleSize = 21;
+    ctx.font = `700 ${titleSize}px 'Inter', -apple-system, sans-serif`;
     while (titleSize > 15 && ctx.measureText(headingText).width > maxTitleW) {
       titleSize -= 1;
-      ctx.font = `800 ${titleSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.font = `700 ${titleSize}px 'Inter', -apple-system, sans-serif`;
     }
     ctx.fillStyle = "#0F172A";
     ctx.textAlign = "left";
@@ -8827,12 +8855,12 @@
       return lines;
     });
 
-    const headerBandH = 48;
-    const idealTileH = Math.max(168, headerBandH + 22 + Math.min(6, maxLines) * lineH + 24);
-    const maxAvailH = (580 - gap * (rows - 1)) / Math.max(1, rows);
+    const headerBandH = 52;
+    const idealTileH = Math.max(172, headerBandH + 22 + Math.min(6, maxLines) * lineH + 24);
+    const maxAvailH = (568 - gap * (rows - 1)) / Math.max(1, rows);
     const tileH = Math.min(idealTileH, maxAvailH);
     const totalGridH = rows * tileH + (rows - 1) * gap;
-    const gy = 104 + Math.max(8, Math.round((584 - totalGridH) / 2));
+    const gy = 112 + Math.max(8, Math.round((572 - totalGridH) / 2));
 
     for (let i = 0; i <= lastIdx; i++) {
       const it = items[i];
@@ -8889,11 +8917,12 @@
       ctx.textBaseline = "middle";
       ctx.fillText(String(i + 1).padStart(2, "0"), rx + tileW - 32, ry + 24.5);
 
-      ctx.font = "800 14.5px 'Inter', -apple-system, sans-serif";
+      ctx.font = "700 15px 'Inter', -apple-system, sans-serif";
       ctx.fillStyle = "#0F172A";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText((it.label || `POINT ${i + 1}`).toUpperCase(), rx + 30, ry + 24.5, tileW - 92);
+      const cleanTitle = fitTextWithEllipsis(ctx, it.label || `Key Point ${i + 1}`, tileW - 92);
+      ctx.fillText(cleanTitle, rx + 30, ry + 26.5);
 
       const lines = wrappedAll[i].slice(0, 6);
       const bodyAreaH = tileH - headerBandH;
@@ -8902,7 +8931,7 @@
       ctx.font = textFont;
       ctx.fillStyle = "#1E293B";
       ctx.textBaseline = "top";
-      lines.forEach((ln, li) => ctx.fillText(ln, rx + 22, startTextY + li * lineH, tileW - 44));
+      lines.forEach((ln, li) => ctx.fillText(ln, rx + 22, startTextY + li * lineH));
       ctx.restore();
     }
   }

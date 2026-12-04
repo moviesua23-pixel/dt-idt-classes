@@ -8245,7 +8245,9 @@ function makePlayer(p, q){
    }
   } else {
    console.warn("Audio error for", audioUrl);
-   note.textContent = "Audio unavailable (" + audioUrl + "). Review provision text below.";
+   if (!window.__kineticCueTimings || !window.__kineticCueTimings.length) {
+    note.textContent = "Audio unavailable (" + audioUrl + "). Review provision text below.";
+   }
   }
  };
 
