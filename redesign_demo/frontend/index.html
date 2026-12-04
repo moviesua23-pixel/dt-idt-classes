@@ -7384,8 +7384,8 @@ function makePlayer(p, q){
        item.stream_url = cue.stream_url;
        item.file_name = cue.file_name;
        item.audio_file = cue.audio_file;
-       if (cue.shape) item.shape = cue.shape;
-       if (cue.label) item.label = cue.label;
+       if (cue.shape && !item.shape) item.shape = cue.shape;
+       if (cue.label && !item.label) item.label = cue.label;
        if (cue.text) item.text = cue.text;
       }
      });
@@ -7401,8 +7401,8 @@ function makePlayer(p, q){
       actor.stream_url = cue.stream_url;
       actor.file_name = cue.file_name;
       actor.audio_file = cue.audio_file;
-      if (cue.shape) actor.shape = cue.shape;
-      if (cue.label) actor.label = cue.label;
+      if (cue.shape && !actor.shape) actor.shape = cue.shape;
+      if (cue.label && !actor.label) actor.label = cue.label;
       if (cue.text) actor.text = cue.text;
      }
     }

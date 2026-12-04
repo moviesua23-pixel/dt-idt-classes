@@ -2169,6 +2169,10 @@
       if (clean.length >= 2) {
         return { isDeclaration: false, item: { label: clean[0], text: clean.slice(1).join(" "), dialogue } };
       } else if (clean.length === 1) {
+        if (clean[0].includes("|")) {
+          const parts = clean[0].split("|").map(s => s.trim()).filter(Boolean);
+          return { isDeclaration: false, item: { label: parts[0] || "KEY POINT", text: parts.slice(1).join(" "), dialogue } };
+        }
         return { isDeclaration: false, item: { label: "KEY POINT", text: clean[0], dialogue } };
       }
     }
