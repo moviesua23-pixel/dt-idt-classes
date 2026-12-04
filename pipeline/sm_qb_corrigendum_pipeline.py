@@ -167,7 +167,7 @@ def _call_gemini_json(prompt_text: str, system_inst: str = "") -> Any:
             try:
                 cfg = types.GenerateContentConfig(
                     temperature=0.2,
-                    max_output_tokens=8192,
+                    max_output_tokens=16384,
                     response_mime_type="application/json",
                 )
                 if system_inst:
@@ -257,8 +257,8 @@ Extract ALL Headings ({chapter}.1, {chapter}.2, ...) in exact order:
     }}
   ]
 
-Study Material Text (truncated to 90000 chars):
-{full_text[:90000]}
+Study Material Text (truncated to 250000 chars):
+{full_text[:250000]}
 """
     headings = _call_gemini_json(prompt)
     if not isinstance(headings, list) or not headings:
@@ -408,10 +408,11 @@ Sub-headings in PDF (Col D): {sub_list_str}
 
 Instructions:
 1. Do NOT over-divide topics into tiny fragments. Keep strictly 1 row per Sub-heading (Col D), or 1 row for the whole Heading if there are NO sub-headings (in that case set "sub_heading" equal to "{heading_title}").
-2. For each row, extract:
+2. CRITICAL ZERO-OMISSION RULE FOR HEADING INTRO CONTENT: If there is ANY text, constitutional articles, lists, tables, or boxes directly under "{heading_title}" BEFORE the first Sub-heading appears, you MUST emit that introductory section as the FIRST row in the JSON array with "sub_heading": "Overview / Introduction" (do NOT skip content sitting between the main Heading and its first Sub-heading!).
+3. For each row, extract:
    - "original_content" (Col E): The EXACT, UNMODIFIED verbatim statutory/Study Material text from the PDF for this Heading/Sub-heading (no summarizing or omitting).
    - "provision_summary" (Col F): A professional, crystal-clear summary written so simply that even a small kid can understand it, while keeping **100% of every rule, threshold, rate, time limit, proviso, exception, and consequence** from original_content (ZERO OMISSION) and **maintaining all exact statutory keywords** (Section numbers, legal terms, conditions).
-3. Return a JSON array:
+4. Return a JSON array:
 [
   {{
     "heading": "{heading_title}",
@@ -422,7 +423,7 @@ Instructions:
 ]
 
 Chapter Text:
-{full_text[:90000]}
+{full_text[:250000]}
 """
             units = _call_gemini_json(prompt)
             if not isinstance(units, list) or not units:
