@@ -100,7 +100,7 @@ def generate_presentation_prompt(
             try:
                 with open(prompt_cache_file, 'r', encoding='utf-8') as f:
                     cached_prompt = f.read().strip()
-                if cached_prompt and not cached_prompt.startswith('{') and not cached_prompt.startswith('[') and len(cached_prompt) >= 500 and ('SLIDE 2' in cached_prompt or 'SCENE 2' in cached_prompt):
+                if cached_prompt and not cached_prompt.startswith('{') and not cached_prompt.startswith('[') and len(cached_prompt) >= 500 and ('SLIDE 2' in cached_prompt or 'SCENE 2' in cached_prompt) and 'layout (' in cached_prompt:
                     print(f"  [PROMPT CACHE] Reusing cached Kinetic Studio prompt for {subject} Ch{chapter_no} {fname_key}")
                     return cached_prompt
             except Exception:
