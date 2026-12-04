@@ -1,0 +1,31 @@
+SLIDE 1: Constitutional Authority for Taxation (Cards Design)
+theme (indigo)
+heading (Article 265 of Constitution of India) (Authority of Law for Taxation)
+shape (man) (CA Rajesh) (left center) (dialogue: "Welcome students! Income Tax Law padikkum munpu, taxation-de fundamental constitutional authority manassilaakanam. Article 265 distinct aayi parayunnu, legal authority illaathe tax charge cheyyan paadilla!")
+shape (list, cards) (Pillars of Constitutional Validity) (right center) [
+  (Article 265: Mandatory Authority of Law) (dialogue: "Government-nu statutory law illaathe tax levy cheyyaano collect cheyyaano authority illa. Valid enactment is compulsory.")
+  (Scope of Levy and Collection) (dialogue: "Levy and Collection split aayi parayaan kaaranam, tax impose cheyyunnathinum asset collect cheyyunnathinum legal backing aavashyamaanu.")
+  (Protection Against Executive Action) (dialogue: "Executive order subtle aayi purathirakki tax collect cheyyaan pattilla. Parliament Act pass cheythaal maathrame Tax Law valid aavoo.")
+  (Unconstitutional Exactions) (dialogue: "Law-de backing illaathe collect cheyyunna ethu tax-um unconstitutional and void power aayirikkum. Taxpayer can claim refund.")
+]
+
+SLIDE 2: Division of Legislative Powers (Timeline Design)
+theme (slate)
+heading (Article 246 & Seventh Schedule) (Distribution of Law Making Powers)
+shape (woman) (Tax Officer) (left center) (dialogue: "Article 246 read with Seventh Schedule clear division tharunnu about law-making powers between Parliament and State Legislatures.")
+shape (list, timeline) (Three Lists of Seventh Schedule) (right center) [
+  (List I: Union List) (dialogue: "Union List-il ulla entries-il exclusive power Parliament-nu maathramaau ulla-thu. Central direct tax laws is under List I.")
+  (List II: State List) (dialogue: "State List-il ulla subjects-il State Legislatures-nu maathramaau law pass cheyyaan constitutional right ulla-thu.")
+  (List III: Concurrent List) (dialogue: "Concurrent List-il both Parliament and State Legislatures-nu law enact cheyyaam, like GST framework.")
+  (Constitutional Supremacy) (dialogue: "Conflict undaayaal Central Law will prevail over State Law under constitutional override provisions.")
+]
+
+SLIDE 3: Constitutional Source of Income Tax (Clause Design)
+theme (amber)
+heading (Entry 82 of List I - Union List) (Constitutional Power to Tax Income)
+shape (list, clause) (Statutory Framework of Entry 82) (center) [
+  (Clause A: Power to Levy Tax on Income) (dialogue: "Entry 82 of Union List gives exclusive power to Parliament to enact Income Tax legislation in India.")
+  (Clause B: Agricultural Income Exclusion) (dialogue: "Entry 82 expressly excludes Agricultural Income. Parliament cannot tax agricultural income under Income Tax Act.")
+  (Clause C: State Authority on Agricultural Tax) (dialogue: "Agricultural income tax power Entry 46 of State List prakaaram State Legislatures-nu maathramaau allotted aayittulla-thu.")
+  (Clause D: Direct Tax Enactment Scope) (dialogue: "Central Board of Direct Taxes and Income Tax Act 1961 derive full legal strength from Entry 82 of List I.")
+]
