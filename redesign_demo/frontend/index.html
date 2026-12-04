@@ -833,9 +833,9 @@ tbody tr:nth-child(2){--r:1}tbody tr:nth-child(3){--r:2}tbody tr:nth-child(4){--
   display:flex;
   flex-direction:column;
   align-items:stretch;
-  justify-content:flex-start;
-  padding:54px 16px 96px;
-  background:#F4F7FB;
+  justify-content:center;
+  padding:0;
+  background:#0B1120;
   box-sizing:border-box;
   position:relative;
   min-height:0;
@@ -5640,9 +5640,9 @@ function renderTheaterModalHtml(q, p){
       <!-- Presentation Stage -->
     <div id="vdiag" class="vfullscreen-stage">
       <!-- 1. Universal Kinetic Studio Broadcast Canvas Stage (1280x720) -->
-      <div class="kinetic-studio-stage" id="kinetic-studio-stage" style="display:flex; width:100%; height:100%; align-items:center; justify-content:center; position:relative; background:#0B1120; padding:20px;">
-        <div class="canvas-wrapper" style="position:relative; width:100%; max-width:1120px; aspect-ratio:16/9; background:#0F172A; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08); display:flex; justify-content:center; align-items:center;">
-          <canvas id="kinetic_stage_canvas" width="1280" height="720" style="width:100%; height:100%; aspect-ratio:16/9; display:block; cursor:pointer; background:#FFFFFF;"></canvas>
+      <div class="kinetic-studio-stage" id="kinetic-studio-stage" style="display:flex; width:100%; height:100%; align-items:center; justify-content:center; position:relative; background:#0B1120; padding:0;">
+        <div class="canvas-wrapper" style="position:relative; width:min(100vw, calc(100vh * 16 / 9)); height:min(100vh, calc(100vw * 9 / 16)); max-width:100%; max-height:100%; background:#0F172A; overflow:hidden; display:flex; justify-content:center; align-items:center;">
+          <canvas id="kinetic_stage_canvas" width="1280" height="720" style="width:100%; height:100%; display:block; cursor:pointer; background:#FFFFFF;"></canvas>
         </div>
       </div>
 
@@ -5678,6 +5678,7 @@ function renderTheaterModalHtml(q, p){
       </div>
       <input type="range" class="vtd-seek" id="vtd-seek" min="0" max="1000" value="0" aria-label="Seek audio">
       <button id="vtd-speed" class="vtd-speed-pill" title="Toggle Playback Speed">1.0x</button>
+      <button class="vtd-nav-btn" id="vtd-fullscreen" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)">⛶</button>
       <button id="vtd-close" class="vtd-close-pill" aria-label="Close presentation" title="Close presentation">✕ Close</button>
     </div>
   </div>
@@ -7203,15 +7204,16 @@ function makePlayer(p, q){
  /* Auto-Hiding Controls Engine (Inactivity Timer: 2.5s) */
  let controlsTimer = null;
  let isHoveringControls = false;
- const AUTO_HIDE_DELAY = 2500;
+ let ignoreMoveUntil = 0;
+ const AUTO_HIDE_DELAY = 3000;
 
  function resetControlsTimer(){
   if(!vtheater || !vtheater.classList.contains("open")) return;
   vtheater.classList.remove("controls-hidden");
   clearTimeout(controlsTimer);
-  if(!isHoveringControls){
+  if(!isHoveringControls && activeTheaterMode !== "prompt"){
    controlsTimer = setTimeout(() => {
-    if(playing && vtheater && vtheater.classList.contains("open") && !isHoveringControls){
+    if(vtheater && vtheater.classList.contains("open") && !isHoveringControls && activeTheaterMode !== "prompt"){
      vtheater.classList.add("controls-hidden");
     }
    }, AUTO_HIDE_DELAY);
@@ -7220,6 +7222,7 @@ function makePlayer(p, q){
 
  const topbarEl = vtheater ? vtheater.querySelector(".vtheater-topbar") : null;
  const dockEl = vtheater ? vtheater.querySelector(".vtheater-dock") : null;
+ const stageEl = document.getElementById("vdiag");
 
  const onControlEnter = () => { isHoveringControls = true; resetControlsTimer(); };
  const onControlLeave = () => { isHoveringControls = false; resetControlsTimer(); };
@@ -7234,15 +7237,28 @@ function makePlayer(p, q){
  }
 
  const onUserActivity = () => {
+  if (Date.now() < ignoreMoveUntil) return;
   resetControlsTimer();
  };
 
  if(vtheater){
   vtheater.addEventListener("mousemove", onUserActivity, { passive: true });
   vtheater.addEventListener("pointermove", onUserActivity, { passive: true });
-  vtheater.addEventListener("mousedown", onUserActivity, { passive: true });
   vtheater.addEventListener("touchstart", onUserActivity, { passive: true });
-  vtheater.addEventListener("click", onUserActivity, { passive: true });
+ }
+
+ if(stageEl){
+  stageEl.addEventListener("click", (e) => {
+   if (e.target.closest(".vtheater-topbar, .vtheater-dock, button, input, textarea, .mm-infographic-card, .mm-block-pill, .mm-flow-step-box, #mm-node-root, .ppt-arrow-btn, .ppt-nav-dot")) return;
+   if (!vtheater || !vtheater.classList.contains("open")) return;
+   if (vtheater.classList.contains("controls-hidden")) {
+    resetControlsTimer();
+   } else {
+    vtheater.classList.add("controls-hidden");
+    clearTimeout(controlsTimer);
+    ignoreMoveUntil = Date.now() + 500;
+   }
+  });
  }
 
  function initializeTheaterMindMap(onReady){
@@ -7483,6 +7499,9 @@ function makePlayer(p, q){
   }
   clearTimeout(controlsTimer);
   document.body.style.overflow = "";
+  if (document.fullscreenElement === vtheater && document.exitFullscreen) {
+   document.exitFullscreen().catch(()=>{});
+  }
   stop();
  }
 
@@ -7656,6 +7675,50 @@ function makePlayer(p, q){
   }
  }
 
+ function getKineticFlatCues(){
+  const flat = [];
+  if (activeTheaterMode === "kinetic" && Array.isArray(window.__kineticCueTimings)) {
+   window.__kineticCueTimings.forEach((sl, sIdx) => {
+    (sl.cues || []).forEach((c) => {
+     if (c && (c.stream_url || c.drive_file_id || c.audio_file)) {
+      flat.push({ sIdx, cue: c });
+     }
+    });
+   });
+  }
+  return flat;
+ }
+
+ function jumpKineticCue(targetIdx, autoPlay){
+  const flatCues = getKineticFlatCues();
+  if (!flatCues.length || !window.PRESENTATION_PLAYER) return false;
+  const clamped = Math.max(0, Math.min(flatCues.length - 1, targetIdx));
+  window.__kineticSeqPos = clamped;
+  const { sIdx, cue } = flatCues[clamped];
+  window.PRESENTATION_PLAYER.currentSlideIdx = sIdx;
+  window.PRESENTATION_PLAYER.currentTimeMs = (cue.slide_rel_start_ms || 0) + 900;
+  window.PRESENTATION_PLAYER.isPlaying = false;
+  if (typeof window.PRESENTATION_PLAYER.renderTabs === "function") window.PRESENTATION_PLAYER.renderTabs();
+  window.PRESENTATION_PLAYER.render();
+  const vtdLabel = $("#vtd-label");
+  if (vtdLabel) {
+   vtdLabel.textContent = `Slide ${sIdx + 1} · 🎙️ ${cue.label || 'Voice'} (${clamped + 1}/${flatCues.length})`;
+  }
+  const vtdSeekEl = $("#vtd-seek");
+  if (vtdSeekEl && flatCues.length > 1) {
+   vtdSeekEl.value = Math.round((clamped / (flatCues.length - 1)) * 1000);
+  }
+  if (autoPlay) {
+   if (playing) {
+    stop();
+   }
+   start();
+  } else {
+   try { audio.pause(); } catch(e){}
+  }
+  return true;
+ }
+
  async function start(){
   if(dead) return;
   if(isDiscreteMode && activeTheaterMode !== "kinetic"){
@@ -7663,16 +7726,7 @@ function makePlayer(p, q){
    return;
   }
   // Strict per-item Drive audio sequence when discrete per-item clips exist in kinetic mode
-  const flatCues = [];
-  if (activeTheaterMode === "kinetic" && Array.isArray(window.__kineticCueTimings)) {
-   window.__kineticCueTimings.forEach((sl, sIdx) => {
-    (sl.cues || []).forEach((c) => {
-     if (c && (c.stream_url || c.drive_file_id)) {
-      flatCues.push({ sIdx, cue: c });
-     }
-    });
-   });
-  }
+  const flatCues = getKineticFlatCues();
   if (flatCues.length > 0 && window.PRESENTATION_PLAYER) {
    stopSilentClockLoop();
    playing = true;
@@ -7837,7 +7891,7 @@ function makePlayer(p, q){
    e.preventDefault();
    e.stopPropagation();
   }
-  if (isDiscreteMode) {
+  if (isDiscreteMode && activeTheaterMode !== "kinetic") {
    if (playing) stop();
    else {
     if (vtheater && !vtheater.classList.contains("open")) {
@@ -7857,6 +7911,12 @@ function makePlayer(p, q){
  if (wrap) wrap.onclick = togglePlay;
 
  const handleSeekInput = (val) => {
+  const flatCues = getKineticFlatCues();
+  if (activeTheaterMode === "kinetic" && flatCues.length > 0) {
+   const targetIdx = Math.min(flatCues.length - 1, Math.max(0, Math.round((val / 1000) * (flatCues.length - 1))));
+   jumpKineticCue(targetIdx, playing);
+   return;
+  }
   if(isDiscreteMode){
    const totalPts = discretePlaylist.length;
    if(totalPts > 0){
@@ -7896,14 +7956,31 @@ function makePlayer(p, q){
  if(vtdClose) vtdClose.onclick = closeTheater;
 
  if(vtdPlay){
-  vtdPlay.onclick = () => {
-   if(isDiscreteMode){
+  vtdPlay.onclick = (e) => {
+   if(e) e.stopPropagation();
+   if(isDiscreteMode && activeTheaterMode !== "kinetic"){
     if(playing) stop();
     else playPoint(currentPtIdx, true);
     return;
    }
    if(playing) stop();
    else start();
+  };
+ }
+
+ const vtdFullscreen = $("#vtd-fullscreen");
+ const toggleTheaterFullscreen = () => {
+  if (!vtheater) return;
+  if (!document.fullscreenElement) {
+   (vtheater.requestFullscreen ? vtheater.requestFullscreen() : Promise.resolve()).catch(()=>{});
+  } else {
+   (document.exitFullscreen ? document.exitFullscreen() : Promise.resolve()).catch(()=>{});
+  }
+ };
+ if(vtdFullscreen){
+  vtdFullscreen.onclick = (e) => {
+   e.stopPropagation();
+   toggleTheaterFullscreen();
   };
  }
 
@@ -8044,6 +8121,12 @@ function makePlayer(p, q){
  if(prevBtn){
   prevBtn.onclick = (e) => {
    e.stopPropagation();
+   const flatCues = getKineticFlatCues();
+   if (activeTheaterMode === "kinetic" && flatCues.length > 0) {
+    const curPos = typeof window.__kineticSeqPos === "number" ? window.__kineticSeqPos : 0;
+    jumpKineticCue(curPos - 1, playing);
+    return;
+   }
    if(window.PRESENTATION_PLAYER && activeTheaterMode === "kinetic" && window.PRESENTATION_PLAYER.data?.scenes){
     const numScenes = window.PRESENTATION_PLAYER.data.scenes.length;
     const curIdx = window.PRESENTATION_PLAYER.currentSlideIdx;
@@ -8077,6 +8160,12 @@ function makePlayer(p, q){
  if(nextBtn){
   nextBtn.onclick = (e) => {
    e.stopPropagation();
+   const flatCues = getKineticFlatCues();
+   if (activeTheaterMode === "kinetic" && flatCues.length > 0) {
+    const curPos = typeof window.__kineticSeqPos === "number" ? window.__kineticSeqPos : 0;
+    jumpKineticCue(curPos + 1, playing);
+    return;
+   }
    if(window.PRESENTATION_PLAYER && activeTheaterMode === "kinetic" && window.PRESENTATION_PLAYER.data?.scenes){
     const numScenes = window.PRESENTATION_PLAYER.data.scenes.length;
     const curIdx = window.PRESENTATION_PLAYER.currentSlideIdx;
@@ -8130,10 +8219,13 @@ function makePlayer(p, q){
   if(vtheater && vtheater.classList.contains("open")){
    if(e.key === "Escape"){
     closeTheater();
-   } else if(e.key === " " && e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON"){
+   } else if(e.key === " " && e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON" && e.target.tagName !== "TEXTAREA"){
     e.preventDefault();
     if(playing) stop();
     else start();
+   } else if((e.key === "f" || e.key === "F") && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA"){
+    e.preventDefault();
+    toggleTheaterFullscreen();
    } else if(e.key === "ArrowLeft"){
     if(prevBtn) prevBtn.click();
    } else if(e.key === "ArrowRight"){
