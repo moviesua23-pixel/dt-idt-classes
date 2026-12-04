@@ -7,9 +7,9 @@
     "cues": [
       {
         "part": 1,
-        "shape": "element",
-        "label": "Element 1",
-        "file_slug": "slide1_01_element1",
+        "shape": "heading",
+        "label": "Overview of Income Tax Law in India",
+        "file_slug": "slide1_01_heading",
         "text": "Welcome to Direct Tax! Today nammal start cheyyunnat Indian Income Tax Law-nte ultimate Constitutional basis aanu. India-yil tax levy cheyyan ulla complete legal framework and authority namma Constitution nannayi define cheythittund.",
         "duration_ms": 3000,
         "slide_rel_start_ms": 0,
@@ -27,9 +27,9 @@
     "cues": [
       {
         "part": 1,
-        "shape": "element",
-        "label": "Element 1",
-        "file_slug": "slide2_01_element1",
+        "shape": "para",
+        "label": "Article 265 - Authority of Law",
+        "file_slug": "slide2_01_para",
         "text": "First and most important mandate is Article 265. Government-nnu simple executive order vazhi tax levy cheyyan aavilla. Article 265 strictly specifies that no tax can be levied or collected except by authority of law. A proper enactment by Parliament or State Legislature is mandatory.",
         "duration_ms": 3000,
         "slide_rel_start_ms": 0,
@@ -67,9 +67,9 @@
     "cues": [
       {
         "part": 1,
-        "shape": "element",
-        "label": "Element 1",
-        "file_slug": "slide4_01_element1",
+        "shape": "proviso",
+        "label": "Entry 82 of Union List (List I",
+        "file_slug": "slide4_01_proviso",
         "text": "Now, Central Income Tax-nte exact source aathaanu? Entry 82 of List I in the Seventh Schedule empowers Parliament to levy taxes on income. However, zero out that exception: agricultural income is specifically excluded from Entry 82. Parliament-nnu agricultural income-mel tax levy cheyyan authority illaa.",
         "duration_ms": 3000,
         "slide_rel_start_ms": 0,
@@ -87,9 +87,9 @@
     "cues": [
       {
         "part": 1,
-        "shape": "element",
-        "label": "Element 1",
-        "file_slug": "slide5_01_element1",
+        "shape": "trap",
+        "label": "Scope of Parliament's Power under Entry 82",
+        "file_slug": "slide5_01_trap",
         "text": "Exam point of view-yil itra strictly mind-il vekkuka: Parliament can levy tax on income, but strictly excluding agricultural income. Entry 82-nte language precisely 'taxes on income other than agricultural income' ennaanu. So state list powers don't overlap with Central Direct Tax provisions.",
         "duration_ms": 3000,
         "slide_rel_start_ms": 0,
