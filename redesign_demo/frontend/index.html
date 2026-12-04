@@ -4277,8 +4277,43 @@ window.handleGoogleSheetData = function(json) {
         qText = "";
         ansText = "";
         presentationPrompt = isSMKineticPrompt ? rawCol6 : "";
-        driveAudioId = isRealDriveId(rawCol7) ? rawCol7 : "";
+        driveAudioId = "";
         timingsStr = "";
+        if (rawCol7.startsWith("{")) {
+          try {
+            const colH = JSON.parse(rawCol7);
+            if (colH && isRealDriveId(colH.master_id)) driveAudioId = colH.master_id;
+            if (colH && Array.isArray(colH.slides)) {
+              let cursorMs = 0;
+              const rebuilt = colH.slides.map((sl, sIdx) => {
+                const sStart = cursorMs;
+                let relMs = 0;
+                const cues = (sl.cues || []).map((c, cIdx) => {
+                  const dur = c.ms || 3000;
+                  const cueObj = {
+                    part: cIdx + 1,
+                    label: c.label || ("Item " + (cIdx + 1)),
+                    drive_file_id: c.id || "",
+                    stream_url: c.id ? ("https://drive.google.com/uc?export=download&id=" + c.id) : "",
+                    duration_ms: dur,
+                    slide_rel_start_ms: relMs,
+                    slide_rel_end_ms: relMs + dur,
+                    global_start_ms: sStart + relMs,
+                    global_end_ms: sStart + relMs + dur
+                  };
+                  relMs += dur + 280;
+                  return cueObj;
+                });
+                const sDur = sl.duration_ms || Math.max(relMs, 3000);
+                cursorMs = sStart + sDur + 500;
+                return { slide_idx: sl.slide_idx || (sIdx + 1), start_ms: sStart, end_ms: sStart + sDur, duration_ms: sDur, cues };
+              });
+              timingsStr = JSON.stringify(rebuilt);
+            }
+          } catch(e) {}
+        } else if (isRealDriveId(rawCol7)) {
+          driveAudioId = rawCol7;
+        }
         isPromptBased = !!presentationPrompt;
       } else if (isKineticPrompt) {
         canonicalTopicFromSheet = val(3);
@@ -7328,8 +7363,9 @@ function makePlayer(p, q){
 
    let cueIdx = 0;
    actors.forEach(actor => {
-    if (actor.isList && actor.items) {
-     actor.items.forEach((item, itIdx) => {
+    const itemList = actor.items || actor.paragraphs || actor.nodes;
+    if (Array.isArray(itemList) && itemList.length > 0) {
+     itemList.forEach((item) => {
       if (cueIdx < sTime.cues.length) {
        const cue = sTime.cues[cueIdx++];
        item.startMs = cue.slide_rel_start_ms;
@@ -7343,11 +7379,9 @@ function makePlayer(p, q){
        item.text = cue.text;
       }
      });
-     if (actor.items.length > 0) {
-      actor.startMs = Math.max(0, actor.items[0].startMs - 350);
-      actor.endMs = actor.items[actor.items.length - 1].endMs;
-      actor.totalTimelineMs = actor.endMs;
-     }
+     actor.startMs = Math.max(0, itemList[0].startMs - 350);
+     actor.endMs = itemList[itemList.length - 1].endMs;
+     actor.totalTimelineMs = actor.endMs;
     } else {
      if (cueIdx < sTime.cues.length) {
       const cue = sTime.cues[cueIdx++];
@@ -7614,8 +7648,65 @@ function makePlayer(p, q){
 
  async function start(){
   if(dead) return;
-  if(isDiscreteMode){
+  if(isDiscreteMode && activeTheaterMode !== "kinetic"){
    playPoint(currentPtIdx, true);
+   return;
+  }
+  // Strict per-item Drive audio sequence when discrete per-item clips exist in kinetic mode
+  const flatCues = [];
+  if (activeTheaterMode === "kinetic" && Array.isArray(window.__kineticCueTimings)) {
+   window.__kineticCueTimings.forEach((sl, sIdx) => {
+    (sl.cues || []).forEach((c) => {
+     if (c && (c.stream_url || c.drive_file_id)) {
+      flatCues.push({ sIdx, cue: c });
+     }
+    });
+   });
+  }
+  if (flatCues.length > 0 && window.PRESENTATION_PLAYER) {
+   stopSilentClockLoop();
+   playing = true;
+   window.__kineticSeqActive = true;
+   let seqPos = Math.min(window.__kineticSeqPos || 0, flatCues.length - 1);
+   if (seqPos < 0) seqPos = 0;
+
+   const playSeqAt = async (idx) => {
+    if (!playing || !window.__kineticSeqActive || idx >= flatCues.length) {
+     if (idx >= flatCues.length) { window.__kineticSeqPos = 0; stop(); }
+     return;
+    }
+    window.__kineticSeqPos = idx;
+    const { sIdx, cue } = flatCues[idx];
+    // Reveal ONLY up to this item on the canvas and hold until audio finishes
+    window.PRESENTATION_PLAYER.currentSlideIdx = sIdx;
+    window.PRESENTATION_PLAYER.slideElapsedMs = (cue.slide_rel_start_ms || 0) + 120;
+    window.PRESENTATION_PLAYER.isPlaying = false;
+    window.PRESENTATION_PLAYER.render();
+
+    const vtdLabel = $("#vtd-label");
+    if (vtdLabel) {
+     vtdLabel.textContent = `Slide ${sIdx + 1} · 🎙️ ${cue.label || 'Voice'} (${idx + 1}/${flatCues.length})`;
+    }
+    const url = cue.stream_url || ("https://drive.google.com/uc?export=download&id=" + cue.drive_file_id);
+    audio.onended = () => {
+     if (playing && window.__kineticSeqActive) playSeqAt(idx + 1);
+    };
+    audio.src = url;
+    audio.playbackRate = speeds[si];
+    try { await audio.play(); } catch(e) { console.warn("Discrete cue play error:", e); }
+   };
+
+   root.classList.add("playing");
+   playB.innerHTML = I.pause;
+   const curVtdPlay = $("#vtd-play");
+   if (curVtdPlay) curVtdPlay.innerHTML = I.pause;
+   if (vtheater) {
+    vtheater.style.removeProperty("display");
+    vtheater.classList.add("open");
+    document.body.style.overflow = "hidden";
+   }
+   resetControlsTimer();
+   playSeqAt(seqPos);
    return;
   }
   stopSilentClockLoop();
@@ -7670,6 +7761,8 @@ function makePlayer(p, q){
 
  function stop(){
   playing = false;
+  window.__kineticSeqActive = false;
+  audio.onended = null;
   stopSilentClockLoop();
   window.clearTimeout(window.__mmAudioPlayTimer);
   const stage = document.getElementById("mm-scroll-stage");

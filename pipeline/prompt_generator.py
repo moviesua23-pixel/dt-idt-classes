@@ -42,7 +42,21 @@ CRITICAL CONTENT & DESIGN RULES:
 1. ZERO OMISSION: Cover 100% of every article, section, list, threshold, exception, proviso, and keyword in the Provision Summary.
 2. NO UNNECESSARY CHARACTERS: Do NOT add `shape (man)`, `shape (woman)`, `CA Rajesh`, or `Tax Officer` on pure statutory/constitutional rules. Use `shape (person)` ONLY when an assessee/person scenario is actually part of the provision.
 3. NO HALLUCINATION: Do NOT invent Acts, sections, or case names not present in the Provision Summary.
-4. USE CORPORATE LAYOUTS (11 layouts + 4 shapes):
+4. PER-ITEM VOICE SYNC (MANDATORY):
+   - EVERY individual visual item (each paragraph line in `layout (para)`, each tile in `layout (bento)`, each row in `layout (compare)` / `layout (table)`, each milestone in `layout (timeline)`, each step in `layout (flow)`, each node in `shape (mind)`, each checklist item, each proviso/exception, each trap/tip) MUST have its OWN separate `(dialogue: "...")` right after that item!
+   - Example:
+     layout (bento) (Title)
+     [
+       (Item 1 | Detail 1) (dialogue: "Manglish explanation specifically for Item 1...")
+       (Item 2 | Detail 2) (dialogue: "Manglish explanation specifically for Item 2...")
+     ]
+   - Example for `layout (para)`:
+     layout (para) (Article 265 - Authority of Law)
+     [
+       (No tax shall be levied or collected except by authority of law.) (dialogue: "Manglish explanation for line 1...")
+       (Any tax imposition without statutory backing is illegal.) (dialogue: "Manglish explanation for line 2...")
+     ]
+5. USE CORPORATE LAYOUTS (11 layouts + 4 shapes):
    - `layout (heading) (Main Title) (Subtitle / Section) (dialogue: "...")`
    - `layout (para) (Heading) (Crisp explanation) (dialogue: "...")`
    - `layout (compare) (Title) (Left Col | Right Col) [ (L1 | R1) (L2 | R2) ] (dialogue: "...")`
@@ -204,9 +218,11 @@ def extract_dialogues_from_prompt(prompt_text: str) -> List[Dict[str, Any]]:
 
         for line in content.splitlines():
             line_s = line.strip()
-            # 1. Standalone shape line: e.g. shape (man) (CA Rajesh) ... (dialogue: "...")
-            m_shape = re.search(r'shape\s*\(([^)]+)\)\s*(?:\(([^)]+)\))?.*?\(dialogue\s*:\s*["\']([\s\S]+?)["\']\)', line_s, re.IGNORECASE)
-            if m_shape:
+            if not line_s:
+                continue
+            # 1. Standalone shape or layout line with inline dialogue (when NOT a multi-item bracket block)
+            m_shape = re.search(r'(?:shape|layout)\s*\(([^)]+)\)\s*(?:\(([^)]+)\))?.*?\(dialogue\s*:\s*["\']([\s\S]+?)["\']\)', line_s, re.IGNORECASE)
+            if m_shape and '[' not in line_s:
                 stype = m_shape.group(1).strip().lower()
                 slabel = (m_shape.group(2) or stype).strip()
                 dtext = " ".join(m_shape.group(3).split()).strip()
@@ -222,25 +238,27 @@ def extract_dialogues_from_prompt(prompt_text: str) -> List[Dict[str, Any]]:
                 seq += 1
                 continue
 
-            # 2. List item line: e.g. (Clause A: Condition) (dialogue: "...") or (Card 1) (dialogue: "...")
-            m_item = re.search(r'^\s*\(([^)]+)\)\s*\(dialogue\s*:\s*["\']([\s\S]+?)["\']\)', line_s, re.IGNORECASE)
-            if m_item:
-                ilabel = m_item.group(1).strip()
-                dtext = " ".join(m_item.group(2).split()).strip()
-                if design_type == "clause":
-                    slug_suffix = f"clause_{chr(96 + min(seq, 26))}" if seq <= 26 else f"clause_{seq}"
-                else:
-                    item_num = seq - 1 if seq > 1 else seq
-                    slug_suffix = f"{design_type}{item_num}"
-                cues.append({
-                    "part": seq,
-                    "shape": design_type,
-                    "label": ilabel,
-                    "file_slug": f"slide{slide_idx}_{seq:02d}_{slug_suffix}",
-                    "text": dtext
-                })
-                dialogues.append(dtext)
-                seq += 1
+            # 2. Multi-item / node / checklist / para-line entries with their own (dialogue: "...")
+            item_matches = list(re.finditer(r'\(([^()]+)\)\s*(?:\([^()]*\)\s*)*\(dialogue\s*:\s*["\']([\s\S]+?)["\']\)', line_s, re.IGNORECASE))
+            if item_matches:
+                for m_it in item_matches:
+                    ilabel = m_it.group(1).strip()
+                    dtext = " ".join(m_it.group(2).split()).strip()
+                    if not dtext:
+                        continue
+                    if design_type == "clause":
+                        slug_suffix = f"clause_{chr(96 + min(seq, 26))}" if seq <= 26 else f"clause_{seq}"
+                    else:
+                        slug_suffix = f"{design_type}_{seq:02d}"
+                    cues.append({
+                        "part": seq,
+                        "shape": design_type,
+                        "label": ilabel[:60],
+                        "file_slug": f"slide{slide_idx}_{seq:02d}_{slug_suffix}",
+                        "text": dtext
+                    })
+                    dialogues.append(dtext)
+                    seq += 1
                 continue
 
             # 3. Any other inline (dialogue: "...")
@@ -340,7 +358,8 @@ def synthesize_and_upload_prompt_audio(
     subject: str,
     chapter_no: int,
     q_num: int,
-    output_dir: Optional[str] = None
+    output_dir: Optional[str] = None,
+    folder_label: Optional[str] = None
 ) -> str:
     """
     Synthesizes expressive Aoede voice for each slide's shapes/elements individually,
@@ -370,9 +389,9 @@ def synthesize_and_upload_prompt_audio(
             "combined": f"Statutory explanation for Chapter {chapter_no} Question {q_num} under {subject}."
         }]
 
-    # Ensure Google Drive Question Folder exists: Voice > [Subject] > Ch[Ch]_Q[Q]
+    # Ensure Google Drive Question/SM Folder exists: Voice > [Subject] > folder_label or Ch[Ch]_Q[Q]
     parent_folder_id = VOICE_IDT_FOLDER_ID if subject.upper() == 'IDT' else VOICE_DT_FOLDER_ID
-    q_folder_name = f"Ch{chapter_no}_Q{q_num}" if chapter_no > 1 else f"Q{q_num}"
+    q_folder_name = folder_label if folder_label else (f"Ch{chapter_no}_Q{q_num}" if chapter_no > 1 else f"Q{q_num}")
     q_folder_id = get_or_create_drive_subfolder(parent_folder_id, q_folder_name)
     print(f"  [GOOGLE DRIVE FOLDER] Using {subject.upper()} folder: {q_folder_name} (ID: {q_folder_id})")
 

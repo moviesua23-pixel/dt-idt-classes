@@ -451,6 +451,16 @@ Chapter Text:
 # =====================================================================
 # STAGE 3: Generate Presentations & Voices for 'SM' (only at 100% SM)
 # =====================================================================
+def _is_col_h_ready(val: str) -> bool:
+    v = str(val or "").strip()
+    if v.startswith("{"):
+        try:
+            v = str(json.loads(v).get("master_id", "")).strip()
+        except Exception:
+            return False
+    return is_audio_ready(v)
+
+
 def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
     """
     Generates Kinetic Studio Prompts from Provision Summary (Col G) and Drive Audio File (Col H)
@@ -480,7 +490,7 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
         if not heading or not prov_summary:
             continue
 
-        if existing_prompt and is_audio_ready(existing_drive_id):
+        if existing_prompt and _is_col_h_ready(existing_drive_id):
             continue
 
         all_ready = False
@@ -518,7 +528,34 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
             chapter_no=ch,
             q_num=r_idx - 1,
             output_dir=out_dir,
+            folder_label=f"Ch{ch}_SM_{r_idx - 1}",
         )
+
+        # Build compact Col H manifest with per-item Drive IDs (keeping Cols I-K empty)
+        col_h_val = drive_audio_id
+        timings_path = os.path.join(out_dir, "timings.json")
+        if os.path.exists(timings_path):
+            try:
+                with open(timings_path, "r", encoding="utf-8") as tf:
+                    tdata = json.load(tf)
+                compact = {
+                    "master_id": drive_audio_id,
+                    "slides": [
+                        {
+                            "slide_idx": s.get("slide_idx"),
+                            "duration_ms": s.get("duration_ms", 0),
+                            "cues": [
+                                {"id": c.get("drive_file_id", ""), "ms": c.get("duration_ms", 3000), "label": c.get("label", "")}
+                                for c in s.get("cues", [])
+                                if c.get("drive_file_id") and not str(c.get("drive_file_id")).startswith("DRIVE_")
+                            ],
+                        }
+                        for s in tdata
+                    ],
+                }
+                col_h_val = json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
+            except Exception:
+                col_h_val = drive_audio_id
 
         # Sync local demo audio
         local_master = os.path.join(out_dir, f"{subj.lower()}_ch{ch}_q{r_idx - 1}_presentation.mp3")
@@ -529,7 +566,7 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
 
         _update_row("SM", r_idx, [
             subj, ch, heading, sub_heading, orig_content,
-            prov_summary, prompt_dsl, drive_audio_id,
+            prov_summary, prompt_dsl, col_h_val,
         ])
         print(f"  ✓ Saved presentation & audio for Row {r_idx} ({unit_label}).")
         processed += 1
@@ -540,7 +577,7 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
     # Re-check if all rows are now complete
     rows_after = _read_sheet("SM")
     return all(
-        (len(r) > 7 and bool(str(r[6]).strip()) and is_audio_ready(str(r[7]).strip()))
+        (len(r) > 7 and bool(str(r[6]).strip()) and _is_col_h_ready(str(r[7]).strip()))
         for r in rows_after[1:]
         if len(r) >= 6 and str(r[5]).strip()
     )
