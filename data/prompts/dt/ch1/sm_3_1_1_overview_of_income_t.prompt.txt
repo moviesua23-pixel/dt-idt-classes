@@ -1,0 +1,41 @@
+layout (heading) (Rules of Interpretation in Income Tax Law) (CA Final & Inter Direct Tax | Statutory Principles) (dialogue: "Namaskaram students! Today we are mastering the Rules of Interpretation of Statutes and Statutory Aids essential for Direct Tax legal application.")
+
+layout (bento) (Primary Rules of Interpretation) [
+  (Card 1 | Literal Rule: Plain words dictate intent. Judges interpret, not legislate; no addition or subtraction if unambiguous.) (dialogue: "Rule of Literal Interpretation says plain text dictates legislative intent. Plain meaning unambiguous aanengil judges words add allengil subtract cheyyan paadilla.")
+  (Card 2 | Mischief Rule / Heydon's Rule: Examines prior law, defect unprovided for, remedy enacted, and intended effect.) (dialogue: "Heydon's Rule or Purposive Construction looks at prior law and the defect to suppress mischief and advance intended legislative remedy.")
+  (Card 3 | Golden Rule: Allows departure from literal meaning only to avoid absurd or irrational results.) (dialogue: "Golden Rule permits departure from literal reading exclusively when literal text leads to absurd, illogical, or irrational results.")
+  (Card 4 | Harmonious Construction: Reads statute as a whole to reconcile conflicting parts and avoid repugnancy.) (dialogue: "Harmonious Construction reads the Act as a whole to reconcile conflicting provisions and maintain overall statutory consistency.")
+  (Card 5 | Beneficial Construction: Adopts taxpayer-favorable view if two reasonable interpretations exist.) (dialogue: "Beneficial Construction states that if two reasonable interpretations are possible, assessee-kku favorable aaya view adopt cheyyanam.")
+  (Card 6 | Ejusdem Generis: General words following specific words of a category are restricted to the same kind.) (dialogue: "Ejusdem Generis limits general words following specific words strictly to things of the same category or genus.")
+  (Card 7 | Noscitur a Sociis: A word derives its contextual meaning and color from associated surrounding words.) (dialogue: "Noscitur a Sociis means a word takes its exact legal meaning and color from associated words surrounding it in context.")
+  (Card 8 | Stare Decisis: Established judicial precedents should be consistently followed and not lightly departed from.) (dialogue: "Stare Decisis mandates that long-established judicial precedents should be consistently followed and not easily departed from by courts.")
+]
+
+layout (bento) (Interpretation of Specific Statutory Provisions) [
+  (Card 1 | Charging Provisions: Strictly construed. Express and clear statutory words required to bring subject to tax.) (dialogue: "Charging provisions are strictly construed. Assessee-ne tax bracket-il konduvaran clear and unambiguous statutory words mandatory aanu.")
+  (Card 2 | Machinery Provisions: Construed liberally to make tax assessment and collection mechanism workable.) (dialogue: "Machinery provisions must be interpreted liberally and practically to make the assessment and collection machinery fully workable.")
+  (Card 3 | Penal Provisions: Strictly construed. Genuine statutory ambiguity gives benefit of doubt to assessee.) (dialogue: "Penal clauses strictly construe cheyyanam. Statutory ambiguity ullappol benefit of doubt taxpayer-kku kittum.")
+  (Card 4 | Deeming Provisions: Strictly construed to enlarge scope; given full effect to logical statutory conclusion.) (dialogue: "Deeming fictions are strictly construed to expand scope and must be carried through to their full logical statutory conclusion.")
+  (Card 5 | Appeal & Refund Provisions: Liberally construed for taxpayer; right of appeal requires express statutory provision.) (dialogue: "Appeal and refund provisions are liberally construed, but remember that right of appeal requires express statutory provision.")
+  (Card 6 | Exemption & Relief Provisions: Liberally construed in taxpayer favor to fulfill legislative benefit objective.) (dialogue: "Exemption and tax relief provisions must be liberally interpreted to fulfill the legislative benefit intended for taxpayers.")
+]
+
+layout (bento) (Internal Aids to Interpretation) [
+  (Card 1 | Non-obstante Clause: Overriding phrase like 'Irrespective of anything...' resolves statutory conflicts.) (dialogue: "Non-obstante clause gives overriding power, like Section 35 restricting Chapter IV-D deductions for TDS non-compliance.")
+  (Card 2 | Headings & Marginal Notes: Used solely to clarify ambiguity; cannot override clear substantive text.) (dialogue: "Headings and marginal notes clarify ambiguity, but plain statutory text-ne override cheyyan ivaykku power illa.")
+  (Card 3 | Definition Clauses: Section 2 applies Act-wide; chapter definitions apply only to that specific chapter.) (dialogue: "Section 2 definitions apply Act-wide, whereas chapter-specific definitions like Section 402 in Chapter XIX apply strictly to that chapter.")
+  (Card 4 | Undefined Terms & Borrowing: Take legal/commercial meaning; definitions cannot be borrowed ignoring Act's definitions.) (dialogue: "Undefined terms take legal or commercial meaning. Income Tax Act definitions ignore cheythu other statutes-il ninnu borrow cheyyan paadilla.")
+]
+
+layout (bento) (External Aids to Interpretation) [
+  (Card 1 | Legislative History: Committee reports aid interpretation only if statutory text is ambiguous.) (dialogue: "Legislative History and committee reports aid legal interpretation strictly when the statutory text is genuinely ambiguous.")
+  (Card 2 | CBDT Circulars: Issued u/s 239. Binding on tax officers, not courts or assessees; beneficial circulars claimable.) (dialogue: "CBDT Circulars under Section 239 bind tax officers, not courts or assessees. Beneficial circulars can be claimed by taxpayers.")
+  (Card 3 | Parliamentary Speeches: Mover's speech indicates objective/mischief; speeches of other MPs are inadmissible.) (dialogue: "The mover's speech indicates legislative objective, but speeches of other Members of Parliament are legally inadmissible.")
+  (Card 4 | Explanatory Memorandum: Notes on clauses aid in clarifying intent behind ambiguous Finance Bill clauses.) (dialogue: "Explanatory Memorandum attached to Finance Bill clarifies statutory intent whenever drafting language appears ambiguous.")
+  (Card 5 | Dictionary Meaning: Resorted to strictly when a term is statutorily and judicially undefined.) (dialogue: "Resort to dictionary meaning only when the statutory word is neither defined in the Act nor judicially settled.")
+]
+
+layout (trap) (Exam Trap: Common Mistakes in Interpretation Rules) [
+  (trap | Borrowing Definitions external to Act: Assuming external statutory definitions override Income Tax Act scheme.) (dialogue: "Exam trap: Students mistakenly borrow definitions from other Acts even when Income Tax Act has its own statutory scheme.")
+  (tip | Follow Strict Priority Hierarchy: Apply internal definitions first, then tax principles, and external aids only on ambiguity.) (dialogue: "Correct position: Always follow statutory definitions first. Ambiguity thodangumbol maathram external aids and beneficial construction use cheyyuga.")
+]

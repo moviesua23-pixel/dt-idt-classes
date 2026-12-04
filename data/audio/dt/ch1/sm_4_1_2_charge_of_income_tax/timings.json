@@ -1,0 +1,218 @@
+[
+  {
+    "slide_idx": 1,
+    "start_ms": 0,
+    "end_ms": 10720,
+    "duration_ms": 10720,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "heading",
+        "label": "Section 4: Charge of Income Tax",
+        "file_slug": "slide1_01_heading",
+        "text": "Welcome back students! Today nammal Income-tax Act, 2025-le Section 4 padikkan pokukayaan, which is the backbone of direct tax.",
+        "drive_file_id": "1cpMzb-IbO8n_Sh2nmeywrOtE5_uOJeFE",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1cpMzb-IbO8n_Sh2nmeywrOtE5_uOJeFE",
+        "file_name": "slide1_01_heading.mp3",
+        "audio_file": "dt/ch1/q4/slide1_01_heading.mp3",
+        "duration_ms": 10720,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 10720,
+        "global_start_ms": 0,
+        "global_end_ms": 10720
+      }
+    ]
+  },
+  {
+    "slide_idx": 2,
+    "start_ms": 11500,
+    "end_ms": 40460,
+    "duration_ms": 28960,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "card",
+        "label": "Charging Backbone | Section 4 is the primary operative provi",
+        "file_slug": "slide2_01_card_01",
+        "text": "Section 4 aanu absolute backbone. Ee primary charging section-il ninnaanu every person's tax liability formally arise cheyyunnath.",
+        "duration_ms": 10040,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 10040,
+        "global_start_ms": 11500,
+        "global_end_ms": 21540,
+        "drive_file_id": "1K5mm0ccw47OLS1dTbLFGDPg4NsnbvbRg",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1K5mm0ccw47OLS1dTbLFGDPg4NsnbvbRg",
+        "file_name": "slide2_01_card_01.mp3",
+        "audio_file": "dt/ch1/q4/slide2_01_card_01.mp3"
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "Subject of Tax | Charged specifically on Total Income earned",
+        "file_slug": "slide2_02_card_02",
+        "text": "Tax levy cheyyunnath Total Income-il aanu. Relevant tax year-il earn cheytha total income-il mathramae tax charge cheyyaan paadullu.",
+        "duration_ms": 9120,
+        "slide_rel_start_ms": 10320,
+        "slide_rel_end_ms": 19440,
+        "global_start_ms": 21820,
+        "global_end_ms": 30940,
+        "drive_file_id": "18J03_Mm6-cuOjich_rF2hWVp6XEmTEUE",
+        "stream_url": "https://drive.google.com/uc?export=download&id=18J03_Mm6-cuOjich_rF2hWVp6XEmTEUE",
+        "file_name": "slide2_02_card_02.mp3",
+        "audio_file": "dt/ch1/q4/slide2_02_card_02.mp3"
+      },
+      {
+        "part": 3,
+        "shape": "element",
+        "label": "Element 3",
+        "file_slug": "slide2_03_element3",
+        "text": "Ee tax charge apply aakunnath every person enna legal entity-kkaanu, as defined under section 2(77).",
+        "duration_ms": 9240,
+        "slide_rel_start_ms": 19720,
+        "slide_rel_end_ms": 28960,
+        "global_start_ms": 31220,
+        "global_end_ms": 40460,
+        "drive_file_id": "1-Qy-8-PVMKcmLGdz1bDXLP0i8oDUUmGR",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1-Qy-8-PVMKcmLGdz1bDXLP0i8oDUUmGR",
+        "file_name": "slide2_03_element3.mp3",
+        "audio_file": "dt/ch1/q4/slide2_03_element3.mp3"
+      }
+    ]
+  },
+  {
+    "slide_idx": 3,
+    "start_ms": 41240,
+    "end_ms": 71120,
+    "duration_ms": 29880,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "card",
+        "label": "Annual Finance Act | Standard Tax Rates | Slabs for Individu",
+        "file_slug": "slide3_01_card_01",
+        "text": "First source Annual Finance Act aanu. Standard tax rates for individuals, firms, and companies ithilaanu specify cheyyunnath.",
+        "duration_ms": 9600,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 9600,
+        "global_start_ms": 41240,
+        "global_end_ms": 50840,
+        "drive_file_id": "1yaCgAR8_4QxLScZz_fK2Go6rCVRhVNbK",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1yaCgAR8_4QxLScZz_fK2Go6rCVRhVNbK",
+        "file_name": "slide3_01_card_01.mp3",
+        "audio_file": "dt/ch1/q4/slide3_01_card_01.mp3"
+      },
+      {
+        "part": 2,
+        "shape": "element",
+        "label": "Element 2",
+        "file_slug": "slide3_02_element2",
+        "text": "Second source Income-tax Act, 2025 direct aayi prescribe cheyyumpozhaan. For example, special concessional rates under section 202(1).",
+        "duration_ms": 10440,
+        "slide_rel_start_ms": 9880,
+        "slide_rel_end_ms": 20320,
+        "global_start_ms": 51120,
+        "global_end_ms": 61560,
+        "drive_file_id": "1I1ZdJJJPxB-ffb-tpp-o3gNgBMWz8EEN",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1I1ZdJJJPxB-ffb-tpp-o3gNgBMWz8EEN",
+        "file_name": "slide3_02_element2.mp3",
+        "audio_file": "dt/ch1/q4/slide3_02_element2.mp3"
+      },
+      {
+        "part": 3,
+        "shape": "card",
+        "label": "Dual Sources Combined | Simultaneous Application | Rates der",
+        "file_slug": "slide3_03_card_03",
+        "text": "Chila instances-il tax rates both sources-il ninnum read cheyendivarum, applying standard and special provisions together.",
+        "duration_ms": 9280,
+        "slide_rel_start_ms": 20600,
+        "slide_rel_end_ms": 29880,
+        "global_start_ms": 61840,
+        "global_end_ms": 71120,
+        "drive_file_id": "17_R6JDpuDwp2UuqtR8tN_vuMh_8klXnC",
+        "stream_url": "https://drive.google.com/uc?export=download&id=17_R6JDpuDwp2UuqtR8tN_vuMh_8klXnC",
+        "file_name": "slide3_03_card_03.mp3",
+        "audio_file": "dt/ch1/q4/slide3_03_card_03.mp3"
+      }
+    ]
+  },
+  {
+    "slide_idx": 4,
+    "start_ms": 71900,
+    "end_ms": 91940,
+    "duration_ms": 20040,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "card",
+        "label": "rule | Primary Levy Rule",
+        "file_slug": "slide4_01_card_01",
+        "text": "Main rule is simple: Tax is charged on total income earned during the tax year at prescribed statutory rates.",
+        "duration_ms": 9360,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 9360,
+        "global_start_ms": 71900,
+        "global_end_ms": 81260,
+        "drive_file_id": "1fOkDlqrkC8sf_gkJeuD9yWNeiRDpowdL",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1fOkDlqrkC8sf_gkJeuD9yWNeiRDpowdL",
+        "file_name": "slide4_01_card_01.mp3",
+        "audio_file": "dt/ch1/q4/slide4_01_card_01.mp3"
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "proviso | Operational Condition",
+        "file_slug": "slide4_02_card_02",
+        "text": "Pakshe key condition und! Tax calculation must be strictly in accordance with and subject to all other provisions of the Act.",
+        "duration_ms": 10400,
+        "slide_rel_start_ms": 9640,
+        "slide_rel_end_ms": 20040,
+        "global_start_ms": 81540,
+        "global_end_ms": 91940,
+        "drive_file_id": "1zHg7zEnOi8AuYMuZ_Ctlmc_z3Cfc6ovO",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1zHg7zEnOi8AuYMuZ_Ctlmc_z3Cfc6ovO",
+        "file_name": "slide4_02_card_02.mp3",
+        "audio_file": "dt/ch1/q4/slide4_02_card_02.mp3"
+      }
+    ]
+  },
+  {
+    "slide_idx": 5,
+    "start_ms": 92720,
+    "end_ms": 113440,
+    "duration_ms": 20720,
+    "cues": [
+      {
+        "part": 1,
+        "shape": "card",
+        "label": "trap | Misconception: Tax rates come ONLY from the Annual Fi",
+        "file_slug": "slide5_01_card_01",
+        "text": "Students chilar karuthum tax rates always Annual Finance Act-il mathramae undavu ennu. That is a common exam trap!",
+        "duration_ms": 9320,
+        "slide_rel_start_ms": 0,
+        "slide_rel_end_ms": 9320,
+        "global_start_ms": 92720,
+        "global_end_ms": 102040,
+        "drive_file_id": "1Y37XLWo1MyCds8oivv3WqMwPWOQbDUVe",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1Y37XLWo1MyCds8oivv3WqMwPWOQbDUVe",
+        "file_name": "slide5_01_card_01.mp3",
+        "audio_file": "dt/ch1/q4/slide5_01_card_01.mp3"
+      },
+      {
+        "part": 2,
+        "shape": "card",
+        "label": "tip | Correct Legal Position: Rates stem from Finance Act, I",
+        "file_slug": "slide5_02_card_02",
+        "text": "Remember, rates can be prescribed by Annual Finance Act, the Income-tax Act 2025 itself under Section 202(1), or both combined.",
+        "duration_ms": 11120,
+        "slide_rel_start_ms": 9600,
+        "slide_rel_end_ms": 20720,
+        "global_start_ms": 102320,
+        "global_end_ms": 113440,
+        "drive_file_id": "1H9hmhJknDJsFogpC7Rxa3DCVWO1xHmw7",
+        "stream_url": "https://drive.google.com/uc?export=download&id=1H9hmhJknDJsFogpC7Rxa3DCVWO1xHmw7",
+        "file_name": "slide5_02_card_02.mp3",
+        "audio_file": "dt/ch1/q4/slide5_02_card_02.mp3"
+      }
+    ]
+  }
+]

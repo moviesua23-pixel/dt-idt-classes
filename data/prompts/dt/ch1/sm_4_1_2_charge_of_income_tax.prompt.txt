@@ -1,0 +1,33 @@
+slide
+theme: indigo
+layout (heading) (Section 4: Charge of Income Tax) (Income-tax Act, 2025 — Primary Charging Section) (dialogue: "Welcome back students! Today nammal Income-tax Act, 2025-le Section 4 padikkan pokukayaan, which is the backbone of direct tax.")
+
+slide
+theme: indigo
+layout (bento) (Pillars of Section 4 Levy) [
+  (Charging Backbone | Section 4 is the primary operative provision from which tax liability arises for every person.) (dialogue: "Section 4 aanu absolute backbone. Ee primary charging section-il ninnaanu every person's tax liability formally arise cheyyunnath.")
+  (Subject of Tax | Charged specifically on Total Income earned during the relevant Tax Year.) (dialogue: "Tax levy cheyyunnath Total Income-il aanu. Relevant tax year-il earn cheytha total income-il mathramae tax charge cheyyaan paadullu.")
+  (Assessee Scope | Levied on every 'person' as defined under Section 2(77).) (dialogue: "Ee tax charge apply aakunnath every person enna legal entity-kkaanu, as defined under section 2(77).")
+]
+
+slide
+theme: indigo
+layout (table) (Prescribed Sources of Tax Rates) (Source of Rates | Scope of Application | Statutory Reference) [
+  (Annual Finance Act | Standard Tax Rates | Slabs for Individuals, Firms, & Companies) (dialogue: "First source Annual Finance Act aanu. Standard tax rates for individuals, firms, and companies ithilaanu specify cheyyunnath.")
+  (Income-tax Act, 2025 | Special / Concessional Rates | E.g., Special rates under Section 202(1)) (dialogue: "Second source Income-tax Act, 2025 direct aayi prescribe cheyyumpozhaan. For example, special concessional rates under section 202(1).")
+  (Dual Sources Combined | Simultaneous Application | Rates derived from both Acts together) (dialogue: "Chila instances-il tax rates both sources-il ninnum read cheyendivarum, applying standard and special provisions together.")
+]
+
+slide
+theme: indigo
+layout (proviso) (Operational Scope & Overriding Mandate) [
+  (rule | Primary Levy Rule) (dialogue: "Main rule is simple: Tax is charged on total income earned during the tax year at prescribed statutory rates.")
+  (proviso | Operational Condition) (dialogue: "Pakshe key condition und! Tax calculation must be strictly in accordance with and subject to all other provisions of the Act.")
+]
+
+slide
+theme: indigo
+layout (trap) (Exam Distinction & Common Trap) [
+  (trap | Misconception: Tax rates come ONLY from the Annual Finance Act) (dialogue: "Students chilar karuthum tax rates always Annual Finance Act-il mathramae undavu ennu. That is a common exam trap!")
+  (tip | Correct Legal Position: Rates stem from Finance Act, Income-tax Act 2025, or both) (dialogue: "Remember, rates can be prescribed by Annual Finance Act, the Income-tax Act 2025 itself under Section 202(1), or both combined.")
+]
