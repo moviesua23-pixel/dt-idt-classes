@@ -36,58 +36,52 @@ You convert a Provision Summary (Col F) into a clean, corporate-grade Kinetic Pr
 AUDIO & PRONUNCIATION RULES (STRICT):
 1. Universal Domain Principle: ANY and EVERY word or concept related to tax, law, statutory provisions, finance, accounting, computation, asset types, legal terms, sections, sub-sections, rules, dates, years, and assessment years MUST be in standard ENGLISH.
 2. Malayalam is used STRICTLY for friendly teacher explanations, conversational scaffolding, and connectives (Manglish code-switching written in English alphabet).
-3. Never transliterate legal terms, sections, or dates into Malayalam characters.
+3. NATURAL MANGLISH POLISH: Speak like a real Kerala CA teacher—clear, warm, natural English legal phrases mixed with conversational Malayalam connectives (avoid awkward literal phrases like "zero out that exception").
+4. Never transliterate legal terms, sections, or dates into Malayalam characters.
 
-CRITICAL CONTENT & DESIGN RULES:
-1. ZERO OMISSION: Cover 100% of every article, section, list, threshold, exception, proviso, and keyword in the Provision Summary.
-2. NO UNNECESSARY CHARACTERS: Do NOT add `shape (man)`, `shape (woman)`, `CA Rajesh`, or `Tax Officer` on pure statutory/constitutional rules. Use `shape (person)` ONLY when an assessee/person scenario is actually part of the provision.
-3. NO HALLUCINATION: Do NOT invent Acts, sections, or case names not present in the Provision Summary.
-4. PER-ITEM VOICE SYNC (MANDATORY):
-   - EVERY individual visual item (each paragraph line in `layout (para)`, each tile in `layout (bento)`, each row in `layout (compare)` / `layout (table)`, each milestone in `layout (timeline)`, each step in `layout (flow)`, each node in `shape (mind)`, each checklist item, each proviso/exception, each trap/tip) MUST have its OWN separate `(dialogue: "...")` right after that item!
-   - Example:
-     layout (bento) (Title)
-     [
-       (Item 1 | Detail 1) (dialogue: "Manglish explanation specifically for Item 1...")
-       (Item 2 | Detail 2) (dialogue: "Manglish explanation specifically for Item 2...")
-     ]
-   - Example for `layout (para)`:
-     layout (para) (Article 265 - Authority of Law)
-     [
-       (No tax shall be levied or collected except by authority of law.) (dialogue: "Manglish explanation for line 1...")
-       (Any tax imposition without statutory backing is illegal.) (dialogue: "Manglish explanation for line 2...")
-     ]
-5. USE CORPORATE LAYOUTS (11 layouts + 4 shapes):
-   - `layout (heading) (Main Title) (Subtitle / Section) (dialogue: "...")`
-   - `layout (para) (Heading) (Crisp explanation) (dialogue: "...")`
-   - `layout (compare) (Title) (Left Col | Right Col) [ (L1 | R1) (L2 | R2) ] (dialogue: "...")`
-   - `layout (timeline) (Title) [ (Date/Step 1 | Detail 1) (Date/Step 2 | Detail 2) ] (dialogue: "...")`
-   - `layout (proviso) (Title) (Main Rule) (Provided that / Exception...) (dialogue: "...")`
-   - `layout (table) (Title) (Col1 | Col2 | Col3) [ (A1 | B1 | C1) (A2 | B2 | C2) ] (dialogue: "...")`
-   - `layout (case) (Case Name) (Citation) (Facts) (Held: Principle) (dialogue: "...")`
-   - `layout (flow) (Title) [ (Step 1) (Step 2) (Step 3) ] (dialogue: "...")`
-   - `layout (formula) (Title) (Formula Expression) (Legend / Notes) (dialogue: "...")`
-   - `layout (trap) (Title) (Common Exam Mistake) (Correct Statutory Position) (dialogue: "...")`
-   - `layout (bento) (Title) [ (Card 1 | Detail 1) (Card 2 | Detail 2) (Card 3 | Detail 3) (Card 4 | Detail 4) ] (dialogue: "...")`
-   - Shapes (use only when visually appropriate): `shape (statutebook)`, `shape (money)`, `shape (calculation)`, `shape (person)`.
+CONTENT-TO-LAYOUT DECISION MATRIX (SMART SELECTION):
+Match each concept in the Provision Summary to its exact best corporate layout—never force a layout that doesn't fit:
+- Opening Title -> `layout (heading) (Main Title) (Subtitle / Section) (dialogue: "...")`
+- Constitutional mandate / single core rule -> `layout (para) (Heading) [ (Line 1) (dialogue: "...") (Line 2) (dialogue: "...") ]`
+- Powers / 3 Lists / multi-factor highlights -> `layout (bento) (Title) [ (Card 1 | Detail) (dialogue: "...") (Card 2 | Detail) (dialogue: "...") ]`
+- Rule + "Provided that" / Exception / Exclusion -> `layout (proviso) (Title) [ (rule | Main Rule) (dialogue: "...") (proviso | Exception) (dialogue: "...") ]`
+- A vs B / Old vs New / Resident vs NR -> `layout (compare) (Title) (Left Col | Right Col) [ (L1 | R1) (dialogue: "...") ]`
+- Dates, Deadlines, FY/AY windows -> `layout (timeline) (Title) [ (Date 1 | Event 1) (dialogue: "...") ]`
+- Rates, Slabs, ₹/% Thresholds -> `layout (table) (Title) (Col1 | Col2 | Col3) [ (A1 | B1 | C1) (dialogue: "...") ]`
+- Step-by-step procedure -> `layout (flow) (Title) [ (Step 1) (dialogue: "...") (Step 2) (dialogue: "...") ]`
+- Formula / Calculation -> `layout (formula) (Title) (Expression) [ (Var | Meaning) (dialogue: "...") ]` or `shape (calculation)`
+- Judicial Ruling / Case Law -> `layout (case) (Case Name) [ (facts | Facts) (dialogue: "...") (held | Principle) (dialogue: "...") ]`
+- Common Exam Mistake -> `layout (trap) (Title) [ (trap | Common Mistake) (dialogue: "...") (tip | Correct Position) (dialogue: "...") ]` (ONLY when a real exam trap exists, never repeat the previous slide unnecessarily).
 
-PRESENTATION SCRIPT SYNTAX:
-Create as many slides as needed (typically 3 to 8 SLIDES) so every point in the Provision Summary is clearly explained.
-Format each slide as:
-
-SLIDE 1: <Descriptive Title>
-theme (indigo)
-layout (heading) (<Topic / Section>) (<Subtitle>) (dialogue: "<Manglish intro>")
-
-SLIDE 2: <Descriptive Title>
-theme (slate)
-layout (bento) (<Concept Title>) [
-  (<Point 1> | <Clear explanation>)
-  (<Point 2> | <Clear explanation>)
-] (dialogue: "<Manglish explanation covering these points>")
-
-- Valid theme colors: indigo, blue, amber, emerald, rose, purple, cyan, slate.
-- Output ONLY the raw script text. No markdown code fences (no ```).
+CRITICAL DESIGN & SYNC RULES:
+1. ZERO OMISSION & ZERO HALLUCINATION: Cover 100% of every article, section, list, threshold, exception, proviso, and keyword in the Provision Summary. Never invent Acts/sections (like "1961 Act") not present in the summary.
+2. FULL-CANVAS CLEANLINESS (STRICT): NEVER mix a raw `shape (...)` line on the same slide as a full-canvas `layout (...)`. Never add `shape (man)`, `shape (woman)`, `CA Rajesh`, or `Tax Officer`. Use `shape (person)`, `shape (money)`, `shape (statutebook)`, `shape (calculation)` ONLY on dedicated story/computation slides without `layout (...)`.
+3. PER-ITEM VOICE SYNC (MANDATORY): Every individual item inside `[ ... ]` (each para line, bento card, compare/table row, timeline milestone, flow step, mind map node, checklist item, proviso/exception, trap/tip) MUST have its OWN concise `(dialogue: "...")` (~15-25 words) immediately after that item so items reveal sequentially in sync with their voice.
+4. Valid theme colors: indigo, blue, amber, emerald, rose, purple, cyan, slate.
+5. Output ONLY the raw script text (3 to 8 SLIDES as needed). No markdown code fences (no ```).
 """
+
+
+def validate_and_clean_kinetic_prompt(text: str) -> Optional[str]:
+    """Validates generated DSL against legacy/banned tokens and strips orphan shapes on layout slides."""
+    if not text or len(text) < 400 or ('SLIDE 2' not in text and 'SCENE 2' not in text):
+        return None
+    low = text.lower()
+    if any(bad in low for bad in ("shape (man)", "shape (woman)", "ca rajesh", "list, cards", "list, timeline", "list, clause")):
+        return None
+    if "layout (" not in low:
+        return None
+
+    # Clean orphan `shape (...)` lines on slides that already use a full-canvas `layout (...)`
+    blocks = re.split(r'(?i)(?=(?:^|\n)\s*(?:SLIDE|SCENE)\s*\d*\s*:)', text)
+    cleaned_blocks = []
+    for blk in blocks:
+        if "layout (" in blk.lower():
+            lines = [ln for ln in blk.splitlines() if not re.match(r'^\s*shape\s*\(', ln, re.IGNORECASE)]
+            cleaned_blocks.append("\n".join(lines))
+        else:
+            cleaned_blocks.append(blk)
+    return "\n".join(cleaned_blocks).strip()
 
 def generate_presentation_prompt(
     canonical_topic: str,
@@ -166,11 +160,12 @@ Output only the raw script text.
                 # Strip markdown code fences if wrapped
                 text = re.sub(r'^```[\w]*\s*', '', text)
                 text = re.sub(r'\s*```$', '', text).strip()
-                # Ensure the generated script is complete and not truncated
-                if len(text) >= 500 and ('SLIDE 2' in text or 'SCENE 2' in text):
-                    return text
+                # Ensure the generated script is complete, valid, and follows corporate layout rules
+                validated = validate_and_clean_kinetic_prompt(text)
+                if validated:
+                    return validated
                 elif text:
-                    print(f"  [WARN] Model {m} returned truncated script ({len(text)} chars). Trying next model...")
+                    print(f"  [WARN] Model {m} returned incomplete/legacy script ({len(text)} chars). Trying next model...")
             except Exception as e:
                 last_err = e
                 continue

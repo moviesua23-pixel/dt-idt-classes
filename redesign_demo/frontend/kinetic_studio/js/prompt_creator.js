@@ -521,6 +521,8 @@ CRITICAL:
   15. layout (bento) → Use for a one-glance revision cheat-sheet grid (4-6 summary tiles: Who, Asset, Limit, Time, Lock-in)
 
 Slide 1 is ALWAYS heading-only. All Slides 2+ use ONE chosen summary-text shape or layout per slide.
+FULL-CANVAS CLEANLINESS: NEVER mix a raw shape (...) (like statutebook, man, woman) on the same slide as a full-canvas layout (...). Never add filler characters.
+NATURAL MANGLISH POLISH: Write dialogues like a warm, natural Kerala CA teacher (~15-25 words per item; avoid awkward literal phrases like "zero out that exception").
 
 =====================================================================
 STEP 4 — DSL SYNTAX (PER-ITEM DIALOGUE REQUIRED ON ALL SLIDES 2+)
