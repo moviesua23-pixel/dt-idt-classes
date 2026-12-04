@@ -7384,9 +7384,9 @@ function makePlayer(p, q){
        item.stream_url = cue.stream_url;
        item.file_name = cue.file_name;
        item.audio_file = cue.audio_file;
-       item.shape = cue.shape;
-       item.label = cue.label;
-       item.text = cue.text;
+       if (cue.shape) item.shape = cue.shape;
+       if (cue.label) item.label = cue.label;
+       if (cue.text) item.text = cue.text;
       }
      });
      actor.startMs = Math.max(0, itemList[0].startMs - 350);
@@ -7401,9 +7401,9 @@ function makePlayer(p, q){
       actor.stream_url = cue.stream_url;
       actor.file_name = cue.file_name;
       actor.audio_file = cue.audio_file;
-      actor.shape = cue.shape;
-      actor.label = cue.label;
-      actor.text = cue.text;
+      if (cue.shape) actor.shape = cue.shape;
+      if (cue.label) actor.label = cue.label;
+      if (cue.text) actor.text = cue.text;
      }
     }
    });
