@@ -517,12 +517,26 @@ Write every NARRATION in Manglish (Malayalam + English code-switching):
   - Keep each NARRATION to 2-4 sentences. State the legal rule, then explain it plainly.
 
 =====================================================================
-STEP 3 — CONTENT-DRIVEN SHAPE SELECTION (NOT FIXED!)
+STEP 3 — CONTENT-DRIVEN LAYOUT SELECTION (PARA DEFAULT + TRIGGERED SPECIALIZED LAYOUTS)
 =====================================================================
 CRITICAL:
 - Do NOT use people, actor, object, or icon shapes (NO person, man, woman, car, house, briefcase, document, tax, money, building, etc.).
 - Do NOT follow a fixed/rigid slide order (e.g., do NOT force Slide 2 = mind, Slide 3 = check list, Slide 4 = calculation, Slide 5 = list).
-- Instead, inspect EACH beat from Step 1 and dynamically choose the ONE summary-text shape that best fits THAT beat's content:
+- DEFAULT LAYOUT RULE: Use layout (para) as the DEFAULT slide layout for general statutory rules, definitions, legislative intent, and conceptual explanations.
+- MANDATORY TRIGGER RULE: Switch to a specialized layout ONLY when the topic beat explicitly demands it:
+  * A vs B / Old vs New / Resident vs NR -> layout (compare)
+  * Rule + "Provided that" / Exceptions / Exclusions -> layout (proviso)
+  * Slabs, rates, or multi-column figures -> layout (table) or layout (matrix)
+  * ₹ / % thresholds or safe-harbor limits -> layout (threshold)
+  * "Lower of / Higher of / Earlier of" rules -> layout (least_of)
+  * Symbolic proforma (+ / - / =) -> layout (computation) (or shape (calculation) ONLY for real-number examples)
+  * Chronological deadlines / step-by-step tests / multi-party flows -> layout (timeline), layout (flow), layout (journey), or layout (waterfall)
+  * Landmark case law (Facts -> Issue -> Held) -> layout (case)
+  * Finance Act / GST Council amendments -> layout (amendment)
+  * Common exam mistake / warning -> layout (trap)
+  * Distinct 4-6 short summary pillars (not prose) -> layout (bento)
+- ANTI-MONOTONY GUARD: Never force a specialized layout onto plain prose, and avoid >2 consecutive layout (para) slides if the beat contains numbers, comparisons, exceptions, or steps.
+- Instead, inspect EACH beat from Step 1 and use layout (para) by default, or the exact triggered specialized layout/shape below:
 
   1. shape (mind) → Use when the beat explains:
      - Classifications, types, categories, or components (e.g., 5 Heads of Income, Components of Tax Law)

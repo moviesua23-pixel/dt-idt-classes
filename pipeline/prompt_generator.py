@@ -55,7 +55,8 @@ VISUAL COMPRESSION VS. ZERO-OMISSION BALANCE (CRITICAL):
 - SPLIT INSTEAD OF CRAM (SMART DENSITY CAPS): Minimum 4 slides, NO maximum (use 8, 12, 16+ slides if needed). Cap each slide at 3-4 cards (`para`/`proviso`/`case`/`trap`), 4-5 rows (`compare`/`table`/`amendment`), 4-5 milestones (`timeline`/`waterfall`), 4-6 tiles (`bento`), or 2-4 nodes (`threshold`/`least_of`/`journey`). If a topic has more items, split cleanly into Part 1 & Part 2 slides—NEVER drop an item.
 
 UNIFIED 18-LAYOUT DECISION MATRIX (EXACT MULTI-LINE DSL PARSED BY script_studio.js):
-Match each beat to its exact best layout. Slide 1 is ALWAYS `layout (heading)` alone. All Slides 2+ use ONE layout per slide with per-item `(dialogue: "...")`:
+DEFAULT LAYOUT RULE: Use `layout (para)` as the DEFAULT layout for general statutory rules, definitions, legislative intent, and conceptual explanations. ONLY switch to a specialized layout below when the topic content explicitly demands it (e.g., A vs B -> `compare`, Rule + "Provided that"/Exceptions -> `proviso`, Slabs/Rates -> `table`/`matrix`, ₹/% limits -> `threshold`, "Lower/Higher/Earlier of" -> `least_of`, Proforma (`+`/`-`/`=`) -> `computation`/`waterfall`, Dates/Steps -> `timeline`/`flow`/`journey`, Case Law -> `case`, Exam Mistake -> `trap`, Short Revision Pillars -> `bento`). Never force a specialized layout on plain prose, and avoid >2 consecutive `para` slides if the topic contains comparisons, thresholds, exceptions, or steps.
+Slide 1 is ALWAYS `layout (heading)` alone. All Slides 2+ use ONE layout per slide with per-item `(dialogue: "...")`:
 
 1. Opening Title (SLIDE 1 ONLY):
    SLIDE 1:
