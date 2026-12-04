@@ -224,7 +224,7 @@ def synthesize_point_audio(text: str, out_mp3_path: str):
         raise RuntimeError(f"Gemini Expressive TTS models failed to produce audio: {last_model_err}")
 
     try:
-        return rotator.execute_with_retry(_gemini_tts_call)
+        return rotator.execute_with_retry(_gemini_tts_call, timeout_ms=45000)
     except AllKeysQuotaExhaustedError:
         raise
     except Exception as err:

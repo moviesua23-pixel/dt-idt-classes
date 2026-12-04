@@ -132,11 +132,8 @@ Output only the raw script text.
 """
 
     models_to_try = [
-        'gemini-3.8-flash',
-        'gemini-3.7-flash',
         'gemini-3.5-flash',
         'gemini-3.5-flash-lite',
-        'gemini-2.5-flash-lite',
         'gemini-flash-lite-latest'
     ]
 
@@ -168,10 +165,12 @@ Output only the raw script text.
                     print(f"  [WARN] Model {m} returned incomplete/legacy script ({len(text)} chars). Trying next model...")
             except Exception as e:
                 last_err = e
+                if is_quota_error(e):
+                    raise e
                 continue
-        raise last_err
+        raise (last_err or RuntimeError("All models returned invalid/empty kinetic script."))
 
-    cleaned_prompt = rotator.execute_with_retry(_call)
+    cleaned_prompt = rotator.execute_with_retry(_call, timeout_ms=45000)
 
     if prompt_cache_file and cleaned_prompt:
         try:
