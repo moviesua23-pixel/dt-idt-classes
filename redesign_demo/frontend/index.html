@@ -4294,6 +4294,7 @@ window.handleGoogleSheetData = function(json) {
                     part: cIdx + 1,
                     label: c.label || ("Item " + (cIdx + 1)),
                     drive_file_id: c.id || "",
+                    audio_file: c.f || "",
                     stream_url: c.id ? ("https://drive.google.com/uc?export=download&id=" + c.id) : "",
                     duration_ms: dur,
                     slide_rel_start_ms: relMs,
@@ -7686,9 +7687,9 @@ function makePlayer(p, q){
     }
     window.__kineticSeqPos = idx;
     const { sIdx, cue } = flatCues[idx];
-    // Reveal ONLY up to this item on the canvas and hold until audio finishes
+    // Reveal ONLY up to this item on the canvas (settled past intro fade) and hold until audio finishes
     window.PRESENTATION_PLAYER.currentSlideIdx = sIdx;
-    window.PRESENTATION_PLAYER.slideElapsedMs = (cue.slide_rel_start_ms || 0) + 120;
+    window.PRESENTATION_PLAYER.slideElapsedMs = (cue.slide_rel_start_ms || 0) + 900;
     window.PRESENTATION_PLAYER.isPlaying = false;
     window.PRESENTATION_PLAYER.render();
 
@@ -7698,6 +7699,9 @@ function makePlayer(p, q){
     }
     const fid = cue.drive_file_id || "";
     const cueUrls = [];
+    if (cue.audio_file) {
+     cueUrls.push(new URL("../data/audio/" + cue.audio_file, window.location.href).href);
+    }
     if (fid) {
      cueUrls.push("https://drive.usercontent.google.com/download?id=" + fid + "&export=download");
      cueUrls.push("https://docs.google.com/uc?export=open&id=" + fid);

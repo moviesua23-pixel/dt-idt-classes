@@ -531,7 +531,14 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
             folder_label=f"Ch{ch}_SM_{r_idx - 1}",
         )
 
-        # Build compact Col H manifest with per-item Drive IDs (keeping Cols I-K empty)
+        # Sync discrete per-item audio clips + master audio to redesign_demo/data/audio/sm/
+        sm_demo_dir = os.path.join(PROJECT_ROOT, "redesign_demo", "data", "audio", "sm", f"ch{ch}_sm_{r_idx - 1}")
+        os.makedirs(sm_demo_dir, exist_ok=True)
+        for fname_mp3 in os.listdir(out_dir):
+            if fname_mp3.endswith(".mp3") and fname_mp3.startswith("slide"):
+                shutil.copy2(os.path.join(out_dir, fname_mp3), os.path.join(sm_demo_dir, fname_mp3))
+
+        # Build compact Col H manifest with per-item Drive IDs & relative audio path (keeping Cols I-K empty)
         col_h_val = drive_audio_id
         timings_path = os.path.join(out_dir, "timings.json")
         if os.path.exists(timings_path):
@@ -545,7 +552,12 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
                             "slide_idx": s.get("slide_idx"),
                             "duration_ms": s.get("duration_ms", 0),
                             "cues": [
-                                {"id": c.get("drive_file_id", ""), "ms": c.get("duration_ms", 3000), "label": c.get("label", "")}
+                                {
+                                    "id": c.get("drive_file_id", ""),
+                                    "f": f"sm/ch{ch}_sm_{r_idx - 1}/{c.get('file_name', '')}" if c.get("file_name") else "",
+                                    "ms": c.get("duration_ms", 3000),
+                                    "label": c.get("label", ""),
+                                }
                                 for c in s.get("cues", [])
                                 if c.get("drive_file_id") and not str(c.get("drive_file_id")).startswith("DRIVE_")
                             ],
@@ -557,7 +569,6 @@ def generate_sm_presentations_and_voices(limit: Optional[int] = None) -> bool:
             except Exception:
                 col_h_val = drive_audio_id
 
-        # Sync local demo audio
         local_master = os.path.join(out_dir, f"{subj.lower()}_ch{ch}_q{r_idx - 1}_presentation.mp3")
         demo_audio = os.path.join(PROJECT_ROOT, "redesign_demo", "data", "audio", f"{subj.lower()}-c{ch}-sm{r_idx - 1}.mp3")
         if os.path.exists(local_master):
