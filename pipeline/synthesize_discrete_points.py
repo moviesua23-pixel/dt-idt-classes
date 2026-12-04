@@ -177,18 +177,18 @@ def synthesize_point_audio(text: str, out_mp3_path: str):
     """
     text = normalize_script_for_tts(text)
     tts_models = [
-        'gemini-2.5-flash-preview-tts',
-        'gemini-2.5-pro-preview-tts',
-        'gemini-3.1-flash-tts-preview'
+        'gemini-3.1-flash-tts-preview',
+        'gemini-2.5-flash-preview-tts'
     ]
 
     def _gemini_tts_call(client):
         last_model_err = None
+        quota_err = None
         for tts_model in tts_models:
             try:
                 resp = client.models.generate_content(
                     model=tts_model,
-                    contents=[text],
+                    contents=[f"Read aloud in a warm, expressive teacher voice:\n{text}"],
                     config=types.GenerateContentConfig(
                         response_modalities=['AUDIO'],
                         speech_config=types.SpeechConfig(
@@ -215,10 +215,12 @@ def synthesize_point_audio(text: str, out_mp3_path: str):
             except Exception as e:
                 last_model_err = e
                 if is_quota_error(e):
-                    # Raise quota error immediately so rotator rotates the key
-                    raise e
+                    quota_err = e
+                    continue
                 time.sleep(0.5)
                 continue
+        if quota_err:
+            raise quota_err
         raise RuntimeError(f"Gemini Expressive TTS models failed to produce audio: {last_model_err}")
 
     try:
