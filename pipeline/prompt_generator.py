@@ -64,11 +64,11 @@ CRITICAL DESIGN & SYNC RULES:
 
 def validate_and_clean_kinetic_prompt(text: str) -> Optional[str]:
     """Sanitizes generated DSL, converts legacy man/woman to person, and strips orphan shapes on layout slides."""
-    if not text or len(text) < 400 or ('SLIDE 2' not in text and 'SCENE 2' not in text):
+    if not text or len(text) < 400 or not re.search(r'(?:SLIDE|SCENE)\s*2\b', text, re.IGNORECASE):
         return None
     # Auto-normalize any legacy character tokens instead of discarding a valid 5000-char script
     text = re.sub(r'shape\s*\(\s*(?:man|woman)\s*\)', 'shape (person)', text, flags=re.IGNORECASE)
-    if "layout (" not in text.lower() and "shape (" not in text.lower():
+    if not re.search(r'(?:layout|shape)\s*\(', text, re.IGNORECASE):
         return None
 
     # Clean orphan `shape (...)` lines on slides that already use a full-canvas `layout (...)`
