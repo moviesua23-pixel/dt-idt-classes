@@ -2248,6 +2248,247 @@
     return null;
   }
 
+
+  // ============================================================================
+  // NEW CA-SPECIFIC LAYOUT PARSERS (threshold, least_of, journey, matrix, amendment, waterfall)
+  // ============================================================================
+  function parseThresholdLine(line, tokens, activeThreshold) {
+    const trimmed = line.trim();
+    const lower = trimmed.toLowerCase();
+    const declMatch = trimmed.match(/^layout\s*\(\s*threshold\s*\)/i);
+    if (declMatch) {
+      let headingDialogue = "";
+      const cleanTokens = [];
+      for (const tk of tokens.slice(1)) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { headingDialogue = dm[1].trim(); continue; }
+        cleanTokens.push(tk.trim());
+      }
+      const heading = cleanTokens[0] || "STATUTORY THRESHOLD & SAFE HARBOR";
+      return { isDeclaration: true, heading, headingDialogue };
+    }
+    if (activeThreshold && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      let dialogue = "";
+      const parts = [];
+      for (const tk of tokens) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { dialogue = dm[1].trim(); continue; }
+        parts.push(tk.trim());
+      }
+      if (parts.length === 0) return null;
+      let kind = "safe", limitLabel = "", text = "";
+      const k0 = parts[0].toLowerCase();
+      if (["safe", "limit", "warn", "trigger", "breach", "info"].includes(k0) && parts.length >= 2) {
+        kind = k0 === "warn" ? "limit" : (k0 === "breach" ? "trigger" : k0);
+        limitLabel = parts.length >= 3 ? parts[1] : parts[0].toUpperCase();
+        text = parts.length >= 3 ? parts.slice(2).join(" — ") : parts[1];
+      } else if (parts.length >= 2) {
+        const idx = activeThreshold.items.length;
+        kind = idx === 0 ? "safe" : (idx === 1 ? "limit" : "trigger");
+        limitLabel = parts[0];
+        text = parts.slice(1).join(" — ");
+      } else {
+        limitLabel = `ZONE ${activeThreshold.items.length + 1}`;
+        text = parts[0];
+      }
+      return { isDeclaration: false, item: { kind, limitLabel, text, dialogue } };
+    }
+    return null;
+  }
+
+  function parseLeastOfLine(line, tokens, activeLeast) {
+    const trimmed = line.trim();
+    const lower = trimmed.toLowerCase();
+    const declMatch = trimmed.match(/^layout\s*\(\s*(?:least_of|leastof|picker)\s*\)/i);
+    if (declMatch) {
+      let headingDialogue = "";
+      const cleanTokens = [];
+      for (const tk of tokens.slice(1)) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { headingDialogue = dm[1].trim(); continue; }
+        cleanTokens.push(tk.trim());
+      }
+      const heading = cleanTokens[0] || "STATUTORY COMPARISON RULE";
+      const ruleMode = (cleanTokens[1] || "WHICHEVER IS LOWER").toUpperCase();
+      return { isDeclaration: true, heading, ruleMode, headingDialogue };
+    }
+    if (activeLeast && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      let dialogue = "";
+      const parts = [];
+      for (const tk of tokens) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { dialogue = dm[1].trim(); continue; }
+        parts.push(tk.trim());
+      }
+      if (parts.length === 0) return null;
+      const label = parts.length >= 2 ? parts[0] : `Option ${activeLeast.items.length + 1}`;
+      const text = parts.length >= 2 ? parts.slice(1).join(" — ") : parts[0];
+      return { isDeclaration: false, item: { label, text, dialogue } };
+    }
+    return null;
+  }
+
+  function parseJourneyLine(line, tokens, activeJourney) {
+    const trimmed = line.trim();
+    const lower = trimmed.toLowerCase();
+    const declMatch = trimmed.match(/^layout\s*\(\s*journey\s*\)/i);
+    if (declMatch) {
+      let headingDialogue = "";
+      const cleanTokens = [];
+      for (const tk of tokens.slice(1)) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { headingDialogue = dm[1].trim(); continue; }
+        cleanTokens.push(tk.trim());
+      }
+      const heading = cleanTokens[0] || "TRANSACTION & PARTY FLOW";
+      return { isDeclaration: true, heading, headingDialogue };
+    }
+    if (activeJourney && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      let dialogue = "";
+      const parts = [];
+      for (const tk of tokens) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { dialogue = dm[1].trim(); continue; }
+        parts.push(tk.trim());
+      }
+      if (parts.length === 0) return null;
+      let party = parts[0], icon = "building", roleText = "", arrowLabel = "";
+      if (parts.length >= 4) {
+        party = parts[0]; icon = parts[1].toLowerCase(); roleText = parts[2]; arrowLabel = parts[3];
+      } else if (parts.length === 3) {
+        party = parts[0]; roleText = parts[1]; arrowLabel = parts[2];
+      } else if (parts.length === 2) {
+        party = parts[0]; roleText = parts[1];
+      } else {
+        party = `Party ${activeJourney.items.length + 1}`; roleText = parts[0];
+      }
+      if (arrowLabel.toUpperCase() === "END" || arrowLabel === "-") arrowLabel = "";
+      return { isDeclaration: false, item: { party, icon, text: roleText, arrowLabel, dialogue } };
+    }
+    return null;
+  }
+
+  function parseMatrixLine(line, tokens, activeMatrix) {
+    const trimmed = line.trim();
+    const lower = trimmed.toLowerCase();
+    const declMatch = trimmed.match(/^layout\s*\(\s*matrix\s*\)/i);
+    if (declMatch) {
+      let headingDialogue = "";
+      const cleanTokens = [];
+      for (const tk of tokens.slice(1)) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { headingDialogue = dm[1].trim(); continue; }
+        cleanTokens.push(tk.trim());
+      }
+      const heading = cleanTokens[0] || "2x2 STATUTORY CLASSIFICATION";
+      const colSpec = (cleanTokens[1] || "Category A | Category B").split("|").map(s => s.trim());
+      const rowSpec = (cleanTokens[2] || "Condition 1 | Condition 2").split("|").map(s => s.trim());
+      return {
+        isDeclaration: true,
+        heading,
+        colHeaders: [colSpec[0] || "Category A", colSpec[1] || "Category B"],
+        rowHeaders: [rowSpec[0] || "Condition 1", rowSpec[1] || "Condition 2"],
+        headingDialogue
+      };
+    }
+    if (activeMatrix && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      let dialogue = "";
+      const parts = [];
+      for (const tk of tokens) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { dialogue = dm[1].trim(); continue; }
+        parts.push(tk.trim());
+      }
+      if (parts.length === 0) return null;
+      const badge = parts.length >= 2 ? parts[0].toUpperCase() : `QUADRANT ${activeMatrix.items.length + 1}`;
+      const text = parts.length >= 2 ? parts.slice(1).join(" — ") : parts[0];
+      return { isDeclaration: false, item: { badge, text, dialogue } };
+    }
+    return null;
+  }
+
+  function parseAmendmentLine(line, tokens, activeAmend) {
+    const trimmed = line.trim();
+    const lower = trimmed.toLowerCase();
+    const declMatch = trimmed.match(/^layout\s*\(\s*amendment\s*\)/i);
+    if (declMatch) {
+      let headingDialogue = "";
+      const cleanTokens = [];
+      for (const tk of tokens.slice(1)) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { headingDialogue = dm[1].trim(); continue; }
+        cleanTokens.push(tk.trim());
+      }
+      const heading = cleanTokens[0] || "FINANCE ACT AMENDMENT DIFF";
+      const oldTitle = cleanTokens[1] || "PRE-AMENDMENT (OLD LAW)";
+      const newTitle = cleanTokens[2] || "AMENDED LAW (APPLICABLE)";
+      return { isDeclaration: true, heading, oldTitle, newTitle, headingDialogue };
+    }
+    if (activeAmend && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      let dialogue = "";
+      const parts = [];
+      for (const tk of tokens) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { dialogue = dm[1].trim(); continue; }
+        parts.push(tk.trim());
+      }
+      if (parts.length === 0) return null;
+      let basis = "", oldLaw = "", newLaw = "";
+      if (parts.length >= 3) {
+        basis = parts[0]; oldLaw = parts[1]; newLaw = parts[2];
+      } else if (parts.length === 2) {
+        oldLaw = parts[0]; newLaw = parts[1];
+      } else {
+        newLaw = parts[0];
+      }
+      return { isDeclaration: false, item: { basis, oldLaw, newLaw, dialogue } };
+    }
+    return null;
+  }
+
+  function parseWaterfallLine(line, tokens, activeWf) {
+    const trimmed = line.trim();
+    const lower = trimmed.toLowerCase();
+    const declMatch = trimmed.match(/^layout\s*\(\s*waterfall\s*\)/i);
+    if (declMatch) {
+      let headingDialogue = "";
+      const cleanTokens = [];
+      for (const tk of tokens.slice(1)) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { headingDialogue = dm[1].trim(); continue; }
+        cleanTokens.push(tk.trim());
+      }
+      const heading = cleanTokens[0] || "PRIORITY & SET-OFF CASCADE";
+      return { isDeclaration: true, heading, headingDialogue };
+    }
+    if (activeWf && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      let dialogue = "";
+      const parts = [];
+      for (const tk of tokens) {
+        const dm = tk.match(/^dialogue\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dm) { dialogue = dm[1].trim(); continue; }
+        parts.push(tk.trim());
+      }
+      if (parts.length === 0) return null;
+      let kind = "step", label = "", text = "";
+      const k0 = parts[0].toLowerCase();
+      if (["start", "step", "add", "deduct", "block", "net", "end"].includes(k0) && parts.length >= 2) {
+        kind = k0 === "end" ? "net" : k0;
+        label = parts.length >= 3 ? parts[1] : parts[0].toUpperCase();
+        text = parts.length >= 3 ? parts.slice(2).join(" — ") : parts[1];
+      } else if (parts.length >= 2) {
+        kind = activeWf.items.length === 0 ? "start" : "step";
+        label = parts[0];
+        text = parts.slice(1).join(" — ");
+      } else {
+        label = `Step ${activeWf.items.length + 1}`;
+        text = parts[0];
+      }
+      return { isDeclaration: false, item: { kind, label, text, dialogue } };
+    }
+    return null;
+  }
+
   /**
    * Pixel-accurate word wrapping for text lines within mind map cards
    */
@@ -3347,6 +3588,118 @@
         }
       }
 
+
+      const parsedThresh = parseThresholdLine(line, tokens, (lastLayoutActor && lastLayoutActor.isThreshold) ? lastLayoutActor : null);
+      if (parsedThresh) {
+        if (parsedThresh.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "threshold", shapeCategory: "layout", isThreshold: true,
+            textLabel: parsedThresh.heading, heading: parsedThresh.heading,
+            headingDialogue: parsedThresh.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedThresh.item && lastLayoutActor && lastLayoutActor.isThreshold) {
+          lastLayoutActor.items.push(parsedThresh.item);
+          continue;
+        }
+      }
+
+      const parsedLeast = parseLeastOfLine(line, tokens, (lastLayoutActor && lastLayoutActor.isLeastOf) ? lastLayoutActor : null);
+      if (parsedLeast) {
+        if (parsedLeast.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "least_of", shapeCategory: "layout", isLeastOf: true,
+            textLabel: parsedLeast.heading, heading: parsedLeast.heading,
+            ruleMode: parsedLeast.ruleMode || "WHICHEVER IS LOWER",
+            headingDialogue: parsedLeast.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedLeast.item && lastLayoutActor && lastLayoutActor.isLeastOf) {
+          lastLayoutActor.items.push(parsedLeast.item);
+          continue;
+        }
+      }
+
+      const parsedJourney = parseJourneyLine(line, tokens, (lastLayoutActor && lastLayoutActor.isJourney) ? lastLayoutActor : null);
+      if (parsedJourney) {
+        if (parsedJourney.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "journey", shapeCategory: "layout", isJourney: true,
+            textLabel: parsedJourney.heading, heading: parsedJourney.heading,
+            headingDialogue: parsedJourney.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedJourney.item && lastLayoutActor && lastLayoutActor.isJourney) {
+          lastLayoutActor.items.push(parsedJourney.item);
+          continue;
+        }
+      }
+
+      const parsedMatrix = parseMatrixLine(line, tokens, (lastLayoutActor && lastLayoutActor.isMatrix) ? lastLayoutActor : null);
+      if (parsedMatrix) {
+        if (parsedMatrix.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "matrix", shapeCategory: "layout", isMatrix: true,
+            textLabel: parsedMatrix.heading, heading: parsedMatrix.heading,
+            colHeaders: parsedMatrix.colHeaders, rowHeaders: parsedMatrix.rowHeaders,
+            headingDialogue: parsedMatrix.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedMatrix.item && lastLayoutActor && lastLayoutActor.isMatrix) {
+          lastLayoutActor.items.push(parsedMatrix.item);
+          continue;
+        }
+      }
+
+      const parsedAmend = parseAmendmentLine(line, tokens, (lastLayoutActor && lastLayoutActor.isAmendment) ? lastLayoutActor : null);
+      if (parsedAmend) {
+        if (parsedAmend.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "amendment", shapeCategory: "layout", isAmendment: true,
+            textLabel: parsedAmend.heading, heading: parsedAmend.heading,
+            oldTitle: parsedAmend.oldTitle, newTitle: parsedAmend.newTitle,
+            headingDialogue: parsedAmend.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedAmend.item && lastLayoutActor && lastLayoutActor.isAmendment) {
+          lastLayoutActor.items.push(parsedAmend.item);
+          continue;
+        }
+      }
+
+      const parsedWf = parseWaterfallLine(line, tokens, (lastLayoutActor && lastLayoutActor.isWaterfall) ? lastLayoutActor : null);
+      if (parsedWf) {
+        if (parsedWf.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "waterfall", shapeCategory: "layout", isWaterfall: true,
+            textLabel: parsedWf.heading, heading: parsedWf.heading,
+            headingDialogue: parsedWf.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedWf.item && lastLayoutActor && lastLayoutActor.isWaterfall) {
+          lastLayoutActor.items.push(parsedWf.item);
+          continue;
+        }
+      }
+
       // 1E. Check for mind map shape: shape (mind) (1) (Text) (time) 1.1 (Text) (time) ...
       let activeMindMap = null;
       if (currentScene.actors.length > 0) {
@@ -3600,7 +3953,7 @@
               return;
             }
 
-            if (actor.isCompare || actor.isTimelineLayout || actor.isProviso || actor.isTable || actor.isCase || actor.isFlow || actor.isFormulaLayout || actor.isTrap || actor.isBento || actor.isComputationLayout) {
+            if (actor.isCompare || actor.isTimelineLayout || actor.isProviso || actor.isTable || actor.isCase || actor.isFlow || actor.isFormulaLayout || actor.isTrap || actor.isBento || actor.isComputationLayout || actor.isThreshold || actor.isLeastOf || actor.isJourney || actor.isMatrix || actor.isAmendment || actor.isWaterfall) {
               computeSequentialLayoutTimeline(actor, "items");
               actor.endMs = actor.totalTimelineMs || (actor.startMs + 3500);
               runningMs = actor.endMs + 350;
@@ -3689,7 +4042,7 @@
                   }
                 });
               }
-            } else if (actor.isPara || actor.isCompare || actor.isTimelineLayout || actor.isProviso || actor.isTable || actor.isCase || actor.isFlow || actor.isFormulaLayout || actor.isTrap || actor.isBento || actor.isComputationLayout) {
+            } else if (actor.isPara || actor.isCompare || actor.isTimelineLayout || actor.isProviso || actor.isTable || actor.isCase || actor.isFlow || actor.isFormulaLayout || actor.isTrap || actor.isBento || actor.isComputationLayout || actor.isThreshold || actor.isLeastOf || actor.isJourney || actor.isMatrix || actor.isAmendment || actor.isWaterfall) {
               if (actor.headingDialogue) {
                 voiceCues.push({
                   id: `s${sIdx}_a${aIdx}_layout_heading`,
@@ -9129,6 +9482,719 @@
    * - Organic animated curved Bezier conduits with growing lines and energy pulse particles
    * - Glassmorphism cards with level-specific styling, numbering badges, and spring pop-in
    */
+
+  // ============================================================================
+  // NEW CA-SPECIFIC LAYOUT RENDERERS (Colorful-Professional 60-30-10 System)
+  // ============================================================================
+  function drawThresholdLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "THRESHOLD GAUGE", (actor.heading || "STATUTORY LIMIT & SAFE HARBOR").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    const Z_STYLE = {
+      safe:    { label: "SAFE / EXEMPT", color: "#059669", gradA: "#10B981", gradB: "#059669", bg: "#ECFDF5", border: "#6EE7B7" },
+      limit:   { label: "THRESHOLD PIN", color: "#D97706", gradA: "#F59E0B", gradB: "#D97706", bg: "#FFFBEB", border: "#FCD34D" },
+      trigger: { label: "TAX / TRIGGER", color: "#E11D48", gradA: "#F43F5E", gradB: "#E11D48", bg: "#FFF1F2", border: "#FDA4AF" },
+      info:    { label: "SPECIAL RULE",  color: "#4F46E5", gradA: "#6366F1", gradB: "#4F46E5", bg: "#EEF2FF", border: "#A5B4FC" }
+    };
+
+    const bx = 70, bw = 1140, barY = 148, barH = 44;
+    const n = items.length;
+    const segW = bw / n;
+
+    // 1. Segmented Color-Zone Gauge Bar
+    ctx.save();
+    for (let i = 0; i <= lastIdx; i++) {
+      const it = items[i];
+      const st = Z_STYLE[it.kind] || Z_STYLE.info;
+      const sx = bx + i * segW;
+      const rad = n === 1 ? 14 : (i === 0 ? [14, 0, 0, 14] : (i === n - 1 ? [0, 14, 14, 0] : 0));
+      const g = ctx.createLinearGradient(sx, barY, sx + segW, barY);
+      g.addColorStop(0, st.gradA);
+      g.addColorStop(1, st.gradB);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.roundRect(sx + (i > 0 ? 2 : 0), barY, segW - (i > 0 ? 2 : 0), barH, rad);
+      ctx.fill();
+
+      ctx.font = "800 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fitTextWithEllipsis(ctx, it.limitLabel || st.label, segW - 24), sx + segW / 2, barY + barH / 2 + 0.5);
+    }
+    ctx.restore();
+
+    // 2. Detail Zone Cards beneath each gauge segment
+    const cardGap = 18;
+    const cardW = (bw - cardGap * (n - 1)) / n;
+    const cardTop = barY + barH + 46;
+    const cardH = 380;
+    const textFont = n <= 3 ? "500 19px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" : "500 16.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const lineH = n <= 3 ? 28 : 24;
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const it = items[i];
+      const st = Z_STYLE[it.kind] || Z_STYLE.info;
+      const sMs = it.startMs || 0, eMs = it.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+
+      const cx = bx + i * (cardW + cardGap);
+      const midX = cx + cardW / 2;
+      const drawY = cardTop + (1 - eased) * 16;
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1.0, enterT * 1.4);
+
+      // Vertical pin connector from gauge to card
+      ctx.strokeStyle = st.color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(midX, barY + barH + 2);
+      ctx.lineTo(midX, drawY - 4);
+      ctx.stroke();
+      ctx.fillStyle = st.color;
+      ctx.beginPath();
+      ctx.arc(midX, barY + barH + 2, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Card Surface (persistent soft tint)
+      ctx.shadowColor = isActive ? st.color + "33" : "rgba(15, 23, 42, 0.08)";
+      ctx.shadowBlur = isActive ? 20 : 12;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = st.bg;
+      ctx.beginPath();
+      ctx.roundRect(cx, drawY, cardW, cardH, 16);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = isActive ? st.color : st.border;
+      ctx.lineWidth = isActive ? 2.5 : 1.5;
+      ctx.stroke();
+
+      // Top Ribbon
+      ctx.fillStyle = st.color;
+      ctx.beginPath();
+      ctx.roundRect(cx + 1, drawY + 1, cardW - 2, 46, [15, 15, 0, 0]);
+      ctx.fill();
+      ctx.font = "800 13px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(st.label, midX, drawY + 24);
+
+      // Limit Callout Pill
+      ctx.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      ctx.fillStyle = st.color;
+      ctx.fillText(fitTextWithEllipsis(ctx, it.limitLabel || "", cardW - 32), midX, drawY + 84);
+
+      // Consequence Body Text
+      const lines = wrapMindMapText(ctx, it.text || "", cardW - 40, textFont);
+      ctx.font = textFont;
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const startY = drawY + 124;
+      lines.slice(0, 8).forEach((ln, li) => ctx.fillText(ln, midX, startY + li * lineH));
+
+      ctx.restore();
+    }
+  }
+
+  function drawLeastOfLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "STATUTORY PICKER", (actor.heading || "WHICHEVER IS LOWER / HIGHER").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    const PAL = [
+      { accent: "#4F46E5", bg: "#EEF2FF", border: "#A5B4FC" },
+      { accent: "#0284C7", bg: "#F0F9FF", border: "#7DD3FC" },
+      { accent: "#7C3AED", bg: "#F5F3FF", border: "#C4B5FD" },
+      { accent: "#059669", bg: "#ECFDF5", border: "#6EE7B7" }
+    ];
+
+    const gx = 70, gw = 1140, gap = 22;
+    const n = items.length;
+    const cardW = (gw - gap * (n - 1)) / n;
+    const cardY = 122, cardH = 340;
+    const textFont = n <= 3 ? "500 18.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" : "500 16px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const lineH = n <= 3 ? 27 : 23;
+
+    const winnerY = 556, winnerH = 96, winnerW = 640, winnerX = 640 - winnerW / 2;
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const it = items[i];
+      const p = PAL[i % PAL.length];
+      const sMs = it.startMs || 0, eMs = it.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutBack(enterT);
+
+      const cx = gx + i * (cardW + gap);
+      const midX = cx + cardW / 2;
+      const drawY = cardY + (1 - eased) * 14;
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1.0, enterT * 1.4);
+
+      // Converging bracket connector to Winner Banner
+      ctx.strokeStyle = p.accent;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(midX, drawY + cardH);
+      ctx.bezierCurveTo(midX, drawY + cardH + 55, 640, winnerY - 45, 640, winnerY);
+      ctx.stroke();
+
+      // Contender Card
+      ctx.shadowColor = isActive ? p.accent + "33" : "rgba(15, 23, 42, 0.08)";
+      ctx.shadowBlur = isActive ? 20 : 12;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = p.bg;
+      ctx.beginPath();
+      ctx.roundRect(cx, drawY, cardW, cardH, 16);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = isActive ? p.accent : p.border;
+      ctx.lineWidth = isActive ? 2.5 : 1.5;
+      ctx.stroke();
+
+      // Header Band
+      ctx.fillStyle = p.accent;
+      ctx.beginPath();
+      ctx.roundRect(cx + 1, drawY + 1, cardW - 2, 52, [15, 15, 0, 0]);
+      ctx.fill();
+
+      // Number Chip
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.beginPath();
+      ctx.roundRect(cx + 14, drawY + 13, 34, 26, 7);
+      ctx.fill();
+      ctx.font = "800 13px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(i + 1).padStart(2, "0"), cx + 31, drawY + 26.5);
+
+      ctx.font = "800 15.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(fitTextWithEllipsis(ctx, it.label || `Option ${i + 1}`, cardW - 70), cx + 58, drawY + 26.5);
+
+      // Body
+      const lines = wrapMindMapText(ctx, it.text || "", cardW - 40, textFont);
+      ctx.font = textFont;
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const startTY = drawY + 76 + Math.max(0, (cardH - 96 - lines.length * lineH) / 2);
+      lines.slice(0, 8).forEach((ln, li) => ctx.fillText(ln, midX, startTY + li * lineH));
+      ctx.restore();
+    }
+
+    // Bottom Glowing Winner Rule Banner
+    ctx.save();
+    ctx.shadowColor = "rgba(5, 150, 105, 0.28)";
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 6;
+    const wg = ctx.createLinearGradient(winnerX, winnerY, winnerX + winnerW, winnerY);
+    wg.addColorStop(0, "#047857");
+    wg.addColorStop(0.5, "#059669");
+    wg.addColorStop(1, "#0D9488");
+    ctx.fillStyle = wg;
+    ctx.beginPath();
+    ctx.roundRect(winnerX, winnerY, winnerW, winnerH, 18);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "#A7F3D0";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.font = "700 12.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#FEF3C7";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("STATUTORY SELECTION RULE", 640, winnerY + 28);
+
+    ctx.font = "800 24px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(actor.ruleMode || "WHICHEVER IS LOWER", 640, winnerY + 64);
+    ctx.restore();
+  }
+
+  function drawJourneyLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "TRANSACTION FLOW", (actor.heading || "PARTY-TO-PARTY FLOW").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    const n = items.length;
+    const THEMES = ["indigo", "emerald", "amber", "purple"];
+    const ACCENTS = ["#4F46E5", "#059669", "#D97706", "#7C3AED"];
+    const BGS = ["#EEF2FF", "#ECFDF5", "#FFFBEB", "#F5F3FF"];
+
+    const gx = 64, gw = 1152;
+    const arrowGap = n <= 3 ? 110 : 72;
+    const nodeW = (gw - arrowGap * (n - 1)) / n;
+    const nodeH = 420;
+    const nodeY = 172;
+    const textFont = n <= 3 ? "500 17.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif" : "500 15.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const lineH = n <= 3 ? 26 : 22;
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const it = items[i];
+      const accent = ACCENTS[i % ACCENTS.length];
+      const bg = BGS[i % BGS.length];
+      const thName = THEMES[i % THEMES.length];
+      const sMs = it.startMs || 0, eMs = it.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 360));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+
+      const nx = gx + i * (nodeW + arrowGap);
+      const midX = nx + nodeW / 2;
+      const drawY = nodeY + (1 - eased) * 16;
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1.0, enterT * 1.4);
+
+      // Node Card
+      ctx.shadowColor = isActive ? accent + "33" : "rgba(15, 23, 42, 0.08)";
+      ctx.shadowBlur = isActive ? 22 : 12;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(nx, drawY, nodeW, nodeH, 18);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = isActive ? accent : accent + "66";
+      ctx.lineWidth = isActive ? 2.6 : 1.5;
+      ctx.stroke();
+
+      // Duotone Circular Icon Badge at Top
+      const iconY = drawY + 66;
+      if (typeof window.drawColorfulBadgeShape === "function") {
+        const iconMap = { person: "user", taxpayer: "user", buyer: "user", seller: "building", supplier: "factory", recipient: "users", govt: "landmark", government: "landmark", bank: "vault", building: "building-2", truck: "truck", law: "scale", court: "gavel" };
+        const key = iconMap[it.icon] || it.icon || "briefcase";
+        window.drawColorfulBadgeShape(ctx, key, midX, iconY, 38, thName, "circle");
+      } else {
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(midX, iconY, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "800 22px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText((it.party || "P")[0].toUpperCase(), midX, iconY);
+      }
+
+      // Party Title Pill
+      ctx.fillStyle = accent;
+      const pTitle = (it.party || `Party ${i + 1}`).toUpperCase();
+      ctx.font = "800 14.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      const pw = Math.min(nodeW - 28, Math.max(120, ctx.measureText(pTitle).width + 28));
+      ctx.beginPath();
+      ctx.roundRect(midX - pw / 2, drawY + 124, pw, 34, 10);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fitTextWithEllipsis(ctx, pTitle, pw - 16), midX, drawY + 141.5);
+
+      // Role Description
+      const lines = wrapMindMapText(ctx, it.text || "", nodeW - 36, textFont);
+      ctx.font = textFont;
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      lines.slice(0, 8).forEach((ln, li) => ctx.fillText(ln, midX, drawY + 182 + li * lineH));
+
+      // Connector Arrow to Next Node
+      if (i < n - 1 && i < lastIdx) {
+        const ax1 = nx + nodeW + 8;
+        const ax2 = nx + nodeW + arrowGap - 10;
+        const ay = drawY + nodeH / 2;
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(ax1, ay);
+        ctx.lineTo(ax2 - 8, ay);
+        ctx.stroke();
+
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.moveTo(ax2, ay);
+        ctx.lineTo(ax2 - 12, ay - 8);
+        ctx.lineTo(ax2 - 12, ay + 8);
+        ctx.closePath();
+        ctx.fill();
+
+        if (it.arrowLabel) {
+          ctx.font = "800 12px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+          const lw = Math.min(arrowGap + 36, ctx.measureText(it.arrowLabel).width + 18);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect((ax1 + ax2) / 2 - lw / 2, ay - 36, lw, 24, 8);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = accent;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(fitTextWithEllipsis(ctx, it.arrowLabel, lw - 10), (ax1 + ax2) / 2, ay - 23.5);
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawMatrixLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "2x2 CLASSIFICATION", (actor.heading || "STATUTORY MATRIX").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    const colHeaders = actor.colHeaders || ["Category A", "Category B"];
+    const rowHeaders = actor.rowHeaders || ["Condition 1", "Condition 2"];
+
+    const rowLblW = 160, gx = 70 + rowLblW + 14, gw = 1140 - rowLblW - 14;
+    const colHdrY = 104, colHdrH = 42, gap = 18;
+    const cellW = (gw - gap) / 2;
+    const cellTop = colHdrY + colHdrH + 14;
+    const cellH = (686 - cellTop - gap) / 2;
+
+    // Column Axis Headers
+    colHeaders.slice(0, 2).forEach((ch, ci) => {
+      const cx = gx + ci * (cellW + gap);
+      ctx.fillStyle = ci === 0 ? "#312E81" : "#065F46";
+      ctx.beginPath();
+      ctx.roundRect(cx, colHdrY, cellW, colHdrH, 10);
+      ctx.fill();
+      ctx.font = "800 15px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ch.toUpperCase(), cx + cellW / 2, colHdrY + colHdrH / 2 + 0.5, cellW - 20);
+    });
+
+    // Row Axis Headers
+    rowHeaders.slice(0, 2).forEach((rh, ri) => {
+      const ry = cellTop + ri * (cellH + gap);
+      ctx.fillStyle = ri === 0 ? "#EEF2FF" : "#FFFBEB";
+      ctx.strokeStyle = ri === 0 ? "#818CF8" : "#F59E0B";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(70, ry, rowLblW, cellH, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = "800 15px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      ctx.fillStyle = ri === 0 ? "#312E81" : "#92400E";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const rLines = wrapMindMapText(ctx, rh.toUpperCase(), rowLblW - 20, ctx.font);
+      const startY = ry + cellH / 2 - ((rLines.length - 1) * 11);
+      rLines.forEach((ln, li) => ctx.fillText(ln, 70 + rowLblW / 2, startY + li * 22));
+    });
+
+    const textFont = "500 18px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const lineH = 26;
+
+    for (let i = 0; i <= Math.min(lastIdx, 3); i++) {
+      const it = items[i];
+      const r = Math.floor(i / 2), c = i % 2;
+      const cx = gx + c * (cellW + gap), cy = cellTop + r * (cellH + gap);
+      const sMs = it.startMs || 0, eMs = it.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+
+      const bUp = (it.badge || "").toUpperCase();
+      let accent = "#4F46E5", bg = "#EEF2FF";
+      if (/EXEMPT|ELIGIBLE|ALLOW|YES|FREE|NIL/.test(bUp)) { accent = "#059669"; bg = "#ECFDF5"; }
+      else if (/BLOCK|NO|DISALLOW|PENALTY|DENY/.test(bUp)) { accent = "#E11D48"; bg = "#FFF1F2"; }
+      else if (/PARTIAL|RCM|CONDITIONAL|LIMIT|WARN/.test(bUp)) { accent = "#D97706"; bg = "#FFFBEB"; }
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1.0, enterT * 1.4);
+      ctx.shadowColor = isActive ? accent + "33" : "rgba(15, 23, 42, 0.07)";
+      ctx.shadowBlur = isActive ? 18 : 10;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(cx, cy, cellW, cellH, 14);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = isActive ? accent : accent + "66";
+      ctx.lineWidth = isActive ? 2.5 : 1.5;
+      ctx.stroke();
+
+      // Verdict Pill
+      ctx.font = "800 13px 'JetBrains Mono', monospace";
+      const bw = Math.min(cellW - 36, Math.max(110, ctx.measureText(bUp).width + 28));
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(cx + 20, cy + 18, bw, 30, 8);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(bUp, cx + 20 + bw / 2, cy + 33.5);
+
+      // Quadrant Text
+      const lines = wrapMindMapText(ctx, it.text || "", cellW - 40, textFont);
+      ctx.font = textFont;
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      lines.slice(0, 6).forEach((ln, li) => ctx.fillText(ln, cx + 20, cy + 64 + li * lineH));
+      ctx.restore();
+    }
+  }
+
+  function drawAmendmentLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const rows = actor.items || [];
+    drawLayoutStickyHeader(ctx, "FINANCE ACT AMENDMENT", (actor.heading || "OLD LAW vs AMENDED LAW").trim(), timeMs, actor.headingStartMs, isSettle);
+
+    const hdrY = 100, hdrH = 44, leftX = 70, gapW = 72, sideW = (1140 - gapW) / 2;
+    const rightX = leftX + sideW + gapW, centerX = 640;
+
+    // Backing zones
+    ctx.save();
+    ctx.fillStyle = "#FFF1F2";
+    ctx.strokeStyle = "#FECDD3";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(leftX - 8, hdrY - 4, sideW + 16, 694 - hdrY, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#ECFDF5";
+    ctx.strokeStyle = "#A7F3D0";
+    ctx.beginPath();
+    ctx.roundRect(rightX - 8, hdrY - 4, sideW + 16, 694 - hdrY, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    // Left OLD LAW Header
+    ctx.fillStyle = "#BE123C";
+    ctx.beginPath();
+    ctx.roundRect(leftX, hdrY, sideW, hdrH, 10);
+    ctx.fill();
+    ctx.font = "800 15px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText((actor.oldTitle || "PRE-AMENDMENT (OLD LAW)").toUpperCase(), leftX + sideW / 2, hdrY + hdrH / 2 + 0.5);
+
+    // Right NEW LAW Header
+    ctx.fillStyle = "#047857";
+    ctx.beginPath();
+    ctx.roundRect(rightX, hdrY, sideW, hdrH, 10);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText((actor.newTitle || "AMENDED LAW (APPLICABLE)").toUpperCase(), rightX + sideW / 2, hdrY + hdrH / 2 + 0.5);
+
+    // Center Arrow Badge
+    ctx.fillStyle = "#F59E0B";
+    ctx.beginPath();
+    ctx.arc(centerX, hdrY + hdrH / 2, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.font = "800 18px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText("→", centerX, hdrY + hdrH / 2 + 1);
+    ctx.restore();
+
+    if (rows.length === 0) return;
+    const lastIdx = getLastVisibleIdx(rows, timeMs, isSettle);
+    const viewTop = 156, viewBottom = 690, viewH = viewBottom - viewTop;
+    const textFont = "500 17.5px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const lineH = 25;
+
+    let curY = viewTop + 6;
+    const measured = rows.map((item, idx) => {
+      const oLines = wrapMindMapText(ctx, item.oldLaw || "", sideW - 38, textFont);
+      const nLines = wrapMindMapText(ctx, item.newLaw || "", sideW - 38, textFont);
+      const cardH = Math.max(70, Math.max(oLines.length, nLines.length) * lineH + 28);
+      const chipH = item.basis ? 24 : 0;
+      const totalH = chipH + (chipH ? 6 : 0) + cardH;
+      const box = { item, idx, oLines, nLines, cardH, chipH, y: curY, h: totalH };
+      curY += totalH + 14;
+      return box;
+    });
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(50, viewTop, 1180, viewH);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const drawY = b.y - scrollY + (1 - window.TWEEN.ease.easeOutCubic(enterT)) * 14;
+      if (drawY + b.h < viewTop - 20 || drawY > viewBottom + 20) continue;
+
+      let cardY = drawY;
+      if (b.item.basis) {
+        ctx.font = "800 12px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+        const bTxt = b.item.basis.toUpperCase();
+        const cw = Math.min(440, Math.max(140, ctx.measureText(bTxt).width + 26));
+        ctx.fillStyle = "#FEF3C7";
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(centerX - cw / 2, drawY, cw, 24, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#92400E";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(bTxt, centerX, drawY + 12.5);
+        cardY += 30;
+      }
+
+      // Old Law Card (muted white with crimson border)
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = isActive ? "#E11D48" : "#FDA4AF";
+      ctx.lineWidth = isActive ? 2.2 : 1.2;
+      ctx.beginPath();
+      ctx.roundRect(leftX, cardY, sideW, b.cardH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // New Law Card (bright white with emerald border)
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = isActive ? "#059669" : "#6EE7B7";
+      ctx.beginPath();
+      ctx.roundRect(rightX, cardY, sideW, b.cardH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Center Mini Arrow
+      ctx.fillStyle = "#F59E0B";
+      ctx.beginPath();
+      ctx.arc(centerX, cardY + b.cardH / 2, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "800 14px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("→", centerX, cardY + b.cardH / 2 + 0.5);
+
+      ctx.font = textFont;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#64748B";
+      const oStart = cardY + Math.max(12, (b.cardH - b.oLines.length * lineH) / 2);
+      b.oLines.forEach((ln, li) => ctx.fillText(ln, leftX + 18, oStart + li * lineH));
+
+      ctx.fillStyle = "#064E3B";
+      const nStart = cardY + Math.max(12, (b.cardH - b.nLines.length * lineH) / 2);
+      b.nLines.forEach((ln, li) => ctx.fillText(ln, rightX + 18, nStart + li * lineH));
+    }
+    ctx.restore();
+  }
+
+  function drawWaterfallLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "PRIORITY CASCADE", (actor.heading || "SET-OFF & EXEMPTION WATERFALL").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    const WF_STYLE = {
+      start:  { badge: "START / POOL", color: "#4F46E5", bg: "#EEF2FF", border: "#A5B4FC" },
+      step:   { badge: "STEP / APPLY", color: "#0284C7", bg: "#F0F9FF", border: "#7DD3FC" },
+      add:    { badge: "+ ADDITION",   color: "#059669", bg: "#ECFDF5", border: "#6EE7B7" },
+      deduct: { badge: "− DEDUCTION",  color: "#E11D48", bg: "#FFF1F2", border: "#FDA4AF" },
+      block:  { badge: "✕ BLOCKED",    color: "#DC2626", bg: "#FEF2F2", border: "#FCA5A5" },
+      net:    { badge: "= NET RESULT", color: "#047857", bg: "#D1FAE5", border: "#34D399" }
+    };
+
+    const viewTop = 106, viewBottom = 690, viewH = viewBottom - viewTop;
+    const baseX = 76, baseW = 1128;
+    const textFont = "500 18px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+    const lineH = 26;
+
+    let curY = viewTop + 8;
+    const measured = items.map((item, idx) => {
+      const indent = Math.min(idx * 34, 150);
+      const w = baseW - indent;
+      const lines = wrapMindMapText(ctx, item.text || "", w - 260, textFont);
+      const h = Math.max(76, lines.length * lineH + 34);
+      const box = { item, idx, st: WF_STYLE[item.kind] || WF_STYLE.step, x: baseX + indent, w, y: curY, h, lines };
+      curY += h + 16;
+      return box;
+    });
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(50, viewTop, 1180, viewH);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const drawY = b.y - scrollY + (1 - window.TWEEN.ease.easeOutCubic(enterT)) * 14;
+      if (drawY + b.h < viewTop - 20 || drawY > viewBottom + 20) continue;
+
+      // Cascade connector from previous step
+      if (i > 0) {
+        const prev = measured[i - 1];
+        const prevBot = prev.y + prev.h - scrollY;
+        ctx.strokeStyle = b.st.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(prev.x + 26, prevBot);
+        ctx.lineTo(prev.x + 26, drawY + b.h / 2);
+        ctx.lineTo(b.x - 4, drawY + b.h / 2);
+        ctx.stroke();
+      }
+
+      // Stepped Cascade Bar
+      ctx.shadowColor = isActive ? b.st.color + "33" : "rgba(15, 23, 42, 0.07)";
+      ctx.shadowBlur = isActive ? 18 : 10;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = b.st.bg;
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, 14);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = isActive ? b.st.color : b.st.border;
+      ctx.lineWidth = isActive ? 2.4 : 1.5;
+      ctx.stroke();
+
+      // Left Colored Tag Pill
+      ctx.fillStyle = b.st.color;
+      ctx.beginPath();
+      ctx.roundRect(b.x + 14, drawY + (b.h - 38) / 2, 198, 38, 10);
+      ctx.fill();
+      ctx.font = "800 13px 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fitTextWithEllipsis(ctx, b.item.label || b.st.badge, 182), b.x + 113, drawY + b.h / 2 + 0.5);
+
+      // Step Description
+      ctx.font = textFont;
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      const ty = drawY + Math.max(14, (b.h - b.lines.length * lineH) / 2);
+      b.lines.forEach((ln, li) => ctx.fillText(ln, b.x + 230, ty + li * lineH));
+    }
+    ctx.restore();
+  }
+
   function drawMindMapShape(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
     if (!actor.totalTimelineMs) {
       computeMindMapTimeline(actor);
@@ -9461,6 +10527,31 @@
         drawComputationLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
         return;
       }
+      if (actor.isThreshold || actor.shapeType === "threshold") {
+        drawThresholdLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isLeastOf || actor.shapeType === "least_of") {
+        drawLeastOfLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isJourney || actor.shapeType === "journey") {
+        drawJourneyLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isMatrix || actor.shapeType === "matrix") {
+        drawMatrixLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isAmendment || actor.shapeType === "amendment") {
+        drawAmendmentLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isWaterfall || actor.shapeType === "waterfall") {
+        drawWaterfallLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+
       if (actor.isChecklist || actor.shapeType === "checklist") {
         drawChecklistShape(ctx, actor, timeMs, durationMs, themeColors, isSettle);
         return;

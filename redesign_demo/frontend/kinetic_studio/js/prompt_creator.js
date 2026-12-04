@@ -6,8 +6,8 @@
   const DRIVE_FOLDER_ID = "1FCZcB4Ts55OcGdZx3htlhoOBQgLCKGg-";
   const SHEET_ID = "14O9I8ZAjnIp8i4SFtM0xZX-y62f5BNtdh25ibSC7ChE";
   const GEMINI_MODELS = [
-    "gemini-flash-lite-latest",
     "gemini-2.5-flash",
+    "gemini-flash-lite-latest",
     "gemini-2.0-flash"
   ];
 
@@ -79,7 +79,7 @@
     el.innerHTML = msg;
   }
 
-  async function callGemini(parts, expectJson = false) {
+  async function callGeminiWithMeta(parts, expectJson = false) {
     const keys = getGeminiKeys();
     if (keys.length === 0) {
       throw new Error("No Gemini API key available. This should not happen — built-in keys are pre-loaded. Try refreshing the page.");
@@ -127,18 +127,50 @@
             .join("")
             .trim();
           const finishReason = data?.candidates?.[0]?.finishReason || "";
-          if (!text || (finishReason === "MAX_TOKENS" && text.length < 120)) {
-            lastErr = new Error(`Incomplete response (${finishReason || "empty"}) from ${model}`);
+          if (!text) {
+            lastErr = new Error(`Empty response (${finishReason || "empty"}) from ${model}`);
             continue;
           }
           state.keyIndex = (state.keyIndex + kOffset) % keys.length;
-          return text;
+          return { text, finishReason, model };
         } catch (err) {
           lastErr = err;
         }
       }
     }
     throw lastErr || new Error("All Gemini API keys/models failed.");
+  }
+
+  async function callGemini(parts, expectJson = false) {
+    const res = await callGeminiWithMeta(parts, expectJson);
+    return res.text;
+  }
+
+  function extractStatutoryAnchors(sourceText) {
+    if (!sourceText) return [];
+    const set = new Set();
+    const s = String(sourceText);
+    const secRe = /(?:Section|Sec\.?|u\/s|Article|Rule)\s*(\d+[A-Za-z]{0,4}(?:\(\d+[a-z]?\))*)/gi;
+    let m;
+    while ((m = secRe.exec(s)) !== null) set.add(m[1].trim());
+    const pctRe = /\b\d+(?:\.\d+)?%/g;
+    while ((m = pctRe.exec(s)) !== null) set.add(m[0]);
+    const rsRe = /(?:₹|Rs\.?)\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:lakhs?|lacs?|crores?|cr\.?|k))?/gi;
+    while ((m = rsRe.exec(s)) !== null) set.add(m[0].replace(/\s+/g, " ").trim());
+    const timeRe = /\b\d+\s*(?:years?|months?|days?)\b/gi;
+    while ((m = timeRe.exec(s)) !== null) set.add(m[0].replace(/\s+/g, " ").toLowerCase());
+    return Array.from(set);
+  }
+
+  function auditZeroOmissionCoverage(anchors, scriptText) {
+    if (!anchors || anchors.length === 0) return [];
+    const norm = String(scriptText || "").replace(/\s+/g, " ").toLowerCase();
+    return anchors.filter(a => {
+      const aNorm = a.toLowerCase();
+      const alt = aNorm.replace("rs.", "₹").replace("rs ", "₹").replace("₹ ", "₹");
+      const alt2 = aNorm.replace("₹", "").trim();
+      return !norm.includes(aNorm) && !norm.includes(alt) && (alt2.length < 3 || !norm.includes(alt2));
+    });
   }
 
   function arrayBufferToBase64(buffer) {
@@ -519,6 +551,16 @@ CRITICAL:
   13. layout (formula) → Use for statutory formulas or "Least of 3 / Higher of 2" rules (Indexed Cost, HRA, Gratuity, Rule 42/43 ITC)
   14. layout (trap) → Use for Finance Act amendments, exam traps, and "Don't confuse X with Y" warnings
   15. layout (bento) → Use for a one-glance revision cheat-sheet grid (4-6 summary tiles: Who, Asset, Limit, Time, Lock-in)
+  16. layout (threshold) → Use for safe-harbor limits, audit thresholds, and ₹/% triggers (Sec 50C 110%, Sec 44AB ₹1Cr/₹10Cr, Sec 56(2)(x) ₹50k, GST ₹20L/₹40L)
+  17. layout (least_of) → Use for "Whichever is LOWER / HIGHER / EARLIER" rules (HRA u/s 10(13A), Gratuity, Sec 50C, Time of Supply, Sec 16(4))
+  18. layout (journey) → Use for multi-party transaction flows (GST FCM vs RCM, Bill-to-Ship-to, Job Work, TDS Payer→Payee→Govt, Clubbing)
+  19. layout (matrix) → Use for 2x2 statutory classification grids (ROR/NR × Indian/Foreign, Intra/Inter × FCM/RCM, Taxable/Exempt × ITC)
+  20. layout (amendment) → Use for Finance Act / GST Council amendments (Old Law vs New Applicable Law diff)
+  21. layout (waterfall) → Use for step-down priority & set-off cascades (GST ITC Cross-Utilization, Sec 54 Exemptions, Loss Set-Off)
+
+VISUAL COMPRESSION & SMART DENSITY RULES (CRITICAL FOR STUDENT CLARITY):
+- ON-SCREEN SUMMARY RULE: Every on-screen card, row, milestone, or tile MUST be crisp and scannable (8-15 words max) while retaining 100% of exact statutory anchors (section numbers, ₹ caps, % rates, dates, holding periods). Put full conversational teaching into (dialogue: "...") (18-30 words, Romanized Manglish in English alphabet ONLY — NEVER Malayalam Unicode characters).
+- DENSITY CAPS (SPLIT INSTEAD OF CRAM): Cap each slide at 3-4 cards (para/proviso/case/trap), 4-5 rows (compare/table/amendment), 4-5 milestones (timeline/waterfall), 4-6 tiles (bento), or 2-4 nodes (threshold/least_of/journey). If a beat has more items, split into Part 1 and Part 2 slides—NEVER omit any point!
 
 Slide 1 is ALWAYS heading-only. All Slides 2+ use ONE chosen summary-text shape or layout per slide.
 FULL-CANVAS CLEANLINESS: NEVER mix a raw shape (...) (like statutebook, man, woman) on the same slide as a full-canvas layout (...). Never add filler characters.
@@ -616,6 +658,43 @@ The studio reveals each node/item ONE BY ONE — the next node appears ONLY AFTE
   (=) (Net / Taxable Result) (XXX) (dialogue: "Manglish explanation of result...")
 
 =====================================================================
+
+16. Threshold Gauge layout (safe / limit / trigger zones — each zone MUST have (dialogue: "...")):
+  layout (threshold) (Heading Title) (dialogue: "Optional intro...")
+  (safe) (Up to 110% of Consideration) (Actual Sale Consideration accepted as FVC) (dialogue: "...")
+  (limit) (Exact 110% Cutoff) (10% safe harbor tolerance margin) (dialogue: "...")
+  (trigger) (Above 110%) (Stamp Duty Value deemed as FVC) (dialogue: "...")
+
+17. Least-Of / Higher-Of / Earlier-Of Picker layout (each option MUST have (dialogue: "...")):
+  layout (least_of) (Heading Title) (LEAST OF 3) (dialogue: "Optional intro...")
+  (Option 1 Label) (Crisp 8-12 word rule 1) (dialogue: "...")
+  (Option 2 Label) (Crisp 8-12 word rule 2) (dialogue: "...")
+  (Option 3 Label) (Crisp 8-12 word rule 3) (dialogue: "...")
+
+18. Party-to-Party Journey layout (2-4 corporate nodes — each node MUST have (dialogue: "...")):
+  layout (journey) (Heading Title) (dialogue: "Optional intro...")
+  (Supplier) (building) (Issues invoice without GST) (Goods / Services ->) (dialogue: "...")
+  (Recipient) (person) (Pays GST directly under RCM) (Pays Tax ->) (dialogue: "...")
+  (Government) (landmark) (Receives RCM tax; ITC eligible) (END) (dialogue: "...")
+
+19. 2x2 Classification Matrix layout (4 quadrants — each MUST have (dialogue: "...")):
+  layout (matrix) (Heading Title) (Col 1 | Col 2) (Row 1 | Row 2) (dialogue: "Optional intro...")
+  (TAXABLE) (Row 1 + Col 1 crisp rule) (dialogue: "...")
+  (EXEMPT) (Row 1 + Col 2 crisp rule) (dialogue: "...")
+  (RCM) (Row 2 + Col 1 crisp rule) (dialogue: "...")
+  (BLOCKED) (Row 2 + Col 2 crisp rule) (dialogue: "...")
+
+20. Finance Act Amendment Diff layout (Old Law -> New Law — each row MUST have (dialogue: "...")):
+  layout (amendment) (Heading Title) (PRE-AMENDMENT (OLD LAW)) (AMENDED LAW (APPLICABLE)) (dialogue: "Optional intro...")
+  (Aspect) (Old law rule) (New applicable rule) (dialogue: "...")
+
+21. Priority & Set-Off Waterfall layout (start / step / add / deduct / block / net — each MUST have (dialogue: "...")):
+  layout (waterfall) (Heading Title) (dialogue: "Optional intro...")
+  (start) (IGST Pool) (Exhaust IGST credit 100% first) (dialogue: "...")
+  (step) (CGST Credit) (Use for CGST first, then IGST) (dialogue: "...")
+  (block) (Cross-Setoff Blocked) (CGST cannot set off SGST or vice versa) (dialogue: "...")
+  (net) (Cash Ledger) (Pay remaining balance via Cash Ledger) (dialogue: "...")
+
 STEP 5 — DESIGN RULES
 =====================================================================
   - Slide 1: layout (heading) ALONE — absolutely no other shapes or layouts on this slide.
@@ -686,12 +765,63 @@ Now generate the FULL detailed presentation for the topic above from the PDF. Co
       }
       parts.push({ text: promptInstruction });
 
-      let generated = await callGemini(parts, false);
-      generated = generated.replace(/^```[a-z]*\s*/i, "").replace(/```\s*$/i, "").trim();
+      const res = await callGeminiWithMeta(parts, false);
+      let generated = res.text.replace(/^```[a-z]*\s*/i, "").replace(/```\s*$/i, "").trim();
+      let finishReason = res.finishReason || "";
+
+      // Auto-continue up to 2 times if Gemini hit MAX_TOKENS mid-presentation (prevents silent cutoff!)
+      let contCount = 0;
+      while (finishReason === "MAX_TOKENS" && contCount < 2) {
+        contCount++;
+        const slideMatches = Array.from(generated.matchAll(/SLIDE\s+(\d+)\s*:/gi)).map(m => parseInt(m[1], 10));
+        const nextSlide = slideMatches.length ? Math.max(...slideMatches) + 1 : 2;
+        setStatus(`⏳ Long provision hit token limit — continuing seamlessly from Slide ${nextSlide} (Pass ${contCount})...`, "info");
+        const contParts = [];
+        if (state.selectedPdfBase64) {
+          contParts.push({ inlineData: { mimeType: "application/pdf", data: state.selectedPdfBase64 } });
+        }
+        contParts.push({
+          text: `${promptInstruction}\n\nPARTIAL SCRIPT ALREADY GENERATED (DO NOT REPEAT THESE SLIDES):\n${generated.slice(-3500)}\n\nContinue seamlessly starting strictly with "SLIDE ${nextSlide}:" to finish ALL remaining uncovered points from the PDF for "${topicTitle}". Output ONLY the remaining slides.`
+        });
+        const contRes = await callGeminiWithMeta(contParts, false);
+        const contChunk = contRes.text.replace(/^```[a-z]*\s*/i, "").replace(/```\s*$/i, "").trim();
+        if (contChunk) generated = generated + "\n\n" + contChunk;
+        finishReason = contRes.finishReason || "";
+      }
+
+      // Automated Zero-Omission Anchor Audit against topic title & summary
+      const anchors = extractStatutoryAnchors(`${topicTitle} ${topicSummary}`);
+      let missing = auditZeroOmissionCoverage(anchors, generated);
+      if (missing.length > 0) {
+        setStatus(`🔍 Zero-omission audit found ${missing.length} missed anchor(s) (${missing.slice(0, 4).join(", ")}). Auto-repairing...`, "info");
+        const slideMatches = Array.from(generated.matchAll(/SLIDE\s+(\d+)\s*:/gi)).map(m => parseInt(m[1], 10));
+        const nextSlide = slideMatches.length ? Math.max(...slideMatches) + 1 : 2;
+        const repParts = [];
+        if (state.selectedPdfBase64) {
+          repParts.push({ inlineData: { mimeType: "application/pdf", data: state.selectedPdfBase64 } });
+        }
+        repParts.push({
+          text: `The Kinetic Studio script for "${topicTitle}" missed these exact statutory anchors: ${missing.join(", ")}. Generate 1-2 crisp supplemental slides starting strictly at "SLIDE ${nextSlide}:" using the best layout (threshold, proviso, table, bento, timeline, or para) to cover 100% of them (8-15 words on screen, Romanized Manglish dialogue). Output ONLY the new slides.`
+        });
+        try {
+          const repRes = await callGeminiWithMeta(repParts, false);
+          const repChunk = repRes.text.replace(/^```[a-z]*\s*/i, "").replace(/```\s*$/i, "").trim();
+          if (repChunk) {
+            generated = generated + "\n\n" + repChunk;
+            missing = auditZeroOmissionCoverage(anchors, generated);
+          }
+        } catch (repErr) {
+          console.warn("[ZERO-OMISSION] Repair pass skipped:", repErr);
+        }
+      }
 
       state.generatedPrompt = generated;
       renderGeneratedPrompt();
-      setStatus(`✅ Prompt generated for "${escapeHtml(topic.title)}"! Click "Open in Script Studio & Run" to watch it.`, "success");
+      const slideCount = (generated.match(/SLIDE\s+\d+\s*:/gi) || []).length;
+      const auditNote = missing.length === 0
+        ? `100% anchor coverage verified (${slideCount} slides)`
+        : `${slideCount} slides generated (${missing.length} anchor(s) to double-check)`;
+      setStatus(`✅ Prompt ready for "${escapeHtml(topic.title)}" — ${auditNote}! Click "Open in Script Studio & Run".`, "success");
     } catch (err) {
       setStatus(`❌ Failed to generate prompt: ${escapeHtml(err.message)}`, "error");
     }

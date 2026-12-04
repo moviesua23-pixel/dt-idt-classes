@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 pipeline/prompt_generator.py
-Generates Universal Statutory Kinetic Presentation Prompts from Column 6 Provision Summaries,
-synthesizes expressive Aoede neural voice for each slide/actor, concatenates audio,
-and uploads to Google Drive.
+Upgraded Lossless Kinetic Presentation Prompt Generator (18 Layouts + 2-Pass Zero-Omission Audit)
+Generates clean, summarized-yet-lossless Kinetic Studio prompts from Column 6 Provision Summaries,
+verifies 100% statutory anchor retention (sections, %, ₹ thresholds, time limits),
+synthesizes expressive Aoede neural voice for each slide/actor, and uploads to Google Drive.
 """
 
 import os
@@ -11,7 +12,7 @@ import sys
 import re
 import json
 import time
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 from pydub import AudioSegment
 from google.genai import types
 
@@ -20,6 +21,13 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from pipeline.key_rotator import rotator, AllKeysQuotaExhaustedError
+try:
+    from pipeline.key_rotator import is_quota_error
+except ImportError:
+    def is_quota_error(err: Exception) -> bool:
+        msg = str(err).lower()
+        return any(k in msg for k in ("429", "quota", "resource_exhausted", "rate limit", "too many requests"))
+
 from pipeline.synthesize_discrete_points import (
     synthesize_point_audio,
     upload_audio_to_drive,
@@ -29,50 +37,174 @@ from pipeline.synthesize_discrete_points import (
     drive_service
 )
 
-# Universal Domain Principle prompt instructions for Gemini
+# ==============================================================================
+# UNIFIED 18-LAYOUT SYSTEM PROMPT (8-15 Word Visual / 20-30 Word Voice Rule)
+# ==============================================================================
 PROMPT_GENERATOR_SYSTEM_PROMPT = """You are an expert CA Final / Inter Direct Tax and Indirect Tax presentation designer at TaxMaster.
-You convert a Provision Summary (Col F) into a clean, corporate-grade Kinetic Presentation Studio script so even a young student understands 100% of the provision without omitting ANY point.
+You convert a Provision Summary (Col F) into a crisp, colorful, corporate-grade Kinetic Presentation Studio script so students grasp 100% of the provision visually in a SUMMARIZED manner WITHOUT OMITTING ANY SINGLE FACT.
 
 AUDIO & PRONUNCIATION RULES (STRICT):
 1. Universal Domain Principle: ANY and EVERY word or concept related to tax, law, statutory provisions, finance, accounting, computation, asset types, legal terms, sections, sub-sections, rules, dates, years, and assessment years MUST be in standard ENGLISH.
-2. Malayalam is used STRICTLY for friendly teacher explanations, conversational scaffolding, and connectives (Manglish code-switching written in English alphabet).
-3. NATURAL MANGLISH POLISH: Speak like a real Kerala CA teacher—clear, warm, natural English legal phrases mixed with conversational Malayalam connectives (avoid awkward literal phrases like "zero out that exception").
-4. Never transliterate legal terms, sections, or dates into Malayalam characters.
+2. Malayalam is used STRICTLY for friendly teacher explanations, conversational scaffolding, and connectives — written ONLY in Romanized Manglish (English alphabet, NEVER Malayalam Unicode characters) for crystal-clear neural TTS.
+3. NATURAL MANGLISH POLISH: Speak like a real Kerala CA teacher—warm, direct English legal phrases mixed with natural Malayalam connectives.
 
-CONTENT-TO-LAYOUT DECISION MATRIX (SMART SELECTION):
-Match each concept in the Provision Summary to its exact best corporate layout—never force a layout that doesn't fit:
-- Opening Title -> `layout (heading) (Main Title) (Subtitle / Section) (dialogue: "...")`
-- Constitutional mandate / single core rule -> `layout (para) (Heading) [ (Line 1) (dialogue: "...") (Line 2) (dialogue: "...") ]`
-- Powers / 3 Lists / multi-factor highlights -> `layout (bento) (Title) [ (Card 1 | Detail) (dialogue: "...") (Card 2 | Detail) (dialogue: "...") ]`
-- Rule + "Provided that" / Exception / Exclusion -> `layout (proviso) (Title) [ (rule | Main Rule) (dialogue: "...") (proviso | Exception) (dialogue: "...") ]`
-- A vs B / Old vs New / Resident vs NR -> `layout (compare) (Title) (Left Col | Right Col) [ (L1 | R1) (dialogue: "...") ]`
-- Dates, Deadlines, FY/AY windows -> `layout (timeline) (Title) [ (Date 1 | Event 1) (dialogue: "...") ]`
-- Rates, Slabs, ₹/% Thresholds -> `layout (table) (Title) (Col1 | Col2 | Col3) [ (A1 | B1 | C1) (dialogue: "...") ]`
-- Step-by-step procedure -> `layout (flow) (Title) [ (Step 1) (dialogue: "...") (Step 2) (dialogue: "...") ]`
-- Formula / Calculation -> `layout (formula) (Title) (Expression) [ (Var | Meaning) (dialogue: "...") ]` or `shape (calculation)`
-- Judicial Ruling / Case Law -> `layout (case) (Case Name) [ (facts | Facts) (dialogue: "...") (held | Principle) (dialogue: "...") ]`
-- Common Exam Mistake -> `layout (trap) (Title) [ (trap | Common Mistake) (dialogue: "...") (tip | Correct Position) (dialogue: "...") ]` (ONLY when a real exam trap exists, never repeat the previous slide unnecessarily).
+VISUAL COMPRESSION VS. ZERO-OMISSION BALANCE (CRITICAL):
+- ON-SCREEN TEXT (8-15 words per item): Keep every card, row, tile, and node crisp, punchy, and scannable—NEVER dump 40-60 word paragraphs on screen. ALWAYS preserve exact statutory anchors on screen: Section/Sub-section numbers, ₹ limits, % rates, holding periods, dates, and legal keywords ("earlier of", "lower of", "provided that").
+- VOICEOVER `(dialogue: "...")` (18-30 words per item): Put the full conversational explanation, teacher intuition, and connectives in `(dialogue: "...")`.
+- ZERO OMISSION: Cover 100% of every article, section, sub-clause, proviso, exception, ₹ threshold, % rate, time limit, formula, and case law in the source summary. Never invent Acts or sections not present in the source.
+- SPLIT INSTEAD OF CRAM (SMART DENSITY CAPS): Minimum 4 slides, NO maximum (use 8, 12, 16+ slides if needed). Cap each slide at 3-4 cards (`para`/`proviso`/`case`/`trap`), 4-5 rows (`compare`/`table`/`amendment`), 4-5 milestones (`timeline`/`waterfall`), 4-6 tiles (`bento`), or 2-4 nodes (`threshold`/`least_of`/`journey`). If a topic has more items, split cleanly into Part 1 & Part 2 slides—NEVER drop an item.
 
-CRITICAL DESIGN & SYNC RULES:
-1. ZERO OMISSION & ZERO HALLUCINATION: Cover 100% of every article, section, list, threshold, exception, proviso, and keyword in the Provision Summary. Never invent Acts/sections (like "1961 Act") not present in the summary.
-2. FULL-CANVAS CLEANLINESS (STRICT): NEVER mix a raw `shape (...)` line on the same slide as a full-canvas `layout (...)`. Never add `shape (man)`, `shape (woman)`, `CA Rajesh`, or `Tax Officer`. Use `shape (person)`, `shape (money)`, `shape (statutebook)`, `shape (calculation)` ONLY on dedicated story/computation slides without `layout (...)`.
-3. PER-ITEM VOICE SYNC (MANDATORY): Every individual item inside `[ ... ]` (each para line, bento card, compare/table row, timeline milestone, flow step, mind map node, checklist item, proviso/exception, trap/tip) MUST have its OWN concise `(dialogue: "...")` (~15-25 words) immediately after that item so items reveal sequentially in sync with their voice.
-4. Valid theme colors: indigo, blue, amber, emerald, rose, purple, cyan, slate.
-5. Output ONLY the raw script text (3 to 8 SLIDES as needed). No markdown code fences (no ```).
+UNIFIED 18-LAYOUT DECISION MATRIX (EXACT MULTI-LINE DSL PARSED BY script_studio.js):
+Match each beat to its exact best layout. Slide 1 is ALWAYS `layout (heading)` alone. All Slides 2+ use ONE layout per slide with per-item `(dialogue: "...")`:
+
+1. Opening Title (SLIDE 1 ONLY):
+   SLIDE 1:
+   NARRATION: Warm Manglish intro introducing the topic...
+   layout (heading) (Main Title — Section Reference)
+
+2. Core Statutory Rule / Explanation (`para` — max 3-4 crisp cards, 8-15 words each):
+   layout (para) (Heading — Section) (dialogue: "Optional intro...")
+   (Concise rule point 1 with exact section/anchor) (dialogue: "Manglish explanation...")
+
+3. Side-by-Side Comparison (`compare` — max 4-5 rows):
+   layout (compare) (Heading) (Left Column Title) (Right Column Title) (dialogue: "Optional intro...")
+   (Basis) (Left crisp rule) (Right crisp rule) (dialogue: "Manglish comparison...")
+
+4. Chronological Deadlines & Holding Periods (`timeline` — max 4-5 milestones):
+   layout (timeline) (Heading) (dialogue: "Optional intro...")
+   (Date / Window) (Concise milestone rule) (dialogue: "Manglish explanation...")
+
+5. Rule + Proviso + Exception + Explanation (`proviso` — max 4 cards):
+   layout (proviso) (Heading) (dialogue: "Optional intro...")
+   (rule) (Main charging/operative rule) (dialogue: "...")
+   (proviso) (Provided that condition...) (dialogue: "...")
+   (exception) (Specific exclusion/override...) (dialogue: "...")
+   (explanation) (Statutory clarification...) (dialogue: "...")
+
+6. Rates, Slabs & Multi-Column Matrices (`table` — max 4-5 rows):
+   layout (table) (Heading) [ (Col 1) (Col 2) (Col 3) ] (dialogue: "Optional intro...")
+   (Cell 1) (Cell 2) (Cell 3) (dialogue: "...")
+
+7. Judicial Ruling / Case Study (`case`):
+   layout (case) (Case Name / Scenario) (dialogue: "Optional intro...")
+   (facts) (Crisp facts...) (dialogue: "...")
+   (issue) (Core legal question...) (dialogue: "...")
+   (provision) (Applicable section...) (dialogue: "...")
+   (held) (Final binding principle...) (dialogue: "...")
+
+8. Step-by-Step Decision Tree (`flow` — place `(yes)` and `(no)` consecutively after `(step)` to fork):
+   layout (flow) (Heading) (dialogue: "Optional intro...")
+   (step) (Statutory test question?) (dialogue: "...")
+   (yes) (Outcome if condition met) (dialogue: "...")
+   (no) (Outcome if condition NOT met) (dialogue: "...")
+   (end) (Final statutory result) (dialogue: "...")
+
+9. Mathematical Formula (`formula` — supports ÷ stacked fractions, √(...) roots, ^n):
+   layout (formula) (Heading) (Formula Expression) (dialogue: "Optional intro...")
+   (Variable Name) (Crisp statutory meaning) (dialogue: "...")
+
+10. Exam Traps & Common Mistakes (`trap` — ONLY when a real exam trap/tip exists):
+    layout (trap) (Heading) (dialogue: "Optional intro...")
+    (trap) (Common student mistake...) (dialogue: "...")
+    (tip) (Correct exam rule...) (dialogue: "...")
+
+11. At-a-Glance Revision Grid (`bento` — 4 to 6 crisp tiles):
+    layout (bento) (Heading) (dialogue: "Optional intro...")
+    (Tile Label) (Crisp 8-12 word takeaway) (dialogue: "...")
+
+12. Symbolic Proforma Computation (`computation` — for XXX proformas without real numbers):
+    layout (computation) (Proforma: Heading) [ (Particulars) (Amount (₹)) ] (dialogue: "Optional intro...")
+    (+) (Full Value of Consideration) (XXX) (dialogue: "...")
+    (-) (Less: Cost of Acquisition) ((XXX)) (dialogue: "...")
+    (=) (Taxable Capital Gain) (XXX) (dialogue: "...")
+
+13. Safe-Harbor & Threshold Gauge (`threshold` — Sec 50C 110%, 44AB audit, 56(2)(x) ₹50k, GST ₹20L/40L):
+    layout (threshold) (Heading) (dialogue: "Optional intro...")
+    (safe) (Up to Limit) (Exempt / Safe harbor consequence) (dialogue: "...")
+    (limit) (Exact Cutoff) (Threshold rule / tolerance margin) (dialogue: "...")
+    (trigger) (Above Limit) (Taxability / Audit / TDS triggers) (dialogue: "...")
+
+14. Lower / Higher / Earlier Picker (`least_of` — HRA, Gratuity, Sec 50C, Time of Supply, Sec 16(4)):
+    layout (least_of) (Heading) (LEAST OF 3 / HIGHER OF 2 / EARLIEST OF) (dialogue: "Optional intro...")
+    (Option 1 Title) (Crisp condition 1) (dialogue: "...")
+    (Option 2 Title) (Crisp condition 2) (dialogue: "...")
+
+15. Party-to-Party Transaction Flow (`journey` — GST FCM/RCM, Bill-to-Ship-to, TDS, Job Work, Clubbing):
+    layout (journey) (Heading) (dialogue: "Optional intro...")
+    (Supplier) (building) (Crisp role of party 1) (Goods / Invoice ->) (dialogue: "...")
+    (Recipient) (person) (Crisp role of party 2) (Pays Tax / TDS ->) (dialogue: "...")
+    (Government) (landmark) (Tax receipt / ITC credit) (END) (dialogue: "...")
+
+16. 2x2 Statutory Classification Grid (`matrix` — ROR/NR x Indian/Foreign, Intra/Inter x FCM/RCM):
+    layout (matrix) (Heading) (Col 1 | Col 2) (Row 1 | Row 2) (dialogue: "Optional intro...")
+    (TAXABLE) (Row 1 + Col 1 crisp rule) (dialogue: "...")
+    (EXEMPT) (Row 1 + Col 2 crisp rule) (dialogue: "...")
+    (RCM) (Row 2 + Col 1 crisp rule) (dialogue: "...")
+    (BLOCKED) (Row 2 + Col 2 crisp rule) (dialogue: "...")
+
+17. Finance Act / GST Council Amendment Diff (`amendment` — Old Law vs New Law):
+    layout (amendment) (Heading) (PRE-AMENDMENT (OLD LAW)) (AMENDED LAW (APPLICABLE)) (dialogue: "Optional intro...")
+    (Aspect) (Old statutory position) (New applicable position) (dialogue: "...")
+
+18. Priority & Set-Off Cascade (`waterfall` — GST ITC Cross-Utilization, Sec 54 Exemptions, Loss Set-Off):
+    layout (waterfall) (Heading) (dialogue: "Optional intro...")
+    (start) (Initial Pool) (Starting credit / gross figure) (dialogue: "...")
+    (step) (Priority 1) (First utilization / deduction) (dialogue: "...")
+    (block) (Prohibition) (Blocked cross-utilization rule) (dialogue: "...")
+    (net) (Final Balance) (Net payable / carry forward) (dialogue: "...")
+
+STRICT RULES:
+- NEVER mix raw `shape (...)` lines on a slide that uses `layout (...)`. Never add `shape (man)` or `shape (woman)`.
+- Output ONLY the raw script text starting directly with `SLIDE 1:`. No markdown code fences.
 """
+
+
+def extract_statutory_anchors(source_text: str) -> List[str]:
+    """Extracts exact statutory anchors (sections, %, ₹ amounts, time limits) for zero-omission verification."""
+    if not source_text:
+        return []
+    anchors = set()
+    # Sections / Articles / Rules (e.g. 50C, 54F, 115BAC, 2(24), 17(5), Rule 42)
+    for m in re.finditer(r'(?:Section|Sec\.?|u/s|Article|Rule)\s*(\d+[A-Za-z]{0,4}(?:\(\d+[a-z]?\))*)', source_text, re.I):
+        anchors.add(m.group(1).strip())
+    # Percentages (e.g. 10%, 12.5%, 110%)
+    for m in re.finditer(r'\d+(?:\.\d+)?%', source_text):
+        anchors.add(m.group(0))
+    # Rupee / Lakh / Crore thresholds (e.g. ₹50,000, Rs. 10 Crore, ₹20 lakhs)
+    for m in re.finditer(r'(?:₹|Rs\.?)\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:lakhs?|lacs?|crores?|cr\.?|k))?', source_text, re.I):
+        anchors.add(re.sub(r'\s+', ' ', m.group(0)).strip())
+    # Time windows (e.g. 2 years, 6 months, 180 days, 30 days)
+    for m in re.finditer(r'\d+\s*(?:years?|months?|days?)', source_text, re.I):
+        anchors.add(re.sub(r'\s+', ' ', m.group(0)).lower())
+    return sorted(anchors)
+
+
+def audit_zero_omission_coverage(source_text: str, script_text: str) -> List[str]:
+    """Returns list of statutory anchors present in source_text but missing from script_text."""
+    anchors = extract_statutory_anchors(source_text)
+    if not anchors:
+        return []
+    script_norm = re.sub(r'\s+', ' ', script_text or '').lower()
+    missing = []
+    for a in anchors:
+        a_norm = a.lower()
+        # Flexible match for ₹ vs Rs.
+        alt = a_norm.replace('rs.', '₹').replace('rs ', '₹').replace('₹ ', '₹')
+        alt2 = a_norm.replace('₹', '').strip()
+        if (a_norm not in script_norm) and (alt not in script_norm) and (len(alt2) < 3 or alt2 not in script_norm):
+            missing.append(a)
+    return missing
 
 
 def validate_and_clean_kinetic_prompt(text: str) -> Optional[str]:
     """Sanitizes generated DSL, converts legacy man/woman to person, and strips orphan shapes on layout slides."""
     if not text or len(text) < 300:
         return None
-    # Auto-normalize any legacy character tokens instead of discarding a valid script
     text = re.sub(r'shape\s*\(\s*(?:man|woman)\s*\)', 'shape (person)', text, flags=re.IGNORECASE)
     has_dsl = bool(re.search(r'(?:layout|shape|SLIDE|SCENE|dialogue\s*:)', text, re.IGNORECASE))
     if not has_dsl:
         return None
 
-    # Clean orphan `shape (...)` lines on slides that already use a full-canvas `layout (...)`
     blocks = re.split(r'(?i)(?=(?:^|\n)\s*(?:SLIDE|SCENE)\s*\d*\s*:)', text)
     cleaned_blocks = []
     for blk in blocks:
@@ -82,6 +214,7 @@ def validate_and_clean_kinetic_prompt(text: str) -> Optional[str]:
         else:
             cleaned_blocks.append(blk)
     return "\n".join(cleaned_blocks).strip()
+
 
 def generate_presentation_prompt(
     canonical_topic: str,
@@ -94,9 +227,10 @@ def generate_presentation_prompt(
     cache_key: Optional[str] = None
 ) -> str:
     """
-    Calls Gemini API via KeyRotator to generate a structured Kinetic Presentation Prompt
-    explaining the Column 6 Provision Summary in the exact Studio DSL format.
-    Caches prompts to disk to save quota across resumption runs.
+    2-Pass Lossless Prompt Generator:
+      Pass 1: Extracts statutory anchors & generates full multi-slide Kinetic Studio DSL (with MAX_TOKENS auto-continuation).
+      Pass 2: Programmatically audits zero-omission coverage of sections, %, ₹ thresholds, and time windows;
+              automatically runs a targeted repair pass if any statutory anchor was omitted.
     """
     prompt_cache_file = None
     if chapter_no is not None and (q_num is not None or cache_key is not None):
@@ -114,55 +248,122 @@ def generate_presentation_prompt(
             except Exception:
                 pass
 
+    source_anchors = extract_statutory_anchors(prov_summary_md)
+    anchors_hint = ", ".join(source_anchors[:45]) if source_anchors else "All provisions in summary"
+
     user_content = f"""Subject: {subject}
 Statutory Topic: {canonical_topic}
 
-Column 6 Statutory Provision Summary:
+MANDATORY STATUTORY ANCHORS THAT MUST APPEAR IN THE SLIDES (ZERO OMISSION):
+{anchors_hint}
+
+Column 6 Statutory Provision Summary (FULL):
 {prov_summary_md}
 
 Exam Question Context (if relevant):
-{q_text[:600]}
+{q_text[:2500]}
 
 Exam Answer Context (if relevant):
-{ans_text[:600]}
+{ans_text[:2500]}
 
-Generate a clean, corporate Kinetic Studio presentation script using the 11 corporate layouts (`heading`, `para`, `compare`, `timeline`, `proviso`, `table`, `case`, `flow`, `formula`, `trap`, `bento`) and domain shapes (`statutebook`, `money`, `calculation`, `person` ONLY if an actual person/assessee scenario exists — never add unnecessary `man`/`woman` characters).
-Explain 100% of the Provision Summary above without omitting any point.
-Output only the raw script text.
+Generate a complete, crisp, summarized-yet-lossless Kinetic Studio presentation script using the 18 unified layouts (`heading`, `para`, `compare`, `timeline`, `proviso`, `table`, `case`, `flow`, `formula`, `trap`, `bento`, `computation`, `threshold`, `least_of`, `journey`, `matrix`, `amendment`, `waterfall`).
+Remember:
+- Keep on-screen text scannable (8-15 words per item) while preserving 100% of statutory anchors above.
+- Put full conversational Manglish explanation (English alphabet only) in `(dialogue: "...")`.
+- Split dense topics across extra slides rather than cramming or omitting any point.
+Output ONLY the raw script text starting with SLIDE 1:.
 """
 
     models_to_try = [
+        'gemini-2.5-flash',
         'gemini-3.5-flash',
-        'gemini-3.5-flash-lite',
         'gemini-flash-lite-latest'
     ]
+
+    def _generate_with_continuation(client, model_name: str, prompt_body: str) -> Tuple[str, str]:
+        response = client.models.generate_content(
+            model=model_name,
+            contents=[prompt_body],
+            config=types.GenerateContentConfig(
+                system_instruction=PROMPT_GENERATOR_SYSTEM_PROMPT,
+                temperature=0.25,
+                max_output_tokens=16384
+            )
+        )
+        if not response.candidates:
+            return "", ""
+        cand = response.candidates[0]
+        text = (response.text or "").strip()
+        text = re.sub(r'^```[\w]*\s*', '', text)
+        text = re.sub(r'\s*```$', '', text).strip()
+        finish = str(getattr(cand, 'finish_reason', '') or '').upper()
+
+        # Auto-continue up to 2 times if MAX_TOKENS truncated the script mid-presentation
+        cont_tries = 0
+        while 'MAX_TOKENS' in finish and cont_tries < 2 and len(text) > 200:
+            cont_tries += 1
+            slide_nums = [int(n) for n in re.findall(r'(?i)SLIDE\s+(\d+)\s*:', text)]
+            next_s = (max(slide_nums) + 1) if slide_nums else 2
+            print(f"  [CONTINUATION {cont_tries}] Output hit MAX_TOKENS on {model_name}. Continuing cleanly from SLIDE {next_s}...")
+            cont_prompt = f"""{prompt_body}
+
+PARTIAL SCRIPT ALREADY GENERATED (DO NOT REPEAT THESE SLIDES):
+{text[-3500:]}
+
+Continue seamlessly starting strictly with `SLIDE {next_s}:` to finish all remaining uncovered points from the Provision Summary. Output ONLY the remaining slides."""
+            resp2 = client.models.generate_content(
+                model=model_name,
+                contents=[cont_prompt],
+                config=types.GenerateContentConfig(
+                    system_instruction=PROMPT_GENERATOR_SYSTEM_PROMPT,
+                    temperature=0.25,
+                    max_output_tokens=16384
+                )
+            )
+            if not resp2.candidates or not resp2.text:
+                break
+            chunk = re.sub(r'^```[\w]*\s*', '', resp2.text.strip())
+            chunk = re.sub(r'\s*```$', '', chunk).strip()
+            text = text + "\n\n" + chunk
+            finish = str(getattr(resp2.candidates[0], 'finish_reason', '') or '').upper()
+        return text, finish
 
     def _call(client):
         last_err = None
         for m in models_to_try:
             try:
-                response = client.models.generate_content(
-                    model=m,
-                    contents=[user_content],
-                    config=types.GenerateContentConfig(
-                        system_instruction=PROMPT_GENERATOR_SYSTEM_PROMPT,
-                        temperature=0.3,
-                        max_output_tokens=8192
-                    )
-                )
-                if not response.candidates:
-                    continue
-                cand = response.candidates[0]
-                text = response.text.strip() if response.text else ""
-                # Strip markdown code fences if wrapped
-                text = re.sub(r'^```[\w]*\s*', '', text)
-                text = re.sub(r'\s*```$', '', text).strip()
-                # Ensure the generated script is complete, valid, and follows corporate layout rules
+                text, _ = _generate_with_continuation(client, m, user_content)
                 validated = validate_and_clean_kinetic_prompt(text)
-                if validated:
-                    return validated
-                elif text:
-                    print(f"  [WARN] Model {m} returned incomplete/legacy script ({len(text)} chars). Trying next model...")
+                if not validated:
+                    if text:
+                        print(f"  [WARN] Model {m} returned incomplete script ({len(text)} chars). Trying next model...")
+                    continue
+
+                # PASS 2: Programmatic Zero-Omission Audit + Auto-Repair if any anchor was missed
+                missing = audit_zero_omission_coverage(prov_summary_md, validated)
+                if missing:
+                    print(f"  [ZERO-OMISSION AUDIT] {len(missing)} anchor(s) missed ({', '.join(missing[:8])}). Running targeted repair slide...")
+                    slide_nums = [int(n) for n in re.findall(r'(?i)SLIDE\s+(\d+)\s*:', validated)]
+                    next_s = (max(slide_nums) + 1) if slide_nums else 2
+                    repair_prompt = f"""The generated presentation script for "{canonical_topic}" omitted these exact statutory anchors from the source summary:
+MISSING ANCHORS: {', '.join(missing)}
+
+SOURCE SUMMARY:
+{prov_summary_md}
+
+Generate 1 to 2 concise supplemental slides starting at `SLIDE {next_s}:` using the best matching layout(s) (`threshold`, `proviso`, `table`, `bento`, `timeline`, or `para`) to cover 100% of those missing anchors cleanly (8-15 words per on-screen item, full Manglish dialogue). Output ONLY the new slides starting with `SLIDE {next_s}:`."""
+                    try:
+                        rep_text, _ = _generate_with_continuation(client, m, repair_prompt)
+                        rep_clean = validate_and_clean_kinetic_prompt(rep_text)
+                        if rep_clean:
+                            validated = validated + "\n\n" + rep_clean
+                            rem = audit_zero_omission_coverage(prov_summary_md, validated)
+                            print(f"  [ZERO-OMISSION REPAIR] Complete. Remaining uncovered anchors: {len(rem)}")
+                    except Exception as rep_err:
+                        print(f"  [WARN] Zero-omission repair skipped due to error: {rep_err}")
+                else:
+                    print(f"  [ZERO-OMISSION AUDIT] 100% of {len(source_anchors)} statutory anchors verified!")
+                return validated
             except Exception as e:
                 last_err = e
                 if is_quota_error(e):
@@ -170,7 +371,7 @@ Output only the raw script text.
                 continue
         raise (last_err or RuntimeError("All models returned invalid/empty kinetic script."))
 
-    cleaned_prompt = rotator.execute_with_retry(_call, timeout_ms=45000)
+    cleaned_prompt = rotator.execute_with_retry(_call, timeout_ms=90000)
 
     if prompt_cache_file and cleaned_prompt:
         try:
@@ -180,6 +381,7 @@ Output only the raw script text.
             pass
 
     return cleaned_prompt
+
 
 def extract_dialogues_from_prompt(prompt_text: str) -> List[Dict[str, Any]]:
     """
@@ -375,9 +577,9 @@ def synthesize_and_upload_prompt_audio(
             "dialogues": [f"Statutory explanation for Chapter {chapter_no} Question {q_num} under {subject}."],
             "cues": [{
                 "part": 1,
-                "shape": "man",
+                "shape": "person",
                 "label": "Teacher",
-                "file_slug": "slide1_01_man",
+                "file_slug": "slide1_01_person",
                 "text": f"Statutory explanation for Chapter {chapter_no} Question {q_num} under {subject}."
             }],
             "combined": f"Statutory explanation for Chapter {chapter_no} Question {q_num} under {subject}."
