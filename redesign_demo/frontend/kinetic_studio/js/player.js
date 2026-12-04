@@ -320,7 +320,7 @@
      * Requirement 5: Deterministic renderFrame(slideIdx, timeMs)
      * Pure function of (slideIdx, timeMs) -> produces identical canvas pixel state.
      */
-    renderFrame(slideIdx, timeMs, overrideCtx = null) {
+    renderFrame(slideIdx, timeMs, overrideCtx = null, isSettle = false) {
       const ctx = overrideCtx || this.ctx;
       if (!ctx || !this.data || !this.data.scenes) return;
 
@@ -366,7 +366,10 @@
       );
 
       const activeLine = lines[activeLineIdx] || {};
-      const phaseState = window.TWEEN.getLinePhase(lineProgress);
+      const isSettled = Boolean(isSettle || window.__HEADLESS_SIMULATION__ || (timeMs !== undefined && timeMs >= 400 && lineProgress >= 0.98));
+      const phaseState = isSettled
+        ? { enterT: 1.0, performT: 1.0, exitT: 0.0, isSettle: true, progress: 1.0 }
+        : window.TWEEN.getLinePhase(lineProgress);
 
       // Update DOM UI metadata if on main canvas
       if (ctx === this.ctx) {
@@ -376,9 +379,17 @@
         if (tagEl) tagEl.textContent = `SCENE ${slideIdx + 1} • LINE ${activeLineIdx + 1}`;
         const phaseBadge = document.getElementById("anim_phase_badge");
         if (phaseBadge) {
-          const isP1 = slide.screenplay_phase && slide.screenplay_phase.includes("PHASE 1");
-          phaseBadge.textContent = isP1 ? "📖 PHASE 1: REAL-LIFE SITUATION EXAMPLE" : "⚖️ PHASE 2: STATUTORY BREAKDOWN & LEGAL ARCHITECTURE";
-          phaseBadge.style.background = isP1 ? "#D97706" : "#059669";
+          const phaseStr = (slide.screenplay_phase || "").toUpperCase();
+          if (phaseStr.includes("PHASE 1") || phaseStr.includes("STATUTORY DOCTRINE")) {
+            phaseBadge.textContent = "⚖️ PHASE 1: STATUTORY DOCTRINE ANALYSIS";
+            phaseBadge.style.background = "#D97706";
+          } else if (phaseStr.includes("PHASE 2") || phaseStr.includes("PRACTICAL") || phaseStr.includes("BUSINESS SCENARIO")) {
+            phaseBadge.textContent = "🏢 PHASE 2: PRACTICAL BUSINESS SCENARIO";
+            phaseBadge.style.background = "#2563EB";
+          } else {
+            phaseBadge.textContent = "🎬 PHASE 3: SYNCHRONIZED KINETIC SCREENPLAY";
+            phaseBadge.style.background = "#059669";
+          }
         }
         const tagIllustrative = document.getElementById("tag_illustrative_figures");
         if (tagIllustrative) {
@@ -391,13 +402,15 @@
       }
 
       // Slide crossfade transition at slide start (0 to 400ms)
-      const slideTransition = window.TWEEN.getSlideTransition(timeMs, SLIDE_CROSSFADE_MS);
+      const slideTransition = isSettled
+        ? { opacity: 1.0, offsetY: 0, active: false }
+        : window.TWEEN.getSlideTransition(timeMs, SLIDE_CROSSFADE_MS);
 
       // 1. Clear background
       window.SCAFFOLD.drawBackground(ctx, themeColors);
 
       ctx.save();
-      ctx.globalAlpha = slideTransition.opacity;
+      ctx.globalAlpha = isSettled ? 1.0 : Math.max(0.05, slideTransition.opacity);
       ctx.translate(0, slideTransition.offsetY);
 
       const isCustomScript = (this.data && (this.data.hide_chrome || this.data.act_name === "Custom Prompt-to-Animation Script Studio" || this.data.section_code === "Script Studio")) ||

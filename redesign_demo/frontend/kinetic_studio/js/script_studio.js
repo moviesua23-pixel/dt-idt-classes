@@ -106,11 +106,64 @@
     scales:    { icon: "scale",       accent: "indigo", label: "LEGAL BALANCE",        category: "scale" },
     gavel:     { icon: "gavel",       accent: "amber",  label: "JUDICIAL DECREE",      category: "gavel" },
     pill:      { icon: "checkCircle", accent: "emerald",label: "STATUTORY VERDICT",    category: "pill" },
+    timeline:  { icon: "clock",       accent: "indigo", label: "STATUTORY TIMELINE",   category: "timeline" },
+    clause:    { icon: "fileText",    accent: "amber",  label: "STATUTORY CLAUSE",     category: "clause" },
     badge:     { icon: "checkCircle", accent: "indigo", label: "STATUTORY COVENANT",   category: "pill" },
     shield:    { icon: "shield",      accent: "indigo", label: "STATUTORY IMMUNITY",   category: "shield" },
     heading:   { icon: "bookmark",    accent: "indigo", label: "HEADING / TITLE",      category: "heading" },
     title:     { icon: "bookmark",    accent: "indigo", label: "HEADING / TITLE",      category: "heading" },
-    headline:  { icon: "bookmark",    accent: "indigo", label: "HEADING / TITLE",      category: "heading" }
+    headline:  { icon: "bookmark",    accent: "indigo", label: "HEADING / TITLE",      category: "heading" },
+
+    // Tax & Finance
+    tax:        { icon: "currency",    accent: "rose",    label: "TAX / LEVY",           category: "money" },
+    income_tax: { icon: "currency",    accent: "rose",    label: "INCOME TAX",           category: "money" },
+    gst:        { icon: "currency",    accent: "amber",   label: "GST / INDIRECT TAX",   category: "money" },
+    tds:        { icon: "currency",    accent: "amber",   label: "TDS / DEDUCTION",      category: "money" },
+    salary:     { icon: "currency",    accent: "emerald", label: "SALARY / INCOME",      category: "money" },
+    rent:       { icon: "currency",    accent: "emerald", label: "RENTAL INCOME",        category: "money" },
+    interest:   { icon: "currency",    accent: "sky",     label: "INTEREST INCOME",      category: "money" },
+    dividend:   { icon: "currency",    accent: "purple",  label: "DIVIDEND INCOME",      category: "money" },
+    refund:     { icon: "currency",    accent: "emerald", label: "TAX REFUND",           category: "money" },
+    penalty:    { icon: "currency",    accent: "rose",    label: "PENALTY / FINE",       category: "money" },
+
+    // Property
+    house:          { icon: "building",   accent: "emerald", label: "RESIDENTIAL HOUSE",    category: "building" },
+    residential_house: { icon: "building", accent: "emerald", label: "RESIDENTIAL HOUSE",   category: "building" },
+    flat:           { icon: "building",   accent: "sky",     label: "FLAT / APARTMENT",     category: "building" },
+    land:           { icon: "building",   accent: "amber",   label: "LAND / PLOT",          category: "building" },
+    warehouse:      { icon: "factory",    accent: "indigo",  label: "WAREHOUSE / GODOWN",   category: "factory" },
+    office:         { icon: "building",   accent: "indigo",  label: "OFFICE PREMISES",      category: "building" },
+
+    // Business & Assets
+    briefcase:   { icon: "fileText",   accent: "indigo",  label: "BUSINESS / ASSET",     category: "document" },
+    startup:     { icon: "fileText",   accent: "emerald", label: "STARTUP / COMPANY",    category: "document" },
+    certificate: { icon: "fileText",   accent: "amber",   label: "SHARES / SECURITIES",  category: "document" },
+    shares:      { icon: "fileText",   accent: "sky",     label: "SHARES / EQUITY",      category: "document" },
+    bonds:       { icon: "fileText",   accent: "indigo",  label: "BONDS / DEBENTURES",   category: "document" },
+    investment:  { icon: "currency",   accent: "emerald", label: "INVESTMENT",           category: "money" },
+
+    // Text label shape (renders as a text card)
+    text:        { icon: "fileText",   accent: "slate",   label: "TEXT / LABEL",         category: "document" },
+    label:       { icon: "fileText",   accent: "slate",   label: "LABEL / NOTE",         category: "document" },
+    note:        { icon: "fileText",   accent: "amber",   label: "NOTE / ANNOTATION",    category: "document" },
+
+    // Additional shapes used by Gemini-generated prompts
+    book:        { icon: "fileText",   accent: "indigo",  label: "STATUTE / TEXTBOOK",   category: "document" },
+    textbook:    { icon: "fileText",   accent: "indigo",  label: "TEXTBOOK / ACT",       category: "document" },
+    act:         { icon: "fileText",   accent: "amber",   label: "LEGISLATIVE ACT",      category: "document" },
+    company:     { icon: "building",   accent: "indigo",  label: "COMPANY / ENTERPRISE", category: "building" },
+    firm:        { icon: "building",   accent: "emerald", label: "FIRM / PARTNERSHIP",   category: "building" },
+    people:      { icon: "user",       accent: "indigo",  label: "GROUP / ASSESSEE",     category: "man" },
+    group:       { icon: "user",       accent: "purple",  label: "GROUP OF PERSONS",     category: "man" },
+    individual:  { icon: "user",       accent: "indigo",  label: "INDIVIDUAL ASSESSEE",  category: "man" },
+    huf:         { icon: "user",       accent: "emerald", label: "HUF / JOINT FAMILY",   category: "man" },
+    trust:       { icon: "shield",     accent: "amber",   label: "TRUST / AOP",          category: "shield" },
+    ngo:         { icon: "shield",     accent: "emerald", label: "NGO / CHARITABLE",     category: "shield" },
+    arrow:       { icon: "fileText",   accent: "slate",   label: "FLOW / DIRECTION",     category: "document" },
+    flowchart:   { icon: "fileText",   accent: "indigo",  label: "FLOW / PROCESS",       category: "document" },
+    graph:       { icon: "fileText",   accent: "sky",     label: "DATA / CHART",         category: "document" },
+    calendar:    { icon: "clock",      accent: "sky",     label: "DATE / TIMELINE",      category: "timeline" },
+    clock:       { icon: "clock",      accent: "indigo",  label: "TIME / PERIOD",        category: "timeline" }
   };
 
   /**
@@ -142,6 +195,18 @@
     }
 
     // 2. Keyword heuristic classification
+    if (clean.includes("timeline") || clean.includes("chronology")) {
+      return { icon: "clock", accent: "indigo", label: "STATUTORY TIMELINE", category: "timeline" };
+    }
+    if (clean.includes("clause") || clean.includes("proviso")) {
+      return { icon: "fileText", accent: "amber", label: "STATUTORY CLAUSE", category: "clause" };
+    }
+    if (clean.includes("pill") || clean.includes("badge")) {
+      return { icon: "checkCircle", accent: "emerald", label: "STATUTORY VERDICT", category: "pill" };
+    }
+    if (clean.includes("document") || clean.includes("deed") || clean.includes("contract")) {
+      return { icon: "fileText", accent: "amber", label: "CONTRACT / DEED", category: "document" };
+    }
     if (clean.includes("woman") || clean.includes("women") || clean.includes("girl") || clean.includes("female") || clean.includes("lady") || clean.includes("mrs") || clean.includes("ms")) {
       return { icon: "user", accent: "purple", label: "WOMAN / ACTOR", category: "woman" };
     }
@@ -411,6 +476,22 @@
       }
       if (rem.length === 1 && (GRID_POSITIONS[rem[0].toLowerCase()] || rem[0].includes("%"))) {
         return { isHeaderOnly: true, pos: rem[0], dialogue: dialogueText };
+      }
+      // Single non-position, non-sign token = custom heading text
+      if (rem.length === 1) {
+        const maybeSign = rem[0].replace(/\s+/g, "").toLowerCase();
+        const isSign = maybeSign === "+" || maybeSign === "-" || maybeSign === "−" || maybeSign === "=" || maybeSign === "plus" || maybeSign === "minus" || maybeSign === "total" || maybeSign === "less" || maybeSign === "add";
+        if (!isSign) {
+          return { isHeaderOnly: true, headingText: rem[0], pos: "center", dialogue: dialogueText };
+        }
+      }
+      // Two tokens: heading text + position
+      if (rem.length === 2 && (GRID_POSITIONS[rem[1].toLowerCase()] || rem[1].includes("%"))) {
+        const maybeSign = rem[0].replace(/\s+/g, "").toLowerCase();
+        const isSign = maybeSign === "+" || maybeSign === "-" || maybeSign === "−" || maybeSign === "=" || maybeSign === "plus" || maybeSign === "minus" || maybeSign === "total" || maybeSign === "less" || maybeSign === "add";
+        if (!isSign) {
+          return { isHeaderOnly: true, headingText: rem[0], pos: rem[1], dialogue: dialogueText };
+        }
       }
 
       let pos = "center";
@@ -689,7 +770,7 @@
   function parseHeadingLine(line, tokens) {
     if (!line) return null;
     const lower = line.toLowerCase().trim();
-    const hasShape = lower.startsWith("shape") || /^\s*\(?\s*(?:heading|title|headline|head)\b/i.test(lower);
+    const hasShape = lower.startsWith("layout") || lower.startsWith("shape") || /^\s*\(?\s*(?:heading|title|headline|head)\b/i.test(lower);
     if (!hasShape) return null;
 
     tokens = tokens || extractBalancedParentheses(line);
@@ -1422,6 +1503,584 @@
   }
 
   /**
+   * Parses a Para layout declaration or paragraph item line:
+   *   layout (para) (Heading Title) (dialogue: "...")
+   *   layout (para) (Heading Title) [ (Para 1) (dialogue: "...") (Para 2) (dialogue: "...") ]
+   *   (Paragraph text...) (dialogue: "...")   [when activeParaActor is present]
+   *   (text) (Paragraph text...) (dialogue: "...")
+   */
+  function parseParaLine(line, tokens, activeParaActor) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+
+    const isParaDecl = /^\s*layout\s*\(\s*para(?:graph)?\s*\)/i.test(line) ||
+                       /^\s*shape\s*\(\s*para(?:graph)?\s*\)/i.test(line) ||
+                       /^\s*para(?:graph)?\s*\(/i.test(line);
+
+    if (isParaDecl) {
+      let heading = "STATUTORY EXPLANATION";
+      let headingDialogue = "";
+      const paragraphs = [];
+
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const outTokens = extractBalancedParentheses(outside);
+
+      for (let i = 0; i < outTokens.length; i++) {
+        const tok = outTokens[i].trim();
+        const tLow = tok.toLowerCase();
+        if (tLow === "para" || tLow === "paragraph" || tLow === "layout") continue;
+        const dMatch = tok.match(/^(?:dialogue|narration|speech)\s*:\s*["']?([\s\S]+?)["']?$/i);
+        if (dMatch) {
+          headingDialogue = dMatch[1].trim();
+          continue;
+        }
+        if (/^(?:dialogue|narration|speech)$/i.test(tLow) && i + 1 < outTokens.length) {
+          headingDialogue = outTokens[i + 1].trim().replace(/^["']|["']$/g, "");
+          i++;
+          continue;
+        }
+        if (heading === "STATUTORY EXPLANATION" && tok) {
+          heading = tok;
+        }
+      }
+
+      if (bracketMatch) {
+        const innerTokens = extractBalancedParentheses(bracketMatch[1]);
+        let curPara = null;
+        for (let i = 0; i < innerTokens.length; i++) {
+          const tok = innerTokens[i].trim();
+          const tLow = tok.toLowerCase();
+          if (tLow === "text" || tLow === "para" || tLow === "paragraph") continue;
+          const dMatch = tok.match(/^(?:dialogue|narration|speech)\s*:\s*["']?([\s\S]+?)["']?$/i);
+          if (dMatch) {
+            if (curPara) curPara.dialogue = dMatch[1].trim();
+            continue;
+          }
+          if (/^(?:dialogue|narration|speech)$/i.test(tLow) && i + 1 < innerTokens.length) {
+            if (curPara) curPara.dialogue = innerTokens[i + 1].trim().replace(/^["']|["']$/g, "");
+            i++;
+            continue;
+          }
+          if (curPara) paragraphs.push(curPara);
+          curPara = { text: tok, dialogue: "" };
+        }
+        if (curPara) paragraphs.push(curPara);
+      }
+
+      return {
+        isDeclaration: true,
+        heading: heading,
+        headingDialogue: headingDialogue,
+        paragraphs: paragraphs
+      };
+    }
+
+    if (activeParaActor && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const lineTokens = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      let paraText = "";
+      let paraDialogue = "";
+
+      if (lineTokens.length > 0) {
+        for (let i = 0; i < lineTokens.length; i++) {
+          const tok = lineTokens[i].trim();
+          const tLow = tok.toLowerCase();
+          if (tLow === "text" || tLow === "para" || tLow === "paragraph") continue;
+          const dMatch = tok.match(/^(?:dialogue|narration|speech)\s*:\s*["']?([\s\S]+?)["']?$/i);
+          if (dMatch) {
+            paraDialogue = dMatch[1].trim();
+            continue;
+          }
+          if (/^(?:dialogue|narration|speech)$/i.test(tLow) && i + 1 < lineTokens.length) {
+            paraDialogue = lineTokens[i + 1].trim().replace(/^["']|["']$/g, "");
+            i++;
+            continue;
+          }
+          paraText = paraText ? (paraText + " " + tok) : tok;
+        }
+      } else if (line.trim()) {
+        paraText = line.trim();
+      }
+
+      if (paraText) {
+        return {
+          isDeclaration: false,
+          paragraph: { text: paraText, dialogue: paraDialogue }
+        };
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * Computes sequential dialogue-synced timeline for Para layout
+   */
+  function computeParaTimeline(actor) {
+    if (!actor || !actor.isPara) return;
+    const paragraphs = actor.paragraphs || [];
+    const baseOffsetMs = (actor.startMs !== undefined && actor.startMs !== null) ? actor.startMs : 250;
+    let runningTimeMs = baseOffsetMs;
+
+    if (actor.headingDialogue) {
+      actor.headingStartMs = runningTimeMs;
+      const hWords = actor.headingDialogue.trim().split(/\s+/).filter(Boolean).length;
+      const hSpeechMs = Math.max(2600, Math.ceil(hWords * 400) + 800);
+      actor.headingEndMs = actor.headingStartMs + hSpeechMs;
+      runningTimeMs = actor.headingEndMs + 350;
+    } else {
+      actor.headingStartMs = runningTimeMs;
+      runningTimeMs += 400;
+    }
+
+    paragraphs.forEach((p) => {
+      p.startMs = runningTimeMs;
+      const words = p.dialogue ? p.dialogue.trim().split(/\s+/).filter(Boolean).length : 0;
+      const speechMs = words > 0 ? Math.max(2600, Math.ceil(words * 400) + 800) : 0;
+      const activeSpan = Math.max(speechMs, 1800);
+      p.endMs = p.startMs + activeSpan;
+      runningTimeMs = p.endMs + 350;
+    });
+
+    actor.totalTimelineMs = runningTimeMs;
+  }
+
+  /**
+   * Shared helper: separates (dialogue: "...") / (dialogue) ("...") from content tokens.
+   */
+  function extractDialogueAndCleanTokens(rawTokens) {
+    let dialogue = "";
+    const clean = [];
+    for (let i = 0; i < rawTokens.length; i++) {
+      const tok = rawTokens[i].trim();
+      const tLow = tok.toLowerCase();
+      const dMatch = tok.match(/^(?:dialogue|narration|speech)\s*:\s*["']?([\s\S]+?)["']?$/i);
+      if (dMatch) {
+        dialogue = dMatch[1].trim();
+        continue;
+      }
+      if (/^(?:dialogue|narration|speech)$/i.test(tLow) && i + 1 < rawTokens.length) {
+        dialogue = rawTokens[i + 1].trim().replace(/^["']|["']$/g, "");
+        i++;
+        continue;
+      }
+      if (tok) clean.push(tok);
+    }
+    return { dialogue, clean };
+  }
+
+  /**
+   * Shared timeline builder for sequential layouts (compare, timeline, proviso, table, case).
+   */
+  function computeSequentialLayoutTimeline(actor, itemsProp = "items") {
+    if (!actor) return;
+    const list = actor[itemsProp] || [];
+    const baseOffsetMs = (actor.startMs !== undefined && actor.startMs !== null) ? actor.startMs : 250;
+    let runningTimeMs = baseOffsetMs;
+
+    if (actor.headingDialogue) {
+      actor.headingStartMs = runningTimeMs;
+      const hWords = actor.headingDialogue.trim().split(/\s+/).filter(Boolean).length;
+      const hSpeechMs = Math.max(2600, Math.ceil(hWords * 400) + 800);
+      actor.headingEndMs = actor.headingStartMs + hSpeechMs;
+      runningTimeMs = actor.headingEndMs + 350;
+    } else {
+      actor.headingStartMs = runningTimeMs;
+      runningTimeMs += 400;
+    }
+
+    list.forEach((it) => {
+      it.startMs = runningTimeMs;
+      const words = it.dialogue ? it.dialogue.trim().split(/\s+/).filter(Boolean).length : 0;
+      const speechMs = words > 0 ? Math.max(2600, Math.ceil(words * 400) + 800) : 0;
+      const activeSpan = Math.max(speechMs, 1800);
+      it.endMs = it.startMs + activeSpan;
+      runningTimeMs = it.endMs + 350;
+    });
+
+    actor.totalTimelineMs = runningTimeMs;
+  }
+
+  function parseCompareLine(line, tokens, activeCompare) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*compare(?:ison)?\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|compare|comparison)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "COMPARISON",
+        leftCol: filtered[1] || "Option A",
+        rightCol: filtered[2] || "Option B",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeCompare && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length >= 2) {
+        if (clean.length >= 3) {
+          return { isDeclaration: false, row: { basis: clean[0], left: clean[1], right: clean.slice(2).join(" "), dialogue } };
+        }
+        return { isDeclaration: false, row: { basis: "", left: clean[0], right: clean[1], dialogue } };
+      }
+    }
+    return null;
+  }
+
+  function parseTimelineLayoutLine(line, tokens, activeTimeline) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*timeline\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|timeline)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "STATUTORY TIMELINE",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeTimeline && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length >= 2) {
+        return { isDeclaration: false, milestone: { dateLabel: clean[0], text: clean.slice(1).join(" "), dialogue } };
+      } else if (clean.length === 1) {
+        return { isDeclaration: false, milestone: { dateLabel: "STEP", text: clean[0], dialogue } };
+      }
+    }
+    return null;
+  }
+
+  function parseProvisoLine(line, tokens, activeProviso) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*proviso\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|proviso)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "PROVISION, PROVISO & EXCEPTIONS",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeProviso && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length === 0) return null;
+
+      let kind = "rule";
+      let text = clean.join(" ");
+      const firstLow = clean[0].toLowerCase();
+      if (/^(?:rule|main|provision|general|section)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "rule";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:proviso|provided|condition)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "proviso";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:exception|exclusion|override|non-obstante|notwithstanding)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "exception";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:explanation|clarification|note|deeming)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "explanation";
+        text = clean.slice(1).join(" ");
+      }
+      return { isDeclaration: false, item: { kind, text, dialogue } };
+    }
+    return null;
+  }
+
+  function parseTableLine(line, tokens, activeTable) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*table\s*\)/i.test(line);
+
+    if (isDecl) {
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
+      const filtered = clean.filter(t => !/^(?:layout|shape|table)$/i.test(t));
+      const columns = bracketMatch
+        ? extractBalancedParentheses(bracketMatch[1]).map(c => c.trim()).filter(Boolean)
+        : filtered.slice(1);
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "STATUTORY RATE & THRESHOLD TABLE",
+        columns: columns.length >= 2 ? columns : ["Particulars", "Rate / Rule"],
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeTable && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length >= 1) {
+        return { isDeclaration: false, row: { cells: clean, dialogue } };
+      }
+    }
+    return null;
+  }
+
+  function parseCaseLine(line, tokens, activeCase) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*case(?:\s*law)?\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|case|case\s*law)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "CASE STUDY & JUDICIAL RULING",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeCase && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length === 0) return null;
+
+      let stage = "facts";
+      let text = clean.join(" ");
+      const firstLow = clean[0].toLowerCase();
+      if (/^(?:facts?|scenario|background)$/i.test(firstLow) && clean.length >= 2) {
+        stage = "facts";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:issue|question|dispute)$/i.test(firstLow) && clean.length >= 2) {
+        stage = "issue";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:provision|law|section|statute|application)$/i.test(firstLow) && clean.length >= 2) {
+        stage = "provision";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:held|ruling|decision|conclusion|ratio|judgment)$/i.test(firstLow) && clean.length >= 2) {
+        stage = "held";
+        text = clean.slice(1).join(" ");
+      }
+      return { isDeclaration: false, item: { stage, text, dialogue } };
+    }
+    return null;
+  }
+
+  /**
+   * 6) Flow Layout Parser (Decision / Process Flowchart)
+   *    layout (flow) (Heading) (dialogue: "...")
+   *    (step|yes|no|end) (Text...) (dialogue: "...")
+   */
+  function parseFlowLine(line, tokens, activeFlow) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*flow(?:chart)?\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|flow|flowchart)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "PROCESS & DECISION FLOW",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeFlow && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length === 0) return null;
+
+      let kind = "step";
+      let text = clean.join(" ");
+      const firstLow = clean[0].toLowerCase();
+      if (/^(?:step|decision|check|start|next)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "step";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:yes|if\s*yes|true|satisfied)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "yes";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:no|if\s*no|false|not\s*met|else)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "no";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:end|result|outcome|final)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "end";
+        text = clean.slice(1).join(" ");
+      }
+      return { isDeclaration: false, item: { kind, text, dialogue } };
+    }
+    return null;
+  }
+
+  /**
+   * 7) Formula Layout Parser (Statutory Formula / Least-of-3 Card)
+   *    layout (formula) (Heading) (Formula Expression) (dialogue: "...")
+   *    (Variable / Option) (Rule / Explanation) (dialogue: "...")
+   */
+  function parseFormulaLayoutLine(line, tokens, activeFormula) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*formula\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|formula)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "STATUTORY FORMULA",
+        formulaText: filtered[1] || filtered[0] || "Formula",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeFormula && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length >= 2) {
+        return { isDeclaration: false, item: { label: clean[0], text: clean.slice(1).join(" "), dialogue } };
+      } else if (clean.length === 1) {
+        return { isDeclaration: false, item: { label: "COMPONENT", text: clean[0], dialogue } };
+      }
+    }
+    return null;
+  }
+
+  /**
+   * 8) Trap / Amendment Layout Parser
+   *    layout (trap) (Heading) (dialogue: "...")
+   *    (trap|amendment|tip) (Text...) (dialogue: "...")
+   */
+  function parseTrapLine(line, tokens, activeTrap) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*(?:trap|alert|amendment)\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|trap|alert|amendment)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "EXAM TRAPS & AMENDMENTS",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeTrap && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length === 0) return null;
+
+      let kind = "trap";
+      let text = clean.join(" ");
+      const firstLow = clean[0].toLowerCase();
+      if (/^(?:trap|warning|mistake|pitfall|alert)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "trap";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:amendment|new|update|finance\s*act)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "amendment";
+        text = clean.slice(1).join(" ");
+      } else if (/^(?:tip|correct|rule|solution|note)$/i.test(firstLow) && clean.length >= 2) {
+        kind = "tip";
+        text = clean.slice(1).join(" ");
+      }
+      return { isDeclaration: false, item: { kind, text, dialogue } };
+    }
+    return null;
+  }
+
+  /**
+   * 9) Bento Revision Grid Layout Parser
+   *    layout (bento) (Heading) (dialogue: "...")
+   *    (Tile Title) (Tile Content...) (dialogue: "...")
+   */
+  function parseBentoLine(line, tokens, activeBento) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*(?:layout|shape)\s*\(\s*(?:bento|summary|grid)\s*\)/i.test(line);
+
+    if (isDecl) {
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(line));
+      const filtered = clean.filter(t => !/^(?:layout|shape|bento|summary|grid)$/i.test(t));
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "AT-A-GLANCE REVISION GRID",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeBento && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length >= 2) {
+        return { isDeclaration: false, item: { label: clean[0], text: clean.slice(1).join(" "), dialogue } };
+      } else if (clean.length === 1) {
+        return { isDeclaration: false, item: { label: "KEY POINT", text: clean[0], dialogue } };
+      }
+    }
+    return null;
+  }
+
+  /**
+   * 10) Proforma Computation Layout Parser (Symbolic XXX Statement)
+   *     layout (computation) (Heading) (dialogue: "...")
+   *     (+|-|x|÷|=) (Particulars) (XXX or placeholder) (dialogue: "...")
+   */
+  function parseComputationLayoutLine(line, tokens, activeComp) {
+    if (!line) return null;
+    const lower = line.toLowerCase().trim();
+    const isDecl = /^\s*layout\s*\(\s*computation\s*\)/i.test(line);
+
+    if (isDecl) {
+      const bracketMatch = line.match(/\[([\s\S]+)\]/);
+      const outside = bracketMatch ? line.replace(bracketMatch[0], "") : line;
+      const { dialogue, clean } = extractDialogueAndCleanTokens(extractBalancedParentheses(outside));
+      const filtered = clean.filter(t => !/^(?:layout|computation)$/i.test(t));
+      const cols = bracketMatch
+        ? extractBalancedParentheses(bracketMatch[1]).map(c => c.trim()).filter(Boolean)
+        : [];
+      return {
+        isDeclaration: true,
+        heading: filtered[0] || "PROFORMA COMPUTATION",
+        leftCol: cols[0] || "PARTICULARS",
+        rightCol: cols[1] || "AMOUNT (₹)",
+        headingDialogue: dialogue
+      };
+    }
+
+    if (activeComp && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
+      const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
+      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      if (clean.length === 0) return null;
+
+      let op = "+";
+      let label = "";
+      let amount = "XXX";
+      const firstLow = clean[0].toLowerCase().trim();
+      if (/^(?:\+|\-|−|×|x|\*|÷|\/|=|add|less|total|subtotal)$/i.test(firstLow)) {
+        if (firstLow === "add") op = "+";
+        else if (firstLow === "less" || firstLow === "−") op = "-";
+        else if (firstLow === "x" || firstLow === "*") op = "×";
+        else if (firstLow === "/") op = "÷";
+        else if (firstLow === "total" || firstLow === "subtotal") op = "=";
+        else op = firstLow;
+        label = clean[1] || "";
+        amount = clean[2] || "XXX";
+      } else {
+        label = clean[0];
+        amount = clean[1] || "XXX";
+      }
+      if (!label) return null;
+      return { isDeclaration: false, item: { op, label, amount, dialogue } };
+    }
+    return null;
+  }
+
+  /**
    * Pixel-accurate word wrapping for text lines within mind map cards
    */
   function wrapMindMapText(ctx, text, maxW, font) {
@@ -2103,8 +2762,8 @@
           subtitleDelayMs: parsedHeading.subtitleDelayMs || 450
         };
 
-        // Wipe any previous actors on this slide and lock out future ones
-        currentScene.actors = [headingActor];
+        // Add heading actor to this slide (does NOT wipe other actors)
+        currentScene.actors.unshift(headingActor);
         currentScene.hasHeading = true;
         if (parsedHeading.dialogueText && !currentScene.dialogue) {
           currentScene.dialogue = parsedHeading.dialogueText;
@@ -2117,10 +2776,7 @@
         continue;
       }
 
-      // If slide already has a heading shape, enforce exclusivity by skipping all other shapes
-      if (currentScene.hasHeading) {
-        continue;
-      }
+      // Heading and other shapes can coexist on the same slide — no exclusivity enforced
 
       // 1A. Check for single calculation / formula: shape (calculation (single)) [ ... ]
       const parsedSingle = parseCalculationSingleLine(line);
@@ -2146,7 +2802,8 @@
       }
 
       // 1B. Check for multi-line calculation shape: shape (calculation (multiple)) (sign) (text) (amount)
-      const parsedCalc = parseCalculationLine(line, tokens);
+      const activeCompForCalc = currentScene.actors.length > 0 && currentScene.actors[currentScene.actors.length - 1].isComputationLayout;
+      const parsedCalc = (activeCompForCalc && !line.toLowerCase().trim().startsWith("shape")) ? null : parseCalculationLine(line, tokens);
       if (parsedCalc) {
         let calcActor = null;
         if (currentScene.actors.length > 0) {
@@ -2188,6 +2845,8 @@
             currency: amtData.currency,
             dialogue: parsedCalc.dialogue || ""
           });
+        } else if (parsedCalc.headingText) {
+          calcActor.textLabel = parsedCalc.headingText;
         }
         continue;
       }
@@ -2290,6 +2949,232 @@
           if (parsedList.item) {
             activeList.items.push(parsedList.item);
           }
+          continue;
+        }
+      }
+
+      // 1D-bis. Check for Para layout: layout (para) (Heading) (dialogue: "...") followed by (Text) (dialogue: "...")
+      let activePara = null;
+      if (currentScene.actors.length > 0) {
+        const last = currentScene.actors[currentScene.actors.length - 1];
+        if (last && last.isPara) {
+          activePara = last;
+        }
+      }
+
+      const parsedPara = parseParaLine(line, tokens, activePara);
+      if (parsedPara) {
+        if (parsedPara.isDeclaration || !activePara) {
+          const paraActor = {
+            shapeId: lineShapeId,
+            shapeType: "para",
+            shapeCategory: "layout",
+            isPara: true,
+            textLabel: parsedPara.heading || "STATUTORY EXPLANATION",
+            heading: parsedPara.heading || "STATUTORY EXPLANATION",
+            headingDialogue: parsedPara.headingDialogue || "",
+            icon: "fileText",
+            accent: "indigo",
+            startPos: { x: 640, y: 360 },
+            intro: "fade",
+            motion: { hasMotion: false },
+            paragraphs: parsedPara.paragraphs ? [...parsedPara.paragraphs] : []
+          };
+          currentScene.actors.push(paraActor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) {
+            currentScene.tab_title = paraActor.heading;
+          }
+          continue;
+        } else if (parsedPara.paragraph) {
+          activePara.paragraphs.push(parsedPara.paragraph);
+          continue;
+        }
+      }
+
+      // 1D-ter. Check for Compare, Timeline, Proviso, Table, Case layouts
+      const lastLayoutActor = currentScene.actors.length > 0 ? currentScene.actors[currentScene.actors.length - 1] : null;
+
+      const parsedCompare = parseCompareLine(line, tokens, (lastLayoutActor && lastLayoutActor.isCompare) ? lastLayoutActor : null);
+      if (parsedCompare) {
+        if (parsedCompare.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "compare", shapeCategory: "layout", isCompare: true,
+            textLabel: parsedCompare.heading, heading: parsedCompare.heading,
+            leftCol: parsedCompare.leftCol, rightCol: parsedCompare.rightCol,
+            headingDialogue: parsedCompare.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedCompare.row && lastLayoutActor && lastLayoutActor.isCompare) {
+          lastLayoutActor.items.push(parsedCompare.row);
+          continue;
+        }
+      }
+
+      const parsedTimelineL = parseTimelineLayoutLine(line, tokens, (lastLayoutActor && lastLayoutActor.isTimelineLayout) ? lastLayoutActor : null);
+      if (parsedTimelineL) {
+        if (parsedTimelineL.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "timeline_layout", shapeCategory: "layout", isTimelineLayout: true,
+            textLabel: parsedTimelineL.heading, heading: parsedTimelineL.heading,
+            headingDialogue: parsedTimelineL.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedTimelineL.milestone && lastLayoutActor && lastLayoutActor.isTimelineLayout) {
+          lastLayoutActor.items.push(parsedTimelineL.milestone);
+          continue;
+        }
+      }
+
+      const parsedProviso = parseProvisoLine(line, tokens, (lastLayoutActor && lastLayoutActor.isProviso) ? lastLayoutActor : null);
+      if (parsedProviso) {
+        if (parsedProviso.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "proviso", shapeCategory: "layout", isProviso: true,
+            textLabel: parsedProviso.heading, heading: parsedProviso.heading,
+            headingDialogue: parsedProviso.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedProviso.item && lastLayoutActor && lastLayoutActor.isProviso) {
+          lastLayoutActor.items.push(parsedProviso.item);
+          continue;
+        }
+      }
+
+      const parsedTable = parseTableLine(line, tokens, (lastLayoutActor && lastLayoutActor.isTable) ? lastLayoutActor : null);
+      if (parsedTable) {
+        if (parsedTable.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "table", shapeCategory: "layout", isTable: true,
+            textLabel: parsedTable.heading, heading: parsedTable.heading,
+            columns: parsedTable.columns || ["Particulars", "Rate / Rule"],
+            headingDialogue: parsedTable.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedTable.row && lastLayoutActor && lastLayoutActor.isTable) {
+          lastLayoutActor.items.push(parsedTable.row);
+          continue;
+        }
+      }
+
+      const parsedCase = parseCaseLine(line, tokens, (lastLayoutActor && lastLayoutActor.isCase) ? lastLayoutActor : null);
+      if (parsedCase) {
+        if (parsedCase.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "case", shapeCategory: "layout", isCase: true,
+            textLabel: parsedCase.heading, heading: parsedCase.heading,
+            headingDialogue: parsedCase.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedCase.item && lastLayoutActor && lastLayoutActor.isCase) {
+          lastLayoutActor.items.push(parsedCase.item);
+          continue;
+        }
+      }
+
+      const parsedFlow = parseFlowLine(line, tokens, (lastLayoutActor && lastLayoutActor.isFlow) ? lastLayoutActor : null);
+      if (parsedFlow) {
+        if (parsedFlow.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "flow", shapeCategory: "layout", isFlow: true,
+            textLabel: parsedFlow.heading, heading: parsedFlow.heading,
+            headingDialogue: parsedFlow.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedFlow.item && lastLayoutActor && lastLayoutActor.isFlow) {
+          lastLayoutActor.items.push(parsedFlow.item);
+          continue;
+        }
+      }
+
+      const parsedFormulaL = parseFormulaLayoutLine(line, tokens, (lastLayoutActor && lastLayoutActor.isFormulaLayout) ? lastLayoutActor : null);
+      if (parsedFormulaL) {
+        if (parsedFormulaL.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "formula", shapeCategory: "layout", isFormulaLayout: true,
+            textLabel: parsedFormulaL.heading, heading: parsedFormulaL.heading,
+            formulaText: parsedFormulaL.formulaText || "",
+            headingDialogue: parsedFormulaL.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedFormulaL.item && lastLayoutActor && lastLayoutActor.isFormulaLayout) {
+          lastLayoutActor.items.push(parsedFormulaL.item);
+          continue;
+        }
+      }
+
+      const parsedTrap = parseTrapLine(line, tokens, (lastLayoutActor && lastLayoutActor.isTrap) ? lastLayoutActor : null);
+      if (parsedTrap) {
+        if (parsedTrap.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "trap", shapeCategory: "layout", isTrap: true,
+            textLabel: parsedTrap.heading, heading: parsedTrap.heading,
+            headingDialogue: parsedTrap.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedTrap.item && lastLayoutActor && lastLayoutActor.isTrap) {
+          lastLayoutActor.items.push(parsedTrap.item);
+          continue;
+        }
+      }
+
+      const parsedBento = parseBentoLine(line, tokens, (lastLayoutActor && lastLayoutActor.isBento) ? lastLayoutActor : null);
+      if (parsedBento) {
+        if (parsedBento.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "bento", shapeCategory: "layout", isBento: true,
+            textLabel: parsedBento.heading, heading: parsedBento.heading,
+            headingDialogue: parsedBento.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedBento.item && lastLayoutActor && lastLayoutActor.isBento) {
+          lastLayoutActor.items.push(parsedBento.item);
+          continue;
+        }
+      }
+
+      const parsedCompL = parseComputationLayoutLine(line, tokens, (lastLayoutActor && lastLayoutActor.isComputationLayout) ? lastLayoutActor : null);
+      if (parsedCompL) {
+        if (parsedCompL.isDeclaration) {
+          const actor = {
+            shapeId: lineShapeId, shapeType: "computation_layout", shapeCategory: "layout", isComputationLayout: true,
+            textLabel: parsedCompL.heading, heading: parsedCompL.heading,
+            leftCol: parsedCompL.leftCol || "PARTICULARS",
+            rightCol: parsedCompL.rightCol || "AMOUNT (₹)",
+            headingDialogue: parsedCompL.headingDialogue || "",
+            startPos: { x: 640, y: 360 }, intro: "fade", motion: { hasMotion: false }, items: []
+          };
+          currentScene.actors.push(actor);
+          if (!currentScene.tab_title || currentScene.tab_title.includes("Scene ")) currentScene.tab_title = actor.heading;
+          continue;
+        } else if (parsedCompL.item && lastLayoutActor && lastLayoutActor.isComputationLayout) {
+          lastLayoutActor.items.push(parsedCompL.item);
           continue;
         }
       }
@@ -2456,77 +3341,67 @@
       story_summary: "Live choreographed animation generated from custom natural text prompts.",
       hide_chrome: true,
       scenes: scenes.map((sc, sIdx) => {
-        // Enforce slide exclusivity: if a heading exists on this scene, keep ONLY the heading actor
-        const isHeadingScene = sc.hasHeading || sc.actors.some(a => a.isHeading);
-        if (isHeadingScene) {
-          sc.actors = sc.actors.filter(a => a.isHeading).slice(0, 1);
-        } else {
-          // Sort actors on this slide by explicit numeric shapeId if any are present
-          if (sc.actors.some(a => a.shapeId !== undefined && a.shapeId !== null)) {
-            sc.actors.sort((a, b) => {
-              const idA = (a.shapeId !== undefined && a.shapeId !== null && !isNaN(a.shapeId)) ? Number(a.shapeId) : 9999;
-              const idB = (b.shapeId !== undefined && b.shapeId !== null && !isNaN(b.shapeId)) ? Number(b.shapeId) : 9999;
-              return idA - idB;
-            });
-          }
-
-          // Resolve Pop-Up Origin coordinates based on anchor shape
-          sc.actors.forEach(actor => {
-            if (actor.popup && actor.popup.anchorId !== undefined && actor.popup.anchorId !== null) {
-              const anchorActor = sc.actors.find(a => String(a.shapeId) === String(actor.popup.anchorId) && a !== actor);
-              if (anchorActor && anchorActor.startPos) {
-                const anchorX = anchorActor.startPos.x;
-                const anchorY = anchorActor.startPos.y;
-                const dir = (actor.popup.direction || "right").toLowerCase();
-                let fromX = anchorX + 90;
-                let fromY = anchorY;
-
-                if (dir === "left") {
-                  fromX = anchorX - 90;
-                  fromY = anchorY;
-                } else if (dir === "top" || dir === "above" || dir === "up") {
-                  fromX = anchorX;
-                  fromY = anchorY - 80;
-                } else if (dir === "bottom" || dir === "below" || dir === "down") {
-                  fromX = anchorX;
-                  fromY = anchorY + 80;
-                } else {
-                  // "right"
-                  fromX = anchorX + 90;
-                  fromY = anchorY;
-                }
-
-                actor.popup.from = { x: fromX, y: fromY };
-                actor.popup.to = { ...(actor.startPos || { x: 640, y: 360 }) };
-                actor.popup.durationMs = 950;
-                actor.popup.active = true;
-              }
-            }
+        // Sort actors by shapeId if any are numbered (applies to all slides, including heading slides)
+        if (sc.actors.some(a => a.shapeId !== undefined && a.shapeId !== null)) {
+          sc.actors.sort((a, b) => {
+            if (a.isHeading && !b.isHeading) return -1;
+            if (!a.isHeading && b.isHeading) return 1;
+            const idA = (a.shapeId !== undefined && a.shapeId !== null && !isNaN(a.shapeId)) ? Number(a.shapeId) : 9999;
+            const idB = (b.shapeId !== undefined && b.shapeId !== null && !isNaN(b.shapeId)) ? Number(b.shapeId) : 9999;
+            return idA - idB;
           });
         }
 
+        // Resolve Pop-Up Origin coordinates based on anchor shape
+        sc.actors.forEach(actor => {
+          if (actor.popup && actor.popup.anchorId !== undefined && actor.popup.anchorId !== null) {
+            const anchorActor = sc.actors.find(a => String(a.shapeId) === String(actor.popup.anchorId) && a !== actor);
+            if (anchorActor && anchorActor.startPos) {
+              const anchorX = anchorActor.startPos.x;
+              const anchorY = anchorActor.startPos.y;
+              const dir = (actor.popup.direction || "right").toLowerCase();
+              let fromX = anchorX + 90;
+              let fromY = anchorY;
+
+              if (dir === "left") {
+                fromX = anchorX - 90;
+                fromY = anchorY;
+              } else if (dir === "top" || dir === "above" || dir === "up") {
+                fromX = anchorX;
+                fromY = anchorY - 80;
+              } else if (dir === "bottom" || dir === "below" || dir === "down") {
+                fromX = anchorX;
+                fromY = anchorY + 80;
+              } else {
+                // "right"
+                fromX = anchorX + 90;
+                fromY = anchorY;
+              }
+
+              actor.popup.from = { x: fromX, y: fromY };
+              actor.popup.to = { ...(actor.startPos || { x: 640, y: 360 }) };
+              actor.popup.durationMs = 950;
+              actor.popup.active = true;
+            }
+          }
+        });
+
         let durationMs;
         let voiceCues = [];
-        if (isHeadingScene) {
-          const headingActor = sc.actors[0];
-          const words = sc.dialogue ? sc.dialogue.trim().split(/\s+/).filter(Boolean).length : 0;
-          const speechNeededMs = words > 0 ? (Math.ceil((words * 360) / 0.70) + 1200) : 0;
-          const defaultHeadingDur = Math.max(6500, speechNeededMs);
-          durationMs = (headingActor && headingActor.slideDurationMs) ? headingActor.slideDurationMs : defaultHeadingDur;
-          if (headingActor && headingActor.dialogue) {
-            voiceCues.push({
-              id: `s${sIdx}_heading`,
-              startMs: headingActor.startMs || 0,
-              dialogue: headingActor.dialogue,
-              label: headingActor.titleText || "Heading"
-            });
-          }
-        } else {
+        // ALL slides (including those with a heading) now use the full actor timeline.
+        // The heading actor is drawn as a banner and does not consume the whole slide's time budget.
+        {
           // Compute sequential actor timeline:
-          // In a slide, don't show every shape at once!
-          // Next shape only appears after the dialogue voice of previous shape is complete.
+          // heading actor gets startMs=0, then other actors stagger in sequence.
           let runningMs = 250;
           sc.actors.forEach((actor, aIdx) => {
+            // Heading actor appears immediately and stays for the whole slide — no time budget consumed
+            if (actor.isHeading) {
+              actor.startMs = 0;
+              actor.endMs = 0;
+              return;
+            }
+
             actor.startMs = runningMs;
 
             if (actor.isChecklist) {
@@ -2545,6 +3420,20 @@
 
             if (actor.isMindMap) {
               computeMindMapTimeline(actor);
+              actor.endMs = actor.totalTimelineMs || (actor.startMs + 3500);
+              runningMs = actor.endMs + 350;
+              return;
+            }
+
+            if (actor.isPara) {
+              computeParaTimeline(actor);
+              actor.endMs = actor.totalTimelineMs || (actor.startMs + 3500);
+              runningMs = actor.endMs + 350;
+              return;
+            }
+
+            if (actor.isCompare || actor.isTimelineLayout || actor.isProviso || actor.isTable || actor.isCase || actor.isFlow || actor.isFormulaLayout || actor.isTrap || actor.isBento || actor.isComputationLayout) {
+              computeSequentialLayoutTimeline(actor, "items");
               actor.endMs = actor.totalTimelineMs || (actor.startMs + 3500);
               runningMs = actor.endMs + 350;
               return;
@@ -2632,6 +3521,26 @@
                   }
                 });
               }
+            } else if (actor.isPara || actor.isCompare || actor.isTimelineLayout || actor.isProviso || actor.isTable || actor.isCase || actor.isFlow || actor.isFormulaLayout || actor.isTrap || actor.isBento || actor.isComputationLayout) {
+              if (actor.headingDialogue) {
+                voiceCues.push({
+                  id: `s${sIdx}_a${aIdx}_layout_heading`,
+                  startMs: actor.headingStartMs || actor.startMs || 0,
+                  dialogue: actor.headingDialogue,
+                  label: actor.heading || "Heading"
+                });
+              }
+              const seqList = actor.paragraphs || actor.items || [];
+              seqList.forEach((it, idx) => {
+                if (it.dialogue) {
+                  voiceCues.push({
+                    id: `s${sIdx}_a${aIdx}_item_${idx}`,
+                    startMs: it.startMs,
+                    dialogue: it.dialogue,
+                    label: it.basis || it.dateLabel || it.kind || it.stage || `Item ${idx + 1}`
+                  });
+                }
+              });
             } else if (actor.isCalculation) {
               if (actor.items) {
                 actor.items.forEach((it, iIdx) => {
@@ -2685,7 +3594,6 @@
           const requiredActiveMs = Math.max(maxActorEndMs + 800, runningMs, 3200);
           durationMs = Math.max(5000, Math.ceil(requiredActiveMs / 0.65), speechNeededMs);
         }
-
         return {
           id: sIdx + 1,
           tab_title: sc.tab_title || `Scene ${sIdx + 1}`,
@@ -3792,7 +4700,7 @@
    * color-coded row containers (+ emerald, - crimson, = executive midnight indigo),
    * live counting odometer roll, and pixel-perfect statutory double underline.
    */
-  function drawCalculationMultipleShape(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+  function drawCalculationMultipleShape(ctx, actor, timeMs, durationMs, themeColors, isSettle, isSolo = false) {
     if (!actor.totalTimelineMs) {
       computeCalculationMultipleTimeline(actor);
     }
@@ -3800,30 +4708,48 @@
     const n = items.length;
     if (n === 0) return;
 
-    const rowH = 50;
-    const rowGap = 7;
-    const headH = 50;
-    const padTop = 12;
-    const padB = 14;
-    const cardH = headH + padTop + (n * rowH) + ((n - 1) * rowGap) + padB;
-
-    // Measure maximum text width for dynamic card sizing
-    ctx.font = "700 13.5px 'Plus Jakarta Sans', sans-serif";
-    let maxTextW = 180;
-    items.forEach(it => {
-      const w = ctx.measureText(it.text || "").width;
-      if (w > maxTextW) maxTextW = w;
-    });
-
-    const cardW = Math.max(510, Math.min(640, maxTextW + 280));
-
-    // Clamp coordinates to stay completely within the 1280x720 canvas with 36px margin
     const STAGE_W = 1280;
     const STAGE_H = 720;
+    const hasHeading = actor.textLabel && actor.textLabel !== "Statutory Computation";
+    const hasAnyTotal = items.some(it => it.sign === "=" || it.signType === "total" || it.sign === "total");
+
+    let rowH = 48;
+    let rowGap = 4;
+    let headH = hasHeading ? 54 : 16;
+    let padTop = 10;
+    let padB = 18;
+    let totalExtraGap = hasAnyTotal ? 8 : 0;
+    let cardW, cardH, uiScale = 1.0;
+
+    if (isSolo) {
+      // Solo calculation shape on slide: cover 80% of the 1280x720 presentation screen (1024 x 576)
+      cardW = Math.round(STAGE_W * 0.80);
+      cardH = Math.round(STAGE_H * 0.80);
+      headH = hasHeading ? 74 : 24;
+      padTop = 16;
+      padB = 24;
+      rowGap = 8;
+      totalExtraGap = hasAnyTotal ? 14 : 0;
+      const availRowH = cardH - headH - padTop - padB - ((n - 1) * rowGap) - totalExtraGap;
+      rowH = Math.max(34, Math.floor(availRowH / n));
+      uiScale = Math.min(1.42, Math.max(0.95, rowH / 52));
+    } else {
+      cardH = headH + padTop + (n * rowH) + ((n - 1) * rowGap) + totalExtraGap + padB;
+      // Measure maximum text width for dynamic card sizing
+      ctx.font = "600 14px 'Plus Jakarta Sans', sans-serif";
+      let maxTextW = 200;
+      items.forEach(it => {
+        const w = ctx.measureText(it.text || "").width;
+        if (w > maxTextW) maxTextW = w;
+      });
+      cardW = Math.max(540, Math.min(680, maxTextW + 270));
+    }
+
+    // Clamp coordinates to stay completely within the 1280x720 canvas with 36px margin
     const margin = 36;
 
-    let cx = actor.startPos.x;
-    let cy = actor.startPos.y;
+    let cx = isSolo ? (STAGE_W / 2) : actor.startPos.x;
+    let cy = isSolo ? (STAGE_H / 2) : actor.startPos.y;
 
     if (cx - cardW / 2 < margin) {
       cx = margin + cardW / 2;
@@ -3842,13 +4768,13 @@
 
     const cardX = -cardW / 2;
     const cardY = -cardH / 2;
-    const cardRadius = 18;
+    const cardRadius = 20;
 
-    // 1. Outer Card Container (with soft luxury shadow)
+    // 1. Outer Card Container (with refined multi-layered editorial shadow)
     ctx.save();
-    ctx.shadowColor = "rgba(15, 23, 42, 0.09)";
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 8;
+    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 12;
 
     ctx.fillStyle = "#FFFFFF";
     ctx.beginPath();
@@ -3856,102 +4782,50 @@
     ctx.fill();
     ctx.restore();
 
-    // Crisp Card Border
+    // Delicate Crisp Card Border
     ctx.strokeStyle = "#E2E8F0";
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(cardX, cardY, cardW, cardH, cardRadius);
     ctx.stroke();
 
-    // 2. Top Vibrant Gradient Accent Ribbon
+    // 2. Subtle Executive Top Accent Bar (Slate -> Indigo)
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(cardX, cardY, cardW, 5, [cardRadius, cardRadius, 0, 0]);
+    ctx.roundRect(cardX, cardY, cardW, 3.5, [cardRadius, cardRadius, 0, 0]);
     ctx.clip();
     const topRibbon = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY);
-    topRibbon.addColorStop(0, "#4F46E5");   // Royal Indigo
-    topRibbon.addColorStop(0.35, "#06B6D4"); // Electric Cyan
-    topRibbon.addColorStop(0.70, "#10B981"); // Vivid Emerald
-    topRibbon.addColorStop(1.00, "#F59E0B"); // Warm Amber
+    topRibbon.addColorStop(0, "#0F172A");
+    topRibbon.addColorStop(0.5, "#334155");
+    topRibbon.addColorStop(1, "#4F46E5");
     ctx.fillStyle = topRibbon;
-    ctx.fillRect(cardX, cardY, cardW, 5);
+    ctx.fillRect(cardX, cardY, cardW, 3.5);
     ctx.restore();
 
-    // 3. Card Header Banner
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(cardX, cardY + 5, cardW, headH - 5, [0, 0, 0, 0]);
-    ctx.clip();
+    // 3. Custom Heading (if provided via prompt)
+    if (hasHeading) {
+      const headFontSize = Math.round(13.5 * uiScale);
+      ctx.font = `700 ${headFontSize}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(actor.textLabel.toUpperCase(), cardX + cardW / 2, cardY + Math.round(headH * 0.45));
 
-    const headGrad = ctx.createLinearGradient(cardX, cardY + 5, cardX, cardY + headH);
-    headGrad.addColorStop(0, "#FAFBFD");
-    headGrad.addColorStop(1, "#F1F5F9");
-    ctx.fillStyle = headGrad;
-    ctx.fillRect(cardX, cardY + 5, cardW, headH - 5);
-    ctx.restore();
+      // Short centered accent rule under title
+      const ruleW = Math.round(36 * uiScale);
+      ctx.fillStyle = "#4F46E5";
+      ctx.beginPath();
+      ctx.roundRect(cardX + cardW / 2 - ruleW / 2, cardY + Math.round(headH * 0.72), ruleW, 2.5, 1.25);
+      ctx.fill();
 
-    // Bottom hairline separator under header
-    ctx.strokeStyle = "#E2E8F0";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cardX, cardY + headH);
-    ctx.lineTo(cardX + cardW, cardY + headH);
-    ctx.stroke();
-
-    // Header Icon (Calculator in colorful squircle badge)
-    const iconBadgeX = cardX + 16;
-    const iconBadgeY = cardY + 11;
-    const iconBadgeW = 28;
-    const iconBadgeH = 28;
-    const iconGrad = ctx.createLinearGradient(iconBadgeX, iconBadgeY, iconBadgeX + iconBadgeW, iconBadgeY + iconBadgeH);
-    iconGrad.addColorStop(0, "#6366F1");
-    iconGrad.addColorStop(1, "#4338CA");
-    ctx.fillStyle = iconGrad;
-    ctx.beginPath();
-    ctx.roundRect(iconBadgeX, iconBadgeY, iconBadgeW, iconBadgeH, 8);
-    ctx.fill();
-
-    if (window.ICONS) {
-      window.ICONS.draw(ctx, "calculator", iconBadgeX + iconBadgeW / 2, iconBadgeY + iconBadgeH / 2, 16, "#FFFFFF");
+      // Delicate full-width hairline divider
+      ctx.strokeStyle = "#F1F5F9";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cardX + (isSolo ? 32 : 20), cardY + headH);
+      ctx.lineTo(cardX + cardW - (isSolo ? 32 : 20), cardY + headH);
+      ctx.stroke();
     }
-
-    // Header Title & Statutory Subtitle
-    ctx.font = "800 13px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillStyle = "#0F172A";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText("STATUTORY COMPUTATION", cardX + 54, cardY + 20);
-
-    ctx.font = "700 9.5px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "#64748B";
-    ctx.fillText("STATUTORY AUDIT SCHEDULE", cardX + 54, cardY + 35);
-
-    // Live Items badge on right with active emerald dot
-    const badgeText = `${n} LINE ${n === 1 ? 'ITEM' : 'ITEMS'}`;
-    ctx.font = "700 10.5px 'JetBrains Mono', monospace";
-    const bW = ctx.measureText(badgeText).width + 26;
-    const bX = cardX + cardW - bW - 16;
-    const bY = cardY + 14;
-    const bH = 22;
-
-    ctx.fillStyle = "#EEF2FF";
-    ctx.strokeStyle = "#C7D2FE";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(bX, bY, bW, bH, 11);
-    ctx.fill();
-    ctx.stroke();
-
-    // Emerald status dot
-    ctx.fillStyle = "#10B981";
-    ctx.beginPath();
-    ctx.arc(bX + 11, bY + bH / 2, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#4338CA";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText(badgeText, bX + 20, bY + bH / 2);
 
     // 4. Render Each Calculation Row Container
     const staggerStepMs = 1100;
@@ -3969,7 +4843,7 @@
         tRow = Math.min(1.0, Math.max(0.0, (timeMs - itemStartMs) / itemDurMs));
       }
 
-      // Entrance animation: Fade + Pop for Sign and Text
+      // Entrance animation: Smooth Fade + Subtle Lift
       const popT = isSettle ? 1.0 : Math.min(1.0, tRow / 0.55);
       const rowAlpha = isSettle ? 1.0 : popT;
       const rowScale = isSettle ? 1.0 : window.TWEEN.ease.easeOutBack(popT);
@@ -3978,150 +4852,120 @@
       // Counting animation for Amount
       const countT = isSettle ? 1.0 : window.TWEEN.ease.easeOutCubic(tRow);
 
-      const rowX = cardX + 12;
-      const rowW = cardW - 24;
-      const ry = cardY + headH + padTop + (i * (rowH + rowGap));
-      const rowMidY = ry + rowH / 2;
-
       const isTotal = it.sign === "=" || it.signType === "total" || it.sign === "total";
       const isAdd = it.sign === "+" || it.signType === "add";
       const isDeduct = it.sign === "−" || it.sign === "-" || it.signType === "deduct";
       const isMultiply = it.sign === "×" || it.sign === "*" || it.sign === "x" || it.signType === "multiply";
 
+      const rowPadX = isSolo ? 32 : 20;
+      const rowX = cardX + rowPadX;
+      const rowW = cardW - (rowPadX * 2);
+      const extraY = isTotal ? totalExtraGap : 0;
+      const ry = cardY + headH + padTop + (i * (rowH + rowGap)) + extraY;
+      const rowMidY = ry + rowH / 2;
+
       ctx.save();
       ctx.globalAlpha = rowAlpha;
 
-      // 4A. Distinct Row Background Pill & Accent Border
+      // 4A. Row Styling: Clean Editorial Ledger vs Executive Total Bar
       if (isTotal) {
-        // Executive Royal Indigo/Midnight Gradient Card for Total Result
+        // Deep Midnight Obsidian Bar for Total Result
         ctx.save();
-        ctx.shadowColor = "rgba(49, 46, 129, 0.25)";
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 3;
+        ctx.shadowColor = "rgba(15, 23, 42, 0.18)";
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 4;
 
         const totalGrad = ctx.createLinearGradient(rowX, ry, rowX + rowW, ry + rowH);
-        totalGrad.addColorStop(0, "#1E1B4B");
-        totalGrad.addColorStop(1, "#312E81");
+        totalGrad.addColorStop(0, "#0F172A");
+        totalGrad.addColorStop(1, "#1E293B");
         ctx.fillStyle = totalGrad;
         ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
+        ctx.roundRect(rowX, ry, rowW, rowH, 12);
         ctx.fill();
         ctx.restore();
 
-        // Glowing border
-        ctx.strokeStyle = "rgba(129, 140, 248, 0.45)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.stroke();
-
-        // Left vertical glowing accent bar
-        const leftAccGrad = ctx.createLinearGradient(rowX, ry + 6, rowX, ry + rowH - 6);
-        leftAccGrad.addColorStop(0, "#818CF8");
-        leftAccGrad.addColorStop(1, "#38BDF8");
-        ctx.fillStyle = leftAccGrad;
-        ctx.beginPath();
-        ctx.roundRect(rowX + 2.5, ry + 6, 4, rowH - 12, 2);
-        ctx.fill();
-      } else if (isAdd) {
-        // Soft Emerald Tint Card
-        const addGrad = ctx.createLinearGradient(rowX, ry, rowX + rowW, ry);
-        addGrad.addColorStop(0, "rgba(16, 185, 129, 0.10)");
-        addGrad.addColorStop(1, "rgba(16, 185, 129, 0.02)");
-        ctx.fillStyle = addGrad;
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(16, 185, 129, 0.25)";
+        // Subtle inner rim highlight
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
+        ctx.roundRect(rowX, ry, rowW, rowH, 12);
         ctx.stroke();
-
-        // Left vertical emerald bar
-        ctx.fillStyle = "#10B981";
-        ctx.beginPath();
-        ctx.roundRect(rowX + 2.5, ry + 6, 4, rowH - 12, 2);
-        ctx.fill();
-      } else if (isDeduct) {
-        // Soft Crimson/Rose Tint Card
-        const deductGrad = ctx.createLinearGradient(rowX, ry, rowX + rowW, ry);
-        deductGrad.addColorStop(0, "rgba(239, 68, 68, 0.08)");
-        deductGrad.addColorStop(1, "rgba(239, 68, 68, 0.015)");
-        ctx.fillStyle = deductGrad;
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(239, 68, 68, 0.22)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.stroke();
-
-        // Left vertical crimson bar
-        ctx.fillStyle = "#EF4444";
-        ctx.beginPath();
-        ctx.roundRect(rowX + 2.5, ry + 6, 4, rowH - 12, 2);
-        ctx.fill();
-      } else if (isMultiply) {
-        // Soft Amber Tint Card
-        const multGrad = ctx.createLinearGradient(rowX, ry, rowX + rowW, ry);
-        multGrad.addColorStop(0, "rgba(245, 158, 11, 0.08)");
-        multGrad.addColorStop(1, "rgba(245, 158, 11, 0.015)");
-        ctx.fillStyle = multGrad;
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(245, 158, 11, 0.22)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.stroke();
-
-        // Left vertical amber bar
-        ctx.fillStyle = "#F59E0B";
-        ctx.beginPath();
-        ctx.roundRect(rowX + 2.5, ry + 6, 4, rowH - 12, 2);
-        ctx.fill();
       } else {
-        // Neutral Slate Card
-        ctx.fillStyle = "rgba(248, 250, 252, 0.85)";
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.fill();
-
-        ctx.strokeStyle = "#E2E8F0";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(rowX, ry, rowW, rowH, 10);
-        ctx.stroke();
-
-        ctx.fillStyle = "#94A3B8";
-        ctx.beginPath();
-        ctx.roundRect(rowX + 2.5, ry + 6, 4, rowH - 12, 2);
-        ctx.fill();
+        // Subtle hairline divider between regular ledger items (skip after last non-total before total)
+        const nextIt = items[i + 1];
+        const nextIsTotal = nextIt && (nextIt.sign === "=" || nextIt.signType === "total" || nextIt.sign === "total");
+        if (i < n - 1 && !nextIsTotal) {
+          ctx.strokeStyle = "#F1F5F9";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(rowX + 8, ry + rowH + rowGap / 2);
+          ctx.lineTo(rowX + rowW - 8, ry + rowH + rowGap / 2);
+          ctx.stroke();
+        }
       }
 
-      // 4B. Row Content Container with Pop scale & offset
+      // 4B. Row Content Container with smooth offset
       ctx.save();
       ctx.translate(0, rowOffsetY);
 
-      // Left Sign Badge
-      const glyphRadius = 13;
-      const glyphX = rowX + 24;
-      drawSignBadge(ctx, it.sign, it.signType, glyphX, rowMidY, glyphRadius, rowScale);
+      // Refined Flat Tinted Sign Pill (No harsh neon glow)
+      const glyphRadius = 11.5 * uiScale;
+      const glyphX = rowX + Math.round(20 * uiScale);
+      ctx.save();
+      ctx.translate(glyphX, rowMidY);
+      if (rowScale !== 1.0) ctx.scale(rowScale, rowScale);
 
-      // Middle Text Label (Fade & Pop)
-      ctx.font = isTotal ? "800 14px 'Plus Jakarta Sans', sans-serif" : "600 13.5px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = isTotal ? "#F8FAFC" : "#0F172A";
+      let pillFill = "#F1F5F9";
+      let pillStroke = "#CBD5E1";
+      let glyphColor = "#475569";
+      let signChar = it.sign || "+";
+
+      if (isTotal) {
+        pillFill = "rgba(255, 255, 255, 0.12)";
+        pillStroke = "rgba(255, 255, 255, 0.24)";
+        glyphColor = "#F8FAFC";
+        signChar = "=";
+      } else if (isAdd) {
+        pillFill = "#ECFDF5";
+        pillStroke = "#A7F3D0";
+        glyphColor = "#059669";
+        signChar = "+";
+      } else if (isDeduct) {
+        pillFill = "#FFF1F2";
+        pillStroke = "#FECDD3";
+        glyphColor = "#E11D48";
+        signChar = "−";
+      } else if (isMultiply) {
+        pillFill = "#FFFBEB";
+        pillStroke = "#FDE68A";
+        glyphColor = "#D97706";
+        signChar = "×";
+      }
+
+      ctx.fillStyle = pillFill;
+      ctx.strokeStyle = pillStroke;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, glyphRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = `700 ${Math.round(13.5 * uiScale)}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.fillStyle = glyphColor;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(signChar, 0, 0.5);
+      ctx.restore();
+
+      // Middle Text Label
+      const labelFontSize = Math.round((isTotal ? 14.5 : 14) * uiScale);
+      ctx.font = `${isTotal ? 700 : 600} ${labelFontSize}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.fillStyle = isTotal ? "#F8FAFC" : "#1E293B";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(it.text || "", rowX + 48, rowMidY);
+      ctx.fillText(it.text || "", rowX + Math.round(44 * uiScale), rowMidY);
 
-      // 4C. Right Amount Container & Display with Counting Animation
+      // 4C. Right Amount Display with Counting Animation (Clean Tabular Alignment)
       let displayedAmtStr = "";
       if (it.num !== null && !isNaN(it.num)) {
         const currentCount = Math.round(it.num * countT);
@@ -4130,68 +4974,40 @@
         displayedAmtStr = it.rawAmount || "";
       }
 
-      // Amount font & chip container
-      ctx.font = isTotal ? "800 15.5px 'JetBrains Mono', monospace" : "800 14.5px 'JetBrains Mono', monospace";
+      const amtFontSize = Math.round((isTotal ? 16 : 14.5) * uiScale);
+      ctx.font = `${isTotal ? 800 : 700} ${amtFontSize}px 'JetBrains Mono', monospace`;
       const amtTextW = ctx.measureText(displayedAmtStr).width;
-      const chipPadH = 14;
-      const chipW = amtTextW + (chipPadH * 2);
-      const chipH = 32;
-      const chipX = rowX + rowW - chipW - 10;
-      const chipY = rowMidY - chipH / 2;
-
-      // Amount chip pill
-      if (isTotal) {
-        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
-        ctx.strokeStyle = "rgba(129, 140, 248, 0.4)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(chipX, chipY, chipW, chipH, 8);
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
-        ctx.strokeStyle = isAdd ? "rgba(16, 185, 129, 0.28)" : (isDeduct ? "rgba(239, 68, 68, 0.28)" : "rgba(226, 232, 240, 0.8)");
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(chipX, chipY, chipW, chipH, 8);
-        ctx.fill();
-        ctx.stroke();
-      }
+      const amtRightX = rowX + rowW - Math.round(14 * uiScale);
 
       // Amount Text Color
       if (!isSettle && tRow < 1.0) {
-        ctx.fillStyle = isTotal ? "#38BDF8" : "#2563EB"; // Active neon cyan / royal blue during live roll
+        ctx.fillStyle = isTotal ? "#38BDF8" : "#2563EB";
       } else {
         if (isTotal) {
-          ctx.fillStyle = "#34D399";      // Radiant mint green for settled final result
-          ctx.shadowColor = "rgba(52, 211, 153, 0.35)";
-          ctx.shadowBlur = 6;
+          ctx.fillStyle = "#6EE7B7";
         } else if (isAdd) {
-          ctx.fillStyle = "#047857";  // Deep Emerald
-        } else if (isDeduct) {
-          ctx.fillStyle = "#B91C1C"; // Deep Crimson
-        } else if (isMultiply) {
-          ctx.fillStyle = "#B45309"; // Deep Amber
-        } else {
           ctx.fillStyle = "#0F172A";
+        } else if (isDeduct) {
+          ctx.fillStyle = "#BE123C";
+        } else if (isMultiply) {
+          ctx.fillStyle = "#B45309";
+        } else {
+          ctx.fillStyle = "#334155";
         }
       }
 
-      ctx.textAlign = "center";
+      ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.fillText(displayedAmtStr, chipX + chipW / 2, rowMidY);
-      ctx.shadowColor = "transparent";
-      ctx.shadowBlur = 0;
+      ctx.fillText(displayedAmtStr, amtRightX, isTotal ? rowMidY - Math.round(2 * uiScale) : rowMidY);
 
-      // 4D. Classical Statutory Double Underline for Total Row (=)
-      // Placed precisely beneath the amount figures for authentic audited perfection
+      // 4D. Crisp Double Accounting Underline for Total Row (=)
       if (isTotal) {
-        ctx.strokeStyle = "#38BDF8"; // Radiant electric cyan
-        ctx.lineWidth = 1.35;
-        const lineY1 = chipY + chipH + 2;
-        const lineY2 = chipY + chipH + 5;
-        const ruleLeft = chipX + chipPadH - 4;
-        const ruleRight = chipX + chipW - chipPadH + 4;
+        ctx.strokeStyle = "rgba(110, 231, 183, 0.7)";
+        ctx.lineWidth = 1.25 * uiScale;
+        const lineY1 = rowMidY + Math.round(11 * uiScale);
+        const lineY2 = rowMidY + Math.round(14.5 * uiScale);
+        const ruleLeft = amtRightX - amtTextW;
+        const ruleRight = amtRightX;
         ctx.beginPath();
         ctx.moveTo(ruleLeft, lineY1);
         ctx.lineTo(ruleRight, lineY1);
@@ -6081,324 +6897,1984 @@
    * - Rock-solid settle hold at p >= 0.65
    */
   function drawHeadingShape(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
-    const curX = (actor.startPos && actor.startPos.x !== undefined) ? actor.startPos.x : 640;
-    const curY = (actor.startPos && actor.startPos.y !== undefined) ? actor.startPos.y : 360;
+    // Full-screen hero stage centered at (640, 360)
+    const curX = 640;
+    const curY = 360;
 
-    const titleText = (actor.titleText || actor.textLabel || "Statutory Topic").trim();
-    const subtitleText = (actor.subtitleText || "").trim();
+    let rawTitle = (actor.titleText || actor.textLabel || "Statutory Topic").trim();
+    let subtitleText = (actor.subtitleText || "").trim();
+
+    // Auto-split "Main Title — Section Reference" into title + subtitle if no explicit subtitle
+    if (!subtitleText && /\s[—–-]\s/.test(rawTitle)) {
+      const parts = rawTitle.split(/\s[—–-]\s/);
+      if (parts.length >= 2) {
+        rawTitle = parts[0].trim();
+        subtitleText = parts.slice(1).join(" — ").trim();
+      }
+    }
+    const titleText = rawTitle;
     const hasSubtitle = subtitleText.length > 0;
 
-    // Relative slide progress p in [0.0, 1.0]
     const p = durationMs > 0 ? Math.min(1.0, Math.max(0.0, timeMs / durationMs)) : 0.0;
-
-    // Intro & Outro Fade Parameters
     const introStart = actor.startMs || 0;
-    const introDurationMs = actor.introDurationMs || 600;
+    const introDurationMs = actor.introDurationMs || 650;
     const outroDurationMs = actor.outroDurationMs || 450;
 
-    // Progress boundaries: keep card rock-solid for >= 90% of slide
     const introEndP = Math.min(0.18, (introStart + introDurationMs) / durationMs);
-    const outroStartP = Math.max(0.90, 1.0 - (outroDurationMs / durationMs));
+    const outroStartP = Math.max(0.92, 1.0 - (outroDurationMs / durationMs));
 
-    // 1. Calculate Intro Fade
-    let introFade = 1.0;
-    let introScale = 1.0;
-    let introOffsetY = 0.0;
-
-    if (actor.hasIntroFade !== false) {
-      if (timeMs < introStart) {
-        return; // Not spawned yet
-      } else if (p < introEndP) {
-        const introProgress = introEndP > 0 ? Math.min(1.0, Math.max(0.0, p / introEndP)) : 1.0;
-        const easedIntro = window.TWEEN.ease.easeOutCubic(introProgress);
-        introFade = easedIntro;
-        introScale = 0.94 + 0.06 * easedIntro;
-        introOffsetY = (1.0 - easedIntro) * 14;
+    let introFade = 1.0, introScale = 1.0, introOffsetY = 0.0;
+    if (!isSettle && actor.hasIntroFade !== false) {
+      if (timeMs < introStart) return;
+      if (p < introEndP) {
+        const ip = introEndP > 0 ? Math.min(1.0, Math.max(0.0, p / introEndP)) : 1.0;
+        const e = window.TWEEN.ease.easeOutCubic(ip);
+        introFade = e;
+        introScale = 0.96 + 0.04 * e;
+        introOffsetY = (1.0 - e) * 16;
       }
     }
 
-    // 2. Calculate Outro Fade
-    let outroFade = 1.0;
-    let outroScale = 1.0;
-    let outroOffsetY = 0.0;
-
-    if (actor.hasOutroFade !== false) {
-      if (p >= outroStartP) {
-        const outroDurP = Math.max(0.02, 1.0 - outroStartP);
-        const outroProgress = Math.min(1.0, Math.max(0.0, (p - outroStartP) / outroDurP));
-        const easedOutro = window.TWEEN.ease.easeInOutCubic(outroProgress);
-        outroFade = Math.max(0.0, 1.0 - easedOutro);
-        outroScale = 1.0 - 0.04 * easedOutro;
-        outroOffsetY = easedOutro * 12;
-      }
+    let outroFade = 1.0, outroScale = 1.0, outroOffsetY = 0.0;
+    if (!isSettle && actor.hasOutroFade !== false && p >= outroStartP) {
+      const odp = Math.max(0.02, 1.0 - outroStartP);
+      const op = Math.min(1.0, Math.max(0.0, (p - outroStartP) / odp));
+      const eo = window.TWEEN.ease.easeInOutCubic(op);
+      outroFade = Math.max(0.0, 1.0 - eo);
+      outroScale = 1.0 - 0.03 * eo;
+      outroOffsetY = eo * 10;
     }
 
-    // 3. Combined Total Alpha & Transform
-    const totalAlpha = Math.max(0.0, Math.min(1.0, introFade * outroFade));
-    if (totalAlpha <= 0.001) return; // Completely invisible / dissolved
+    const totalAlpha = isSettle ? 1.0 : Math.max(0.0, Math.min(1.0, introFade * outroFade));
+    if (totalAlpha <= 0.001) return;
 
     const totalScale = introScale * outroScale;
     const totalOffsetY = introOffsetY + outroOffsetY;
 
-    // Subtitle Staggered Intro Fade
-    const subDelay = actor.subtitleDelayMs || 450;
-    const subIntroStart = introStart + subDelay;
-    const subIntroDur = 450;
-    let subIntroFade = 1.0;
-    if (timeMs < subIntroStart) {
-      subIntroFade = 0.0;
-    } else if (timeMs < subIntroStart + subIntroDur) {
-      subIntroFade = window.TWEEN.ease.easeOutCubic((timeMs - subIntroStart) / subIntroDur);
+    // Staggered animations for pill, title, divider, subtitle
+    const pillT = isSettle ? 1.0 : window.TWEEN.ease.easeOutCubic(Math.min(1.0, Math.max(0.0, (timeMs - 120) / 420)));
+    const titleT = isSettle ? 1.0 : window.TWEEN.ease.easeOutCubic(Math.min(1.0, Math.max(0.0, (timeMs - 220) / 520)));
+    const divT = isSettle ? 1.0 : window.TWEEN.ease.easeInOutCubic(Math.min(1.0, Math.max(0.0, (timeMs - 380) / 550)));
+    const subT = isSettle ? 1.0 : window.TWEEN.ease.easeOutCubic(Math.min(1.0, Math.max(0.0, (timeMs - 520) / 480)));
+
+    // Full-screen hero dimensions (1160 x 600 inside 1280 x 720)
+    const cardW = 1160;
+    const cardH = 600;
+    const rx = -cardW / 2;
+    const ry = -cardH / 2;
+    const radius = 26;
+
+    // Auto-fit title font size
+    const maxTextW = 980;
+    let fontSize = 48;
+    let titleFont = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+    let titleLines = wrapMindMapText(ctx, titleText, maxTextW, titleFont);
+    while (titleLines.length > 3 && fontSize > 30) {
+      fontSize -= 4;
+      titleFont = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+      titleLines = wrapMindMapText(ctx, titleText, maxTextW, titleFont);
     }
-
-    // Dynamic sizing and word wrapping
-    const maxTextW = 860;
-    const titleFont = "800 32px 'Inter', -apple-system, sans-serif";
-    const subFont = "600 18.5px 'Inter', -apple-system, sans-serif";
-
-    const titleLines = wrapMindMapText(ctx, titleText, maxTextW, titleFont);
-    const subLines = hasSubtitle ? wrapMindMapText(ctx, subtitleText, maxTextW, subFont) : [];
-
-    const titleLineH = 40;
-    const subLineH = 26;
+    const titleLineH = Math.round(fontSize * 1.24);
     const titleBlockH = titleLines.length * titleLineH;
+
+    const subFont = "600 24px 'Inter', -apple-system, sans-serif";
+    const subLines = hasSubtitle ? wrapMindMapText(ctx, subtitleText, 880, subFont) : [];
+    const subLineH = 34;
     const subBlockH = subLines.length * subLineH;
-
-    // Measure maximum line width to size the card proportionally
-    let maxMeasuredW = 0;
-    if (ctx && ctx.measureText) {
-      ctx.save();
-      ctx.font = titleFont;
-      titleLines.forEach(l => {
-        const mw = ctx.measureText(l).width;
-        if (mw > maxMeasuredW) maxMeasuredW = mw;
-      });
-      if (hasSubtitle) {
-        ctx.font = subFont;
-        subLines.forEach(l => {
-          const mw = ctx.measureText(l).width;
-          if (mw > maxMeasuredW) maxMeasuredW = mw;
-        });
-      }
-      ctx.restore();
-    } else {
-      maxMeasuredW = 500;
-    }
-
-    const cardW = Math.max(720, Math.min(1040, Math.round(maxMeasuredW + 150)));
-    const pillH = 26;
-    const pillTopMargin = 28;
-    const pillBottomGap = 20;
-
-    let cardH;
-    if (hasSubtitle) {
-      cardH = pillTopMargin + pillH + pillBottomGap + titleBlockH + 20 + 2 + 20 + subBlockH + 34;
-    } else {
-      cardH = pillTopMargin + pillH + pillBottomGap + titleBlockH + 38;
-    }
-    cardH = Math.max(hasSubtitle ? 250 : 200, cardH);
 
     ctx.save();
     ctx.globalAlpha = totalAlpha;
     ctx.translate(curX, curY + totalOffsetY);
+    if (totalScale !== 1.0) ctx.scale(totalScale, totalScale);
 
-    if (totalScale !== 1.0) {
-      ctx.scale(totalScale, totalScale);
-    }
+    // 1. Deep shadow & dark obsidian-indigo hero stage
+    ctx.shadowColor = "rgba(15, 23, 42, 0.45)";
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetY = 14;
 
-    const rx = -cardW / 2;
-    const ry = -cardH / 2;
-    const radius = 20;
-
-    // 1. Ambient outer glow & shadow
-    ctx.shadowColor = "rgba(0, 0, 0, 0.58)";
-    ctx.shadowBlur = 28;
-    ctx.shadowOffsetY = 12;
-
-    // 2. Glassmorphism Gradient Background (Obsidian-Sapphire)
-    const bgGrad = ctx.createLinearGradient(rx, ry, rx + cardW * 0.4, ry + cardH);
-    bgGrad.addColorStop(0.0, "rgba(15, 23, 42, 0.98)");
-    bgGrad.addColorStop(0.5, "rgba(24, 30, 72, 0.95)");
-    bgGrad.addColorStop(1.0, "rgba(15, 23, 42, 0.98)");
+    const bgGrad = ctx.createLinearGradient(rx, ry, rx + cardW, ry + cardH);
+    bgGrad.addColorStop(0.0, "#0B1120");
+    bgGrad.addColorStop(0.5, "#172042");
+    bgGrad.addColorStop(1.0, "#0B1120");
     ctx.fillStyle = bgGrad;
     ctx.beginPath();
     ctx.roundRect(rx, ry, cardW, cardH, radius);
     ctx.fill();
-
-    // 3. Specular Border with Top Highlight
     ctx.shadowColor = "transparent";
-    const borderGrad = ctx.createLinearGradient(rx, ry, rx, ry + cardH);
-    borderGrad.addColorStop(0.0, "rgba(165, 180, 252, 0.85)");
-    borderGrad.addColorStop(0.4, "rgba(129, 140, 248, 0.40)");
-    borderGrad.addColorStop(1.0, "rgba(99, 102, 241, 0.20)");
-    ctx.strokeStyle = borderGrad;
+
+    // Clipped inner stage effects: aurora glows + subtle architectural grid
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, cardW, cardH, radius);
+    ctx.clip();
+
+    const pulse = isSettle ? 0.5 : (0.5 + 0.5 * Math.sin(p * Math.PI * 2));
+    const g1 = ctx.createRadialGradient(rx + cardW * 0.2, ry + cardH * 0.2, 20, rx + cardW * 0.2, ry + cardH * 0.2, 420);
+    g1.addColorStop(0.0, `rgba(99, 102, 241, ${0.22 + 0.08 * pulse})`);
+    g1.addColorStop(1.0, "rgba(99, 102, 241, 0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(rx, ry, cardW, cardH);
+
+    const g2 = ctx.createRadialGradient(rx + cardW * 0.82, ry + cardH * 0.82, 20, rx + cardW * 0.82, ry + cardH * 0.82, 400);
+    g2.addColorStop(0.0, `rgba(56, 189, 248, ${0.16 + 0.06 * (1 - pulse)})`);
+    g2.addColorStop(1.0, "rgba(56, 189, 248, 0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(rx, ry, cardW, cardH);
+
+    // Subtle grid lines
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+    ctx.lineWidth = 1;
+    for (let gx = rx + 60; gx < rx + cardW; gx += 60) {
+      ctx.beginPath(); ctx.moveTo(gx, ry); ctx.lineTo(gx, ry + cardH); ctx.stroke();
+    }
+    for (let gy = ry + 60; gy < ry + cardH; gy += 60) {
+      ctx.beginPath(); ctx.moveTo(rx, gy); ctx.lineTo(rx + cardW, gy); ctx.stroke();
+    }
+
+    // Animated top sheen sweep
+    const sheenX = rx + cardW * ((p * 1.4) % 1.4 - 0.2);
+    const sheenGrad = ctx.createLinearGradient(sheenX - 160, ry, sheenX + 160, ry);
+    sheenGrad.addColorStop(0, "rgba(165, 180, 252, 0)");
+    sheenGrad.addColorStop(0.5, "rgba(165, 180, 252, 0.85)");
+    sheenGrad.addColorStop(1, "rgba(165, 180, 252, 0)");
+    ctx.strokeStyle = sheenGrad;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(rx + 40, ry + 1.5);
+    ctx.lineTo(rx + cardW - 40, ry + 1.5);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Outer specular border
+    ctx.strokeStyle = "rgba(129, 140, 248, 0.45)";
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.roundRect(rx, ry, cardW, cardH, radius);
     ctx.stroke();
 
-    // 4. Subtle Top Illumination Glow Line
-    ctx.save();
-    ctx.strokeStyle = "rgba(165, 180, 252, 0.9)";
-    ctx.lineWidth = 2.5;
-    ctx.shadowColor = "rgba(129, 140, 248, 0.8)";
-    ctx.shadowBlur = 12;
-    ctx.beginPath();
-    ctx.moveTo(rx + 40, ry);
-    ctx.lineTo(rx + cardW - 40, ry);
-    ctx.stroke();
-    ctx.restore();
-
-    // 5. Four Decorative Corner Notches
-    ctx.save();
-    ctx.strokeStyle = "rgba(129, 140, 248, 0.6)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(rx + 10, ry + 24);
-    ctx.lineTo(rx + 10, ry + 10);
-    ctx.lineTo(rx + 24, ry + 10);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(rx + cardW - 10, ry + 24);
-    ctx.lineTo(rx + cardW - 10, ry + 10);
-    ctx.lineTo(rx + cardW - 24, ry + 10);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(rx + 10, ry + cardH - 24);
-    ctx.lineTo(rx + 10, ry + cardH - 10);
-    ctx.lineTo(rx + 24, ry + cardH - 10);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(rx + cardW - 10, ry + cardH - 24);
-    ctx.lineTo(rx + cardW - 10, ry + cardH - 10);
-    ctx.lineTo(rx + cardW - 24, ry + cardH - 10);
-    ctx.stroke();
-    ctx.restore();
-
-    // 6. Top Floating Decorative Category Pill ("✦ STATUTORY TOPIC ✦")
-    const pillW = 210;
-    const pillY = ry + pillTopMargin;
-    const pillX = -pillW / 2;
-
-    ctx.save();
-    const pillGrad = ctx.createLinearGradient(pillX, pillY, pillX, pillY + pillH);
-    pillGrad.addColorStop(0, "rgba(99, 102, 241, 0.32)");
-    pillGrad.addColorStop(1, "rgba(67, 56, 202, 0.20)");
-    ctx.fillStyle = pillGrad;
-    ctx.strokeStyle = "rgba(129, 140, 248, 0.55)";
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Glowing micro spark icon
-    ctx.fillStyle = "#38BDF8";
-    ctx.shadowColor = "#38BDF8";
-    ctx.shadowBlur = 8;
-    ctx.beginPath();
-    ctx.arc(pillX + 18, pillY + pillH / 2, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Pill label text
-    ctx.shadowColor = "transparent";
-    ctx.fillStyle = "#C7D2FE";
-    ctx.font = "700 11px 'Inter', -apple-system, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.letterSpacing = "1.5px";
-    ctx.fillText("✦ STATUTORY TOPIC ✦", 6, pillY + pillH / 2);
-    ctx.restore();
-
-    // 7. Render Main Title Lines
-    const titleStartY = pillY + pillH + pillBottomGap + (titleLineH / 2);
-
-    ctx.save();
-    ctx.font = titleFont;
-    ctx.fillStyle = "#FFFFFF";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
-    ctx.shadowBlur = 8;
-    ctx.shadowOffsetY = 3;
-
-    titleLines.forEach((tLine, idx) => {
-      const lineY = titleStartY + idx * titleLineH;
-      ctx.fillText(tLine, 0, lineY);
-    });
-    ctx.restore();
-
-    // 8. Render Separator Rule & Subtitle (if subtitle exists)
-    if (hasSubtitle && subIntroFade > 0.001) {
-      const sepY = titleStartY + (titleLines.length - 1) * titleLineH + titleLineH / 2 + 20;
-
-      ctx.save();
-      ctx.globalAlpha = totalAlpha * subIntroFade;
-
-      // Separator rule width animation
-      const maxSepW = Math.min(520, cardW - 140);
-      const curSepW = subIntroFade * maxSepW;
-      const sepX1 = -curSepW / 2;
-      const sepX2 = curSepW / 2;
-
-      // Gradient rule fading at both ends
-      const ruleGrad = ctx.createLinearGradient(sepX1, sepY, sepX2, sepY);
-      ruleGrad.addColorStop(0.0, "rgba(129, 140, 248, 0.0)");
-      ruleGrad.addColorStop(0.15, "rgba(129, 140, 248, 0.45)");
-      ruleGrad.addColorStop(0.5, "rgba(165, 180, 252, 0.90)");
-      ruleGrad.addColorStop(0.85, "rgba(129, 140, 248, 0.45)");
-      ruleGrad.addColorStop(1.0, "rgba(129, 140, 248, 0.0)");
-
-      ctx.strokeStyle = ruleGrad;
-      ctx.lineWidth = 1.5;
+    // Animated corner L-brackets
+    const brkLen = 28 * pillT;
+    ctx.strokeStyle = "#818CF8";
+    ctx.lineWidth = 2.2;
+    const corners = [
+      [rx + 22, ry + 22, 1, 1],
+      [rx + cardW - 22, ry + 22, -1, 1],
+      [rx + 22, ry + cardH - 22, 1, -1],
+      [rx + cardW - 22, ry + cardH - 22, -1, -1]
+    ];
+    corners.forEach(([cx, cy, dx, dy]) => {
       ctx.beginPath();
-      ctx.moveTo(sepX1, sepY);
-      ctx.lineTo(sepX2, sepY);
+      ctx.moveTo(cx, cy + dy * brkLen);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx + dx * brkLen, cy);
       ctx.stroke();
+    });
 
-      // Center glowing jewel / diamond pip
-      ctx.fillStyle = "#818CF8";
-      ctx.shadowColor = "rgba(129, 140, 248, 0.9)";
-      ctx.shadowBlur = 10;
+    // Vertically center the content stack inside the 600px hero stage
+    const pillH = 34;
+    const totalStackH = pillH + 34 + titleBlockH + (hasSubtitle ? (30 + 3 + 26 + subBlockH) : 28);
+    let yCursor = -totalStackH / 2;
+
+    // 2. Top Pill Badge
+    if (pillT > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = totalAlpha * pillT;
+      const py = yCursor + (1.0 - pillT) * 12;
+      const pw = 250;
+      ctx.fillStyle = "rgba(99, 102, 241, 0.22)";
       ctx.beginPath();
-      ctx.arc(0, sepY, 3, 0, Math.PI * 2);
+      ctx.roundRect(-pw / 2, py, pw, pillH, 17);
       ctx.fill();
-
-      // Living sheen pulse gliding along separator rule
-      const sheenPhase = ((timeMs % 3200) / 3200);
-      if (sheenPhase > 0.05 && sheenPhase < 0.95) {
-        const sheenX = sepX1 + (sepX2 - sepX1) * sheenPhase;
-        ctx.fillStyle = "#FFFFFF";
-        ctx.shadowColor = "#38BDF8";
-        ctx.shadowBlur = 8;
-        ctx.beginPath();
-        ctx.arc(sheenX, sepY, 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Subtitle lines
-      const subStartY = sepY + 22 + (subLineH / 2);
-      const subOffsetY = (1.0 - subIntroFade) * 10;
-
-      ctx.shadowColor = "transparent";
-      ctx.font = subFont;
-      ctx.fillStyle = "#94A3B8";
+      ctx.strokeStyle = "rgba(165, 180, 252, 0.65)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = "#C7D2FE";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.letterSpacing = "0.2px";
+      ctx.fillText("✦  STATUTORY TOPIC  ✦", 0, py + pillH / 2 + 0.5);
+      ctx.restore();
+    }
+    yCursor += pillH + 34;
 
-      subLines.forEach((sLine, sIdx) => {
-        const lineY = subStartY + sIdx * subLineH - subOffsetY;
-        ctx.fillText(sLine, 0, lineY);
+    // 3. Hero Title Lines
+    if (titleT > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = totalAlpha * titleT;
+      const tyOff = (1.0 - titleT) * 20;
+      ctx.font = titleFont;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(99, 102, 241, 0.35)";
+      ctx.shadowBlur = 18;
+      titleLines.forEach((line, li) => {
+        ctx.fillText(line, 0, yCursor + li * titleLineH + titleLineH / 2 + tyOff);
       });
+      ctx.restore();
+    }
+    yCursor += titleBlockH + 28;
 
+    // 4. Expanding Gold-Indigo Gradient Divider
+    if (divT > 0.01) {
+      const divW = 540 * divT;
+      const dGrad = ctx.createLinearGradient(-divW / 2, 0, divW / 2, 0);
+      dGrad.addColorStop(0, "rgba(99, 102, 241, 0)");
+      dGrad.addColorStop(0.25, "#818CF8");
+      dGrad.addColorStop(0.5, "#FBBF24");
+      dGrad.addColorStop(0.75, "#38BDF8");
+      dGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = dGrad;
+      ctx.beginPath();
+      ctx.roundRect(-divW / 2, yCursor, divW, 3, 1.5);
+      ctx.fill();
+    }
+    yCursor += 28;
+
+    // 5. Subtitle / Section Reference
+    if (hasSubtitle && subT > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = totalAlpha * subT;
+      const syOff = (1.0 - subT) * 14;
+      ctx.font = subFont;
+      ctx.fillStyle = "#38BDF8";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      subLines.forEach((sLine, sIdx) => {
+        ctx.fillText(sLine, 0, yCursor + sIdx * subLineH + subLineH / 2 + syOff);
+      });
       ctx.restore();
     }
 
     ctx.restore();
+  }
+
+  /**
+   * Renders a sleek, compact top heading banner when other shapes coexist on the same slide.
+   * Occupies only the top ~72px strip (y=14..82) so all canvas grid positions remain completely clear.
+   */
+  function drawHeadingBanner(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const titleText = (actor.titleText || actor.textLabel || "Statutory Topic").trim();
+    const p = durationMs > 0 ? Math.min(1.0, Math.max(0.0, timeMs / durationMs)) : 1.0;
+
+    let alpha = 1.0;
+    let offsetY = 0;
+    if (!isSettle && p < 0.08) {
+      const t = window.TWEEN.ease.easeOutCubic(p / 0.08);
+      alpha = t;
+      offsetY = (1.0 - t) * -12;
+    }
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    const bannerW = 1140;
+    const bannerH = 56;
+    const bx = (1280 - bannerW) / 2;
+    const by = 14 + offsetY;
+
+    ctx.shadowColor = "rgba(0, 0, 0, 0.38)";
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 4;
+
+    const bgGrad = ctx.createLinearGradient(bx, by, bx + bannerW, by + bannerH);
+    bgGrad.addColorStop(0.0, "rgba(15, 23, 42, 0.94)");
+    bgGrad.addColorStop(0.5, "rgba(30, 41, 82, 0.92)");
+    bgGrad.addColorStop(1.0, "rgba(15, 23, 42, 0.94)");
+
+    ctx.fillStyle = bgGrad;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bannerW, bannerH, 14);
+    ctx.fill();
+
+    ctx.shadowColor = "transparent";
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(99, 102, 241, 0.45)";
+    ctx.stroke();
+
+    // Accent pill on the left
+    const pillW = 110;
+    const pillH = 26;
+    const px = bx + 16;
+    const py = by + (bannerH - pillH) / 2;
+    ctx.fillStyle = "rgba(99, 102, 241, 0.22)";
+    ctx.beginPath();
+    ctx.roundRect(px, py, pillW, pillH, 13);
+    ctx.fill();
+    ctx.font = "700 11px 'Inter', -apple-system, sans-serif";
+    ctx.fillStyle = "#A5B4FC";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("STATUTORY", px + pillW / 2, py + pillH / 2 + 0.5);
+
+    // Title text centered in remaining space
+    const textCenterX = bx + 136 + (bannerW - 152) / 2;
+    const maxTextW = bannerW - 168;
+    let fontSize = 22;
+    ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+    while (fontSize > 15 && ctx.measureText(titleText).width > maxTextW) {
+      fontSize -= 1;
+      ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+    }
+    ctx.fillStyle = "#F8FAFC";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(titleText, textCenterX, by + bannerH / 2 + 1, maxTextW);
+
+    ctx.restore();
+  }
+
+  /**
+   * Renders the Para Layout:
+   * - Sticky top heading banner (pinned while paragraphs scroll beneath)
+   * - Comprehensive paragraph cards revealed sequentially as each dialogue completes
+   * - Smooth eased auto-scroll whenever the next revealed paragraph exceeds the visible viewport
+   * - Active paragraph highlight + subtle scroll progress indicator
+   */
+  function drawParaLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const paragraphs = actor.paragraphs || [];
+    const headingText = (actor.heading || actor.textLabel || "STATUTORY EXPLANATION").trim();
+    drawLayoutStickyHeader(ctx, "EXPLANATION", headingText, timeMs, actor.headingStartMs, isSettle);
+    if (paragraphs.length === 0) return;
+
+    const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
+    const cardX = 90, cardW = 1100;
+    const textFont = "500 19.5px 'Inter', -apple-system, sans-serif";
+    const lineH = 29;
+    const textMaxW = cardW - 108;
+
+    let curY = viewTop + 8;
+    const measured = paragraphs.map((p, idx) => {
+      const lines = wrapMindMapText(ctx, p.text || "", textMaxW, textFont);
+      const cardH = Math.max(78, lines.length * lineH + 34);
+      const box = { p, idx, lines, x: cardX, y: curY, w: cardW, h: cardH };
+      curY += cardH + 16;
+      return box;
+    });
+
+    const totalContentH = curY - (viewTop + 8);
+    const lastVisibleIdx = getLastVisibleIdx(paragraphs, timeMs, isSettle);
+    if (lastVisibleIdx < 0) return;
+
+    const scrollY = computeLayoutAutoScroll(measured, "p", lastVisibleIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 4, 1280, viewH + 8);
+    ctx.clip();
+
+    for (let i = 0; i <= lastVisibleIdx; i++) {
+      const box = measured[i];
+      const sMs = box.p.startMs !== undefined ? box.p.startMs : (i * 1500);
+      const eMs = box.p.endMs !== undefined ? box.p.endMs : (sMs + 2500);
+      const isActive = !isSettle && (timeMs >= sMs && timeMs <= eMs);
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const easedEnter = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = box.y - scrollY + (1.0 - easedEnter) * 14;
+      if (drawY + box.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      ctx.save();
+      ctx.globalAlpha = easedEnter;
+      ctx.shadowColor = isActive ? "rgba(37, 99, 235, 0.14)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 18 : 10;
+      ctx.shadowOffsetY = 4;
+
+      ctx.fillStyle = isActive ? "#F0F7FF" : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(box.x, drawY, box.w, box.h, 12);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? "#2563EB" : "#CBD5E1";
+      ctx.stroke();
+
+      if (isActive) {
+        ctx.fillStyle = "#2563EB";
+        ctx.beginPath();
+        ctx.roundRect(box.x, drawY + 10, 4, box.h - 20, 2);
+        ctx.fill();
+      }
+
+      const badgeX = box.x + 22, badgeY = drawY + 20;
+      ctx.fillStyle = isActive ? "#2563EB" : "#E2E8F0";
+      ctx.beginPath();
+      ctx.roundRect(badgeX, badgeY, 34, 28, 7);
+      ctx.fill();
+      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = isActive ? "#FFFFFF" : "#334155";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(i + 1).padStart(2, "0"), badgeX + 17, badgeY + 14.5);
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      box.lines.forEach((ln, li) => ctx.fillText(ln, box.x + 74, drawY + 18 + li * lineH));
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * Shared Corporate White Header Bar
+   */
+  function drawLayoutStickyHeader(ctx, badgeText, headingText, timeMs, headStart, isSettle) {
+    const headAlpha = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - (headStart || 0)) / 300));
+    if (headAlpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = headAlpha;
+    const hx = 70, hy = 18, hw = 1140, hh = 64;
+
+    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 4;
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.roundRect(hx, hy, hw, hh, 12);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "#CBD5E1";
+    ctx.stroke();
+
+    // Left Corporate Navy-Cobalt Bar
+    ctx.fillStyle = "#1E3A8A";
+    ctx.beginPath();
+    ctx.roundRect(hx, hy, 6, hh, [12, 0, 0, 12]);
+    ctx.fill();
+
+    // Category Tag Pill
+    ctx.font = "800 11px 'Inter', -apple-system, sans-serif";
+    const pillW = Math.max(118, ctx.measureText(badgeText).width + 26);
+    const pillH = 26, px = hx + 22, py = hy + (hh - pillH) / 2;
+    ctx.fillStyle = "#EFF6FF";
+    ctx.beginPath();
+    ctx.roundRect(px, py, pillW, pillH, 6);
+    ctx.fill();
+    ctx.strokeStyle = "#BFDBFE";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = "#1D4ED8";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(badgeText, px + pillW / 2, py + pillH / 2 + 0.5);
+
+    const textStartX = px + pillW + 18;
+    const maxTitleW = hw - (textStartX - hx) - 24;
+    let titleSize = 22;
+    ctx.font = `800 ${titleSize}px 'Inter', -apple-system, sans-serif`;
+    while (titleSize > 15 && ctx.measureText(headingText).width > maxTitleW) {
+      titleSize -= 1;
+      ctx.font = `800 ${titleSize}px 'Inter', -apple-system, sans-serif`;
+    }
+    ctx.fillStyle = "#0F172A";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(headingText, textStartX, hy + hh / 2 + 1, maxTitleW);
+    ctx.restore();
+  }
+
+  function computeLayoutAutoScroll(measured, itemProp, lastVisibleIdx, timeMs, viewBottom, isSettle) {
+    const getScroll = (idx) => {
+      if (idx < 0) return 0;
+      const b = measured[idx];
+      return Math.max(0, (b.y + b.h) - (viewBottom - 16));
+    };
+    let scrollY = getScroll(lastVisibleIdx);
+    if (!isSettle && lastVisibleIdx > 0) {
+      const item = itemProp ? measured[lastVisibleIdx][itemProp] : measured[lastVisibleIdx].item;
+      const activeStart = (item && item.startMs) || 0;
+      const elapsed = timeMs - activeStart;
+      if (elapsed >= 0 && elapsed < 480) {
+        const prevS = getScroll(lastVisibleIdx - 1);
+        const eased = window.TWEEN.ease.easeInOutCubic(elapsed / 480);
+        scrollY = prevS + (scrollY - prevS) * eased;
+      }
+    }
+    return scrollY;
+  }
+
+  function drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH) {
+    if (totalContentH <= viewH) return;
+    const maxScroll = Math.max(1, totalContentH - viewH + 18);
+    const trackX = 1216, trackY = viewTop + 6, trackH = viewH - 12;
+    const thumbH = Math.max(40, Math.round((viewH / totalContentH) * trackH));
+    const thumbY = trackY + Math.round(Math.min(1, scrollY / maxScroll) * (trackH - thumbH));
+    ctx.save();
+    ctx.fillStyle = "rgba(148, 163, 184, 0.25)";
+    ctx.beginPath();
+    ctx.roundRect(trackX, trackY, 5, trackH, 3);
+    ctx.fill();
+    ctx.fillStyle = "#2563EB";
+    ctx.beginPath();
+    ctx.roundRect(trackX, thumbY, 5, thumbH, 3);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function getLastVisibleIdx(items, timeMs, isSettle) {
+    if (isSettle) return items.length - 1;
+    let last = -1;
+    for (let i = 0; i < items.length; i++) {
+      const s = items[i].startMs !== undefined ? items[i].startMs : (i * 1500);
+      if (timeMs >= s) last = i;
+    }
+    return last;
+  }
+
+  /**
+   * 1) Corporate Comparison Layout (Clean White VS Contrast Cards)
+   */
+  function drawCompareLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const rows = actor.items || [];
+    drawLayoutStickyHeader(ctx, "COMPARISON", (actor.heading || "COMPARISON").trim(), timeMs, actor.headingStartMs, isSettle);
+
+    const hdrY = 96, hdrH = 44;
+    const leftX = 70, gapW = 54, sideW = (1140 - gapW) / 2;
+    const rightX = leftX + sideW + gapW;
+    const centerX = 640;
+
+    ctx.save();
+    // Left Column Banner (Executive Cobalt)
+    ctx.fillStyle = "#1E3A8A";
+    ctx.beginPath();
+    ctx.roundRect(leftX, hdrY, sideW, hdrH, 10);
+    ctx.fill();
+    ctx.font = "800 15.5px 'Inter', -apple-system, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText((actor.leftCol || "Option A").toUpperCase(), leftX + sideW / 2, hdrY + hdrH / 2 + 0.5, sideW - 28);
+
+    // Right Column Banner (Forest Emerald)
+    ctx.fillStyle = "#065F46";
+    ctx.beginPath();
+    ctx.roundRect(rightX, hdrY, sideW, hdrH, 10);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText((actor.rightCol || "Option B").toUpperCase(), rightX + sideW / 2, hdrY + hdrH / 2 + 0.5, sideW - 28);
+
+    // Center VS Badge
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(centerX, hdrY + hdrH / 2, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#CBD5E1";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.font = "800 12.5px 'Inter', -apple-system, sans-serif";
+    ctx.fillStyle = "#0F172A";
+    ctx.fillText("VS", centerX, hdrY + hdrH / 2 + 0.5);
+    ctx.restore();
+
+    if (rows.length === 0) return;
+    const lastIdx = getLastVisibleIdx(rows, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const viewTop = 152, viewBottom = 692, viewH = viewBottom - viewTop;
+    const textFont = "500 17.5px 'Inter', -apple-system, sans-serif";
+    const lineH = 25;
+
+    let curY = viewTop + 6;
+    const measured = rows.map((item, idx) => {
+      const lLines = wrapMindMapText(ctx, item.left || "", sideW - 40, textFont);
+      const rLines = wrapMindMapText(ctx, item.right || "", sideW - 40, textFont);
+      const maxLines = Math.max(lLines.length, rLines.length);
+      const cardH = Math.max(66, maxLines * lineH + 28);
+      const chipH = item.basis ? 24 : 0;
+      const totalRowH = chipH + (chipH ? 6 : 0) + cardH;
+      const box = { item, idx, lLines, rLines, cardH, chipH, y: curY, h: totalRowH };
+      curY += totalRowH + 16;
+      return box;
+    });
+
+    const totalContentH = curY - (viewTop + 6);
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 4, 1280, viewH + 8);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY + (1.0 - eased) * 14;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+
+      let cardY = drawY;
+      if (b.item.basis) {
+        ctx.font = "700 11.5px 'Inter', -apple-system, sans-serif";
+        const basisTxt = b.item.basis.toUpperCase();
+        const chipW = Math.min(460, Math.max(140, ctx.measureText(basisTxt).width + 28));
+        ctx.fillStyle = isActive ? "#1E3A8A" : "#E2E8F0";
+        ctx.beginPath();
+        ctx.roundRect(centerX - chipW / 2, drawY, chipW, 24, 12);
+        ctx.fill();
+        ctx.fillStyle = isActive ? "#FFFFFF" : "#334155";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(basisTxt, centerX, drawY + 12.5, chipW - 16);
+        cardY += 30;
+      }
+
+      // Left Card
+      ctx.shadowColor = isActive ? "rgba(37, 99, 235, 0.14)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? "#EFF6FF" : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(leftX, cardY, sideW, b.cardH, 10);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? "#2563EB" : "#CBD5E1";
+      ctx.stroke();
+      ctx.fillStyle = "#2563EB";
+      ctx.beginPath();
+      ctx.roundRect(leftX, cardY + 8, 4, b.cardH - 16, 2);
+      ctx.fill();
+
+      // Right Card
+      ctx.shadowColor = isActive ? "rgba(5, 150, 105, 0.14)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? "#ECFDF5" : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(rightX, cardY, sideW, b.cardH, 10);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? "#059669" : "#CBD5E1";
+      ctx.stroke();
+      ctx.fillStyle = "#059669";
+      ctx.beginPath();
+      ctx.roundRect(rightX + sideW - 4, cardY + 8, 4, b.cardH - 16, 2);
+      ctx.fill();
+
+      // Center Contrast Symbol (≠)
+      ctx.fillStyle = isActive ? "#1E3A8A" : "#E2E8F0";
+      ctx.beginPath();
+      ctx.arc(centerX, cardY + b.cardH / 2, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = isActive ? "#FFFFFF" : "#475569";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("≠", centerX, cardY + b.cardH / 2 + 0.5);
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      b.lLines.forEach((ln, li) => ctx.fillText(ln, leftX + 20, cardY + 14 + li * lineH));
+      b.rLines.forEach((ln, li) => ctx.fillText(ln, rightX + 20, cardY + 14 + li * lineH));
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * 2) Corporate Timeline Layout
+   */
+  function drawTimelineLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "TIMELINE", (actor.heading || "STATUTORY TIMELINE").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
+    const spineX = 205, cardX = 258, cardW = 922;
+    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const lineH = 27;
+
+    let curY = viewTop + 10;
+    const measured = items.map((item, idx) => {
+      const lines = wrapMindMapText(ctx, item.text || "", cardW - 44, textFont);
+      const cardH = Math.max(74, lines.length * lineH + 34);
+      const box = { item, idx, lines, x: cardX, y: curY, w: cardW, h: cardH };
+      curY += cardH + 20;
+      return box;
+    });
+
+    const totalContentH = curY - (viewTop + 10);
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 4, 1280, viewH + 8);
+    ctx.clip();
+
+    if (lastIdx >= 1) {
+      const firstY = measured[0].y + measured[0].h / 2 - scrollY;
+      const lastY = measured[lastIdx].y + measured[lastIdx].h / 2 - scrollY;
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(spineX, firstY);
+      ctx.lineTo(spineX, lastY);
+      ctx.stroke();
+    }
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY + (1.0 - eased) * 14;
+      const cy = drawY + b.h / 2;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+
+      // Date Pill on left of spine
+      ctx.font = "700 12.5px 'Inter', -apple-system, sans-serif";
+      const dLabel = (b.item.dateLabel || `STEP ${i + 1}`).toUpperCase();
+      const dW = Math.min(155, Math.max(88, ctx.measureText(dLabel).width + 24));
+      ctx.fillStyle = isActive ? "#1E3A8A" : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(spineX - dW - 22, cy - 16, dW, 32, 16);
+      ctx.fill();
+      ctx.strokeStyle = isActive ? "#1E3A8A" : "#CBD5E1";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = isActive ? "#FFFFFF" : "#1E293B";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(dLabel, spineX - 22 - dW / 2, cy + 0.5, dW - 14);
+
+      // Spine Node
+      ctx.fillStyle = isActive ? "#2563EB" : "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(spineX, cy, isActive ? 9 : 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isActive ? "#1E3A8A" : "#475569";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.strokeStyle = isActive ? "#2563EB" : "#94A3B8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(spineX + 9, cy);
+      ctx.lineTo(b.x, cy);
+      ctx.stroke();
+
+      ctx.shadowColor = isActive ? "rgba(37, 99, 235, 0.14)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? "#F0F7FF" : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, 12);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? "#2563EB" : "#CBD5E1";
+      ctx.stroke();
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      b.lines.forEach((ln, li) => ctx.fillText(ln, b.x + 22, drawY + 18 + li * lineH));
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * 3) Corporate Proviso & Exception Stack
+   */
+  function drawProvisoLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "STATUTORY STRUCTURE", (actor.heading || "PROVISION & PROVISOS").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const KIND_STYLE = {
+      rule:        { label: "MAIN PROVISION", color: "#1D4ED8", pillBg: "#EFF6FF", activeBg: "#F0F7FF", indent: 0 },
+      proviso:     { label: "PROVISO",        color: "#B45309", pillBg: "#FFFBEB", activeBg: "#FEF9EE", indent: 42 },
+      exception:   { label: "EXCEPTION",      color: "#DC2626", pillBg: "#FEF2F2", activeBg: "#FFF5F5", indent: 42 },
+      explanation: { label: "EXPLANATION",    color: "#047857", pillBg: "#ECFDF5", activeBg: "#F0FDF9", indent: 42 }
+    };
+
+    const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
+    const baseX = 90, baseW = 1100;
+    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const lineH = 27;
+
+    let curY = viewTop + 8;
+    const measured = items.map((item, idx) => {
+      const st = KIND_STYLE[item.kind] || KIND_STYLE.rule;
+      const x = baseX + st.indent;
+      const w = baseW - st.indent;
+      const lines = wrapMindMapText(ctx, item.text || "", w - 44, textFont);
+      const cardH = Math.max(92, lines.length * lineH + 56);
+      const box = { item, idx, st, lines, x, y: curY, w, h: cardH };
+      curY += cardH + 16;
+      return box;
+    });
+
+    const totalContentH = curY - (viewTop + 8);
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 4, 1280, viewH + 8);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY + (1.0 - eased) * 14;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+
+      if (b.st.indent > 0) {
+        ctx.strokeStyle = b.st.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(baseX + 18, drawY - 10);
+        ctx.lineTo(baseX + 18, drawY + 26);
+        ctx.lineTo(b.x, drawY + 26);
+        ctx.stroke();
+      }
+
+      ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? b.st.activeBg : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, 12);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? b.st.color : "#CBD5E1";
+      ctx.stroke();
+
+      ctx.fillStyle = b.st.color;
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY + 10, 5, b.h - 20, 2.5);
+      ctx.fill();
+
+      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      const pw = ctx.measureText(b.st.label).width + 24;
+      ctx.fillStyle = b.st.pillBg;
+      ctx.beginPath();
+      ctx.roundRect(b.x + 22, drawY + 14, pw, 24, 6);
+      ctx.fill();
+      ctx.fillStyle = b.st.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(b.st.label, b.x + 22 + pw / 2, drawY + 26.5);
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      b.lines.forEach((ln, li) => ctx.fillText(ln, b.x + 22, drawY + 46 + li * lineH));
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * 4) Corporate Data Table Layout (Big-4 Crisp White/Slate Sheet)
+   */
+  function drawTableLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const rows = actor.items || [];
+    const rawCols = actor.columns || ["Particulars", "Rule / Rate"];
+    // Auto-trim empty trailing columns if rows consistently have fewer cells than declared headers
+    const maxRowCells = rows.reduce((mx, r) => Math.max(mx, (r.cells || []).filter(c => String(c || "").trim()).length), 0);
+    const cols = (maxRowCells >= 2 && maxRowCells < rawCols.length) ? rawCols.slice(0, maxRowCells) : rawCols;
+    drawLayoutStickyHeader(ctx, "RATE / DATA TABLE", (actor.heading || "STATUTORY TABLE").trim(), timeMs, actor.headingStartMs, isSettle);
+
+    const bx = 70, bw = 1140, hdrY = 96, hdrH = 44;
+    const colCount = Math.max(2, cols.length);
+    const colW = bw / colCount;
+
+    // Executive Deep Slate Table Header
+    ctx.save();
+    ctx.fillStyle = "#1E293B";
+    ctx.beginPath();
+    ctx.roundRect(bx, hdrY, bw, hdrH, [10, 10, 0, 0]);
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.lineWidth = 1;
+    for (let ci = 1; ci < colCount; ci++) {
+      ctx.beginPath();
+      ctx.moveTo(bx + ci * colW, hdrY);
+      ctx.lineTo(bx + ci * colW, hdrY + hdrH);
+      ctx.stroke();
+    }
+
+    ctx.font = "700 14px 'Inter', -apple-system, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    cols.forEach((cName, ci) => {
+      ctx.fillText(String(cName).toUpperCase(), bx + ci * colW + 18, hdrY + hdrH / 2 + 0.5, colW - 32);
+    });
+    ctx.restore();
+
+    if (rows.length === 0) return;
+    const lastIdx = getLastVisibleIdx(rows, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const viewTop = hdrY + hdrH, viewBottom = 692, viewH = viewBottom - viewTop;
+    const textFont = "500 17px 'Inter', -apple-system, sans-serif";
+    const rateFont = "700 17px 'Inter', -apple-system, sans-serif";
+    const lineH = 24;
+
+    let curY = viewTop;
+    const measured = rows.map((item, idx) => {
+      const cellLines = [];
+      let maxL = 1;
+      for (let ci = 0; ci < colCount; ci++) {
+        const val = (item.cells && item.cells[ci] !== undefined) ? item.cells[ci] : "";
+        const cellFont = (ci === colCount - 1) ? rateFont : textFont;
+        const wrapped = wrapMindMapText(ctx, val, colW - 40, cellFont);
+        cellLines.push(wrapped);
+        if (wrapped.length > maxL) maxL = wrapped.length;
+      }
+      const rowH = Math.max(54, maxL * lineH + 24);
+      const box = { item, idx, cellLines, x: bx, y: curY, w: bw, h: rowH };
+      curY += rowH;
+      return box;
+    });
+
+    const totalContentH = curY - viewTop;
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop, 1280, viewH + 4);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 280));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+      const isLastRow = (i === lastIdx);
+      ctx.fillStyle = isActive ? "#EFF6FF" : (i % 2 === 0 ? "#FFFFFF" : "#F8FAFC");
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, isLastRow ? [0, 0, 10, 10] : 0);
+      ctx.fill();
+
+      ctx.strokeStyle = isActive ? "#2563EB" : "#CBD5E1";
+      ctx.lineWidth = isActive ? 1.6 : 1.0;
+      ctx.stroke();
+
+      if (isActive) {
+        ctx.fillStyle = "#2563EB";
+        ctx.fillRect(b.x, drawY, 4, b.h);
+      }
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      b.cellLines.forEach((lines, ci) => {
+        if (ci > 0) {
+          ctx.strokeStyle = "#E2E8F0";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(b.x + ci * colW, drawY);
+          ctx.lineTo(b.x + ci * colW, drawY + b.h);
+          ctx.stroke();
+        }
+        const isLastCol = (ci === colCount - 1);
+        ctx.font = isLastCol ? rateFont : textFont;
+        ctx.fillStyle = ci === 0 ? "#0F172A" : (isLastCol ? "#047857" : "#334155");
+        lines.forEach((ln, li) => ctx.fillText(ln, b.x + ci * colW + 18, drawY + 12 + li * lineH, colW - 36));
+      });
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * 5) Corporate Case Study Breakdown
+   */
+  function drawCaseLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "CASE ANALYSIS", (actor.heading || "CASE STUDY").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const STAGE_STYLE = {
+      facts:     { label: "FACTS",             color: "#0284C7", pillBg: "#E0F2FE", activeBg: "#F0F9FF" },
+      issue:     { label: "LEGAL ISSUE",       color: "#B45309", pillBg: "#FEF3C7", activeBg: "#FFFBEB" },
+      provision: { label: "APPLICABLE LAW",    color: "#4338CA", pillBg: "#E0E7FF", activeBg: "#EEF2FF" },
+      held:      { label: "HELD / CONCLUSION", color: "#047857", pillBg: "#D1FAE5", activeBg: "#ECFDF5" }
+    };
+
+    const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
+    const cardX = 90, cardW = 1100;
+    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const lineH = 27;
+
+    let curY = viewTop + 8;
+    const measured = items.map((item, idx) => {
+      const st = STAGE_STYLE[item.stage] || STAGE_STYLE.facts;
+      const lines = wrapMindMapText(ctx, item.text || "", cardW - 44, textFont);
+      const cardH = Math.max(92, lines.length * lineH + 56);
+      const box = { item, idx, st, lines, x: cardX, y: curY, w: cardW, h: cardH };
+      curY += cardH + 16;
+      return box;
+    });
+
+    const totalContentH = curY - (viewTop + 8);
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 4, 1280, viewH + 8);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY + (1.0 - eased) * 14;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+      ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? b.st.activeBg : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, 12);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? b.st.color : "#CBD5E1";
+      ctx.stroke();
+
+      ctx.fillStyle = b.st.color;
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY + 10, 5, b.h - 20, 2.5);
+      ctx.fill();
+
+      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      const pw = ctx.measureText(b.st.label).width + 24;
+      ctx.fillStyle = b.st.pillBg;
+      ctx.beginPath();
+      ctx.roundRect(b.x + 22, drawY + 14, pw, 24, 6);
+      ctx.fill();
+      ctx.fillStyle = b.st.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(b.st.label, b.x + 22 + pw / 2, drawY + 26.5);
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      b.lines.forEach((ln, li) => ctx.fillText(ln, b.x + 22, drawY + 46 + li * lineH));
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * 6) Corporate Multi-Branch Decision Flowchart
+   */
+  function drawFlowLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "DECISION FLOW", (actor.heading || "PROCESS & DECISION FLOW").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const FLOW_STYLE = {
+      step: { label: "DECISION / STEP", color: "#1D4ED8", pillBg: "#EFF6FF", activeBg: "#F0F7FF" },
+      yes:  { label: "YES  ✓",          color: "#047857", pillBg: "#D1FAE5", activeBg: "#ECFDF5" },
+      no:   { label: "NO  ✕",           color: "#DC2626", pillBg: "#FEE2E2", activeBg: "#FEF2F2" },
+      end:  { label: "FINAL OUTCOME",   color: "#0F172A", pillBg: "#E2E8F0", activeBg: "#F1F5F9" }
+    };
+
+    const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
+    const textFont = "500 17.5px 'Inter', -apple-system, sans-serif";
+    const lineH = 25;
+
+    const rows = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if ((it.kind === "yes" || it.kind === "no") && i + 1 < items.length && (items[i + 1].kind === "yes" || items[i + 1].kind === "no") && items[i + 1].kind !== it.kind) {
+        const yesIt = it.kind === "yes" ? { item: it, origIdx: i } : { item: items[i + 1], origIdx: i + 1 };
+        const noIt  = it.kind === "no"  ? { item: it, origIdx: i } : { item: items[i + 1], origIdx: i + 1 };
+        rows.push({ type: "fork", left: yesIt, right: noIt });
+        i++;
+      } else {
+        rows.push({ type: "single", node: { item: it, origIdx: i } });
+      }
+    }
+
+    let curY = viewTop + 10;
+    const centerW = 840, centerX = 220;
+    const branchW = 540, leftX = 70, rightX = 670;
+
+    const measuredRows = rows.map((r) => {
+      if (r.type === "fork") {
+        const lLines = wrapMindMapText(ctx, r.left.item.text || "", branchW - 38, textFont);
+        const rLines = wrapMindMapText(ctx, r.right.item.text || "", branchW - 38, textFont);
+        const h = Math.max(96, Math.max(lLines.length, rLines.length) * lineH + 54);
+        const obj = { ...r, lLines, rLines, y: curY, h };
+        curY += h + 38;
+        return obj;
+      } else {
+        const lines = wrapMindMapText(ctx, r.node.item.text || "", centerW - 180, textFont);
+        const h = Math.max(74, lines.length * lineH + 34);
+        const x = r.node.item.kind === "yes" ? leftX : (r.node.item.kind === "no" ? rightX : centerX);
+        const w = (r.node.item.kind === "yes" || r.node.item.kind === "no") ? branchW : centerW;
+        const obj = { ...r, lines, x, w, y: curY, h };
+        curY += h + 36;
+        return obj;
+      }
+    });
+
+    const totalContentH = curY - (viewTop + 10);
+    let lastRowIdx = 0;
+    measuredRows.forEach((mr, ri) => {
+      if (mr.type === "fork") {
+        if (mr.left.origIdx <= lastIdx || mr.right.origIdx <= lastIdx) lastRowIdx = ri;
+      } else if (mr.node.origIdx <= lastIdx) {
+        lastRowIdx = ri;
+      }
+    });
+    const getRowScroll = (ri) => Math.max(0, (measuredRows[ri].y + measuredRows[ri].h) - (viewBottom - 16));
+    let scrollY = getRowScroll(lastRowIdx);
+    if (!isSettle && lastRowIdx > 0) {
+      const activeStart = items[lastIdx].startMs || 0;
+      const elapsed = timeMs - activeStart;
+      if (elapsed >= 0 && elapsed < 480) {
+        const prevS = getRowScroll(lastRowIdx - 1);
+        scrollY = prevS + (scrollY - prevS) * window.TWEEN.ease.easeInOutCubic(elapsed / 480);
+      }
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 4, 1280, viewH + 8);
+    ctx.clip();
+
+    const drawForkBranch = (nodeInfo, lines, x, w, drawY, h, parentMidX, parentBottomY) => {
+      if (nodeInfo.origIdx > lastIdx) return;
+      const it = nodeInfo.item;
+      const st = FLOW_STYLE[it.kind] || FLOW_STYLE.step;
+      const sMs = it.startMs || 0, eMs = it.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const cy = drawY + (1.0 - eased) * 12;
+      const branchMidX = x + w / 2;
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+
+      if (parentBottomY !== null) {
+        const growthT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs + 180) / 360));
+        const cpY = (parentBottomY + cy) / 2;
+        ctx.save();
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(parentMidX, parentBottomY + 2);
+        ctx.bezierCurveTo(parentMidX, cpY, branchMidX, cpY, branchMidX, cy - 5);
+        ctx.stroke();
+
+        if (!isSettle && growthT > 0.02 && growthT < 0.98) {
+          const t = window.TWEEN.ease.easeInOutCubic(growthT);
+          const u = 1 - t;
+          const dx = u*u*u*parentMidX + 3*u*u*t*parentMidX + 3*u*t*t*branchMidX + t*t*t*branchMidX;
+          const dy = u*u*u*(parentBottomY+2) + 3*u*u*t*cpY + 3*u*t*t*cpY + t*t*t*(cy-5);
+          ctx.fillStyle = st.color;
+          ctx.beginPath();
+          ctx.arc(dx, dy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = st.color;
+        ctx.beginPath();
+        ctx.moveTo(branchMidX, cy);
+        ctx.lineTo(branchMidX - 6, cy - 9);
+        ctx.lineTo(branchMidX + 6, cy - 9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? st.activeBg : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(x, cy, w, h, 12);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.2;
+      ctx.strokeStyle = isActive ? st.color : "#CBD5E1";
+      ctx.stroke();
+
+      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = st.pillBg;
+      ctx.beginPath();
+      ctx.roundRect(x + 18, cy + 12, 86, 24, 6);
+      ctx.fill();
+      ctx.fillStyle = st.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(st.label, x + 18 + 43, cy + 24.5);
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      lines.forEach((ln, li) => ctx.fillText(ln, x + 18, cy + 44 + li * lineH));
+      ctx.restore();
+    };
+
+    measuredRows.forEach((mr, ri) => {
+      const drawY = mr.y - scrollY;
+      if (drawY + mr.h < viewTop - 20 || drawY > viewBottom + 20) return;
+      const prevRow = ri > 0 ? measuredRows[ri - 1] : null;
+      const parentBottomY = prevRow ? (prevRow.y + prevRow.h - scrollY) : null;
+
+      if (mr.type === "fork") {
+        drawForkBranch(mr.left, mr.lLines, leftX, branchW, drawY, mr.h, 640, parentBottomY);
+        drawForkBranch(mr.right, mr.rLines, rightX, branchW, drawY, mr.h, 640, parentBottomY);
+      } else {
+        const n = mr.node;
+        if (n.origIdx > lastIdx) return;
+        const st = FLOW_STYLE[n.item.kind] || FLOW_STYLE.step;
+        const sMs = n.item.startMs || 0, eMs = n.item.endMs || (sMs + 2500);
+        const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+        const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+        const eased = window.TWEEN.ease.easeOutCubic(enterT);
+        const cy = drawY + (1.0 - eased) * 12;
+
+        ctx.save();
+        ctx.globalAlpha = eased;
+
+        if (parentBottomY !== null) {
+          const cpY = (parentBottomY + cy) / 2;
+          ctx.save();
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = 2.4;
+          if (prevRow.type === "fork") {
+            const lx = leftX + branchW / 2, rx = rightX + branchW / 2;
+            ctx.beginPath();
+            ctx.moveTo(lx, parentBottomY + 2);
+            ctx.bezierCurveTo(lx, cpY, 640, cpY, 640, cy - 5);
+            ctx.moveTo(rx, parentBottomY + 2);
+            ctx.bezierCurveTo(rx, cpY, 640, cpY, 640, cy - 5);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(640, parentBottomY + 2);
+            ctx.lineTo(640, cy - 5);
+            ctx.stroke();
+          }
+          ctx.fillStyle = st.color;
+          ctx.beginPath();
+          ctx.moveTo(640, cy);
+          ctx.lineTo(640 - 6, cy - 9);
+          ctx.lineTo(640 + 6, cy - 9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
+        ctx.shadowBlur = isActive ? 16 : 8;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = isActive ? st.activeBg : "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(mr.x, cy, mr.w, mr.h, 12);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = isActive ? 2.0 : 1.2;
+        ctx.strokeStyle = isActive ? st.color : "#CBD5E1";
+        ctx.stroke();
+
+        ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+        ctx.fillStyle = st.pillBg;
+        ctx.beginPath();
+        ctx.roundRect(mr.x + 18, cy + (mr.h - 30) / 2, 134, 30, 6);
+        ctx.fill();
+        ctx.fillStyle = st.color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(st.label, mr.x + 18 + 67, cy + mr.h / 2 + 0.5);
+
+        ctx.font = textFont;
+        ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        mr.lines.forEach((ln, li) => ctx.fillText(ln, mr.x + 170, cy + 16 + li * lineH));
+        ctx.restore();
+      }
+    });
+
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  function splitTopLevelOp(str, opRegex) {
+    let depth = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "(" || ch === "[") depth++;
+      else if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
+      else if (depth === 0) {
+        const sub = str.slice(i);
+        const m = sub.match(opRegex);
+        if (m && m.index === 0) {
+          return [str.slice(0, i).trim(), m[0].trim(), str.slice(i + m[0].length).trim()];
+        }
+      }
+    }
+    return null;
+  }
+
+  function parseMathExpr(expr) {
+    let s = String(expr || "").trim();
+    if (!s) return { type: "text", val: "" };
+    while (s.startsWith("(") && s.endsWith(")")) {
+      let d = 0, wrapsAll = true;
+      for (let i = 0; i < s.length - 1; i++) {
+        if (s[i] === "(") d++;
+        else if (s[i] === ")") d--;
+        if (d === 0) { wrapsAll = false; break; }
+      }
+      if (wrapsAll) s = s.slice(1, -1).trim();
+      else break;
+    }
+    const eq = splitTopLevelOp(s, /^=/);
+    if (eq) return { type: "row", parts: [parseMathExpr(eq[0]), { type: "op", val: " = " }, parseMathExpr(eq[2])] };
+    const div = splitTopLevelOp(s, /^÷/);
+    if (div) return { type: "frac", num: parseMathExpr(div[0]), den: parseMathExpr(div[2]) };
+    const bin = splitTopLevelOp(s, /^[×*+−-](?=\s)/);
+    if (bin && (s.includes("√") || s.includes("sqrt") || s.includes("^"))) {
+      return { type: "row", parts: [parseMathExpr(bin[0]), { type: "op", val: ` ${bin[1]} ` }, parseMathExpr(bin[2])] };
+    }
+    const sqrtMatch = s.match(/^(?:√|sqrt)\s*\(([\s\S]+)\)$/i);
+    if (sqrtMatch) return { type: "sqrt", inner: parseMathExpr(sqrtMatch[1]) };
+    const powMatch = s.match(/^(.+?)\^(?:\(([^)]+)\)|([^\s+\-×÷=)]+))(.*)$/);
+    if (powMatch) {
+      const rawBase = powMatch[1].trim();
+      const baseNode = (rawBase.startsWith("(") && rawBase.endsWith(")")) ? { type: "text", val: rawBase } : parseMathExpr(rawBase);
+      const supNode = { type: "sup", base: baseNode, exp: powMatch[2] || powMatch[3] };
+      if (powMatch[4] && powMatch[4].trim()) return { type: "row", parts: [supNode, parseMathExpr(powMatch[4].trim())] };
+      return supNode;
+    }
+    return { type: "text", val: s };
+  }
+
+  function measureMathNode(ctx, node, fontSize) {
+    ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+    if (node.type === "text" || node.type === "op") return { w: ctx.measureText(node.val).width, h: fontSize * 1.3, asc: fontSize * 0.65 };
+    if (node.type === "sup") {
+      const bm = measureMathNode(ctx, node.base, fontSize);
+      const expSize = Math.max(11, Math.round(fontSize * 0.62));
+      ctx.font = `800 ${expSize}px 'Inter', -apple-system, sans-serif`;
+      return { w: bm.w + ctx.measureText(node.exp).width + 2, h: bm.h + expSize * 0.45, asc: bm.asc + expSize * 0.3 };
+    }
+    if (node.type === "frac") {
+      const subSize = Math.max(13, Math.round(fontSize * 0.88));
+      const nm = measureMathNode(ctx, node.num, subSize);
+      const dm = measureMathNode(ctx, node.den, subSize);
+      return { w: Math.max(nm.w, dm.w) + 28, h: nm.h + dm.h + 14, asc: nm.h + 7 };
+    }
+    if (node.type === "sqrt") {
+      const im = measureMathNode(ctx, node.inner, fontSize);
+      const hookW = Math.max(18, fontSize * 0.9);
+      return { w: hookW + im.w + 14, h: im.h + 14, asc: im.asc + 10 };
+    }
+    if (node.type === "row") {
+      const pms = node.parts.map(p => measureMathNode(ctx, p, fontSize));
+      const maxAsc = Math.max(...pms.map(m => m.asc));
+      const maxDesc = Math.max(...pms.map(m => m.h - m.asc));
+      return { w: pms.reduce((a, m) => a + m.w, 0), h: maxAsc + maxDesc, asc: maxAsc, partMetrics: pms };
+    }
+    return { w: 0, h: fontSize, asc: fontSize * 0.5 };
+  }
+
+  function drawMathNode(ctx, node, x, centerY, fontSize, color = "#FEF3C7") {
+    const m = measureMathNode(ctx, node, fontSize);
+    if (node.type === "text" || node.type === "op") {
+      ctx.font = `800 ${fontSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.fillStyle = node.type === "op" ? "#38BDF8" : color;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(node.val, x, centerY);
+      return;
+    }
+    if (node.type === "sup") {
+      const bm = measureMathNode(ctx, node.base, fontSize);
+      drawMathNode(ctx, node.base, x, centerY + 3, fontSize, color);
+      const expSize = Math.max(11, Math.round(fontSize * 0.62));
+      ctx.font = `800 ${expSize}px 'Inter', -apple-system, sans-serif`;
+      ctx.fillStyle = "#FBBF24";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(node.exp, x + bm.w + 1, centerY - fontSize * 0.36);
+      return;
+    }
+    if (node.type === "frac") {
+      const subSize = Math.max(13, Math.round(fontSize * 0.88));
+      const nm = measureMathNode(ctx, node.num, subSize);
+      const dm = measureMathNode(ctx, node.den, subSize);
+      drawMathNode(ctx, node.num, x + (m.w - nm.w) / 2, centerY - nm.h / 2 - 6, subSize, "#FDE68A");
+      ctx.strokeStyle = "#FBBF24";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(x + 4, centerY);
+      ctx.lineTo(x + m.w - 4, centerY);
+      ctx.stroke();
+      drawMathNode(ctx, node.den, x + (m.w - dm.w) / 2, centerY + dm.h / 2 + 7, subSize, "#38BDF8");
+      return;
+    }
+    if (node.type === "sqrt") {
+      const im = measureMathNode(ctx, node.inner, fontSize);
+      const hookW = Math.max(18, fontSize * 0.9);
+      const topY = centerY - im.h / 2 - 5, botY = centerY + im.h / 2 + 4;
+      ctx.strokeStyle = "#FBBF24";
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(x + 2, centerY + 2);
+      ctx.lineTo(x + hookW * 0.35, centerY + 2);
+      ctx.lineTo(x + hookW * 0.62, botY);
+      ctx.lineTo(x + hookW, topY);
+      ctx.lineTo(x + hookW + im.w + 10, topY);
+      ctx.stroke();
+      drawMathNode(ctx, node.inner, x + hookW + 5, centerY + 2, fontSize, color);
+      return;
+    }
+    if (node.type === "row") {
+      let curX = x;
+      node.parts.forEach((p, idx) => {
+        drawMathNode(ctx, p, curX, centerY, fontSize, color);
+        curX += m.partMetrics[idx].w;
+      });
+    }
+  }
+
+  /**
+   * 7) Corporate Formula Stage + Clean White Variable Cards
+   */
+  function drawFormulaLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "STATUTORY FORMULA", (actor.heading || "FORMULA").trim(), timeMs, actor.headingStartMs, isSettle);
+
+    const fExpr = (actor.formulaText || actor.heading || "Formula").trim();
+    const mathAst = parseMathExpr(fExpr);
+    let eqFontSize = 23;
+    let astSize = measureMathNode(ctx, mathAst, eqFontSize);
+    while (eqFontSize > 14 && astSize.w > 1020) {
+      eqFontSize -= 1;
+      astSize = measureMathNode(ctx, mathAst, eqFontSize);
+    }
+
+    const fx = 90, fy = 94, fw = 1100;
+    const fh = Math.max(98, Math.min(188, Math.round(astSize.h + 58)));
+
+    ctx.save();
+    ctx.shadowColor = "rgba(15, 23, 42, 0.16)";
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 5;
+    ctx.fillStyle = "#0F172A";
+    ctx.beginPath();
+    ctx.roundRect(fx, fy, fw, fh, 14);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+
+    ctx.fillStyle = "rgba(251, 191, 36, 0.18)";
+    ctx.beginPath();
+    ctx.roundRect(fx + fw / 2 - 74, fy + 10, 148, 22, 11);
+    ctx.fill();
+    ctx.font = "800 10.5px 'Inter', -apple-system, sans-serif";
+    ctx.fillStyle = "#FBBF24";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("EQUATION / RULE", fx + fw / 2, fy + 21.5);
+
+    drawMathNode(ctx, mathAst, fx + (fw - astSize.w) / 2, fy + 38 + (fh - 44) / 2, eqFontSize, "#FFFFFF");
+    ctx.restore();
+
+    if (items.length === 0) return;
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const viewTop = fy + fh + 14, viewBottom = 692, viewH = viewBottom - viewTop;
+    const cardX = 90, cardW = 1100;
+    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const lineH = 27;
+
+    let curY = viewTop + 6;
+    const measured = items.map((item, idx) => {
+      const lines = wrapMindMapText(ctx, item.text || "", cardW - 280, textFont);
+      const cardH = Math.max(76, lines.length * lineH + 32);
+      const box = { item, idx, lines, x: cardX, y: curY, w: cardW, h: cardH };
+      curY += cardH + 14;
+      return box;
+    });
+
+    const totalContentH = curY - (viewTop + 6);
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 2, 1280, viewH + 4);
+    ctx.clip();
+
+    const VAR_COLORS = ["#1D4ED8", "#047857", "#B45309", "#6D28D9"];
+    const VAR_BGS    = ["#EFF6FF", "#ECFDF5", "#FFFBEB", "#F5F3FF"];
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY + (1.0 - eased) * 14;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      const vCol = VAR_COLORS[i % VAR_COLORS.length];
+      const vBg  = VAR_BGS[i % VAR_BGS.length];
+      ctx.save();
+      ctx.globalAlpha = eased;
+      ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? vBg : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, 12);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? vCol : "#CBD5E1";
+      ctx.stroke();
+
+      ctx.fillStyle = vCol;
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY + 10, 4, b.h - 20, 2);
+      ctx.fill();
+
+      ctx.fillStyle = vBg;
+      ctx.beginPath();
+      ctx.roundRect(b.x + 20, drawY + (b.h - 38) / 2, 212, 38, 8);
+      ctx.fill();
+      ctx.strokeStyle = vCol;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.font = "700 13px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = vCol;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText((b.item.label || `TERM ${i + 1}`).toUpperCase(), b.x + 20 + 106, drawY + b.h / 2 + 0.5, 196);
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      const textBlockH = b.lines.length * lineH;
+      const startTY = drawY + Math.max(16, (b.h - textBlockH) / 2);
+      b.lines.forEach((ln, li) => ctx.fillText(ln, b.x + 252, startTY + li * lineH));
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * 8) Corporate Exam Trap & Amendment Alert Cards
+   */
+  function drawTrapLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "EXAM ALERTS", (actor.heading || "EXAM TRAPS & AMENDMENTS").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const TRAP_STYLE = {
+      trap:      { label: "⚠  EXAM TRAP",          color: "#DC2626", hdrBg: "#FEF2F2", pillBg: "#FEE2E2", activeBg: "#FFF5F5" },
+      amendment: { label: "★  FINANCE ACT UPDATE", color: "#B45309", hdrBg: "#FFFBEB", pillBg: "#FEF3C7", activeBg: "#FEF9EE" },
+      tip:       { label: "✓  CORRECT RULE",       color: "#047857", hdrBg: "#ECFDF5", pillBg: "#D1FAE5", activeBg: "#F0FDF9" }
+    };
+
+    const viewTop = 104, viewBottom = 692, viewH = viewBottom - viewTop;
+    const cardX = 90, cardW = 1100;
+    const textFont = "500 19px 'Inter', -apple-system, sans-serif";
+    const lineH = 28;
+    const hdrBandH = 44;
+
+    let curY = viewTop + 8;
+    const measured = items.map((item, idx) => {
+      const st = TRAP_STYLE[item.kind] || TRAP_STYLE.trap;
+      const lines = wrapMindMapText(ctx, item.text || "", cardW - 52, textFont);
+      const cardH = Math.max(106, hdrBandH + 22 + lines.length * lineH + 20);
+      const box = { item, idx, st, lines, x: cardX, y: curY, w: cardW, h: cardH };
+      curY += cardH + 18;
+      return box;
+    });
+
+    const totalContentH = curY - (viewTop + 8);
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop - 4, 1280, viewH + 8);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY + (1.0 - eased) * 14;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+      ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.12)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 16 : 8;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = isActive ? b.st.activeBg : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, 12);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.0 : 1.0;
+      ctx.strokeStyle = isActive ? b.st.color : "#CBD5E1";
+      ctx.stroke();
+
+      ctx.fillStyle = b.st.hdrBg;
+      ctx.beginPath();
+      ctx.roundRect(b.x + 1, drawY + 1, b.w - 2, hdrBandH, [11, 11, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = b.st.color;
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY + 10, 5, b.h - 20, 2.5);
+      ctx.fill();
+
+      ctx.font = "800 11.5px 'Inter', -apple-system, sans-serif";
+      const pw = ctx.measureText(b.st.label).width + 24;
+      ctx.fillStyle = b.st.pillBg;
+      ctx.beginPath();
+      ctx.roundRect(b.x + 22, drawY + 10, pw, 24, 6);
+      ctx.fill();
+      ctx.fillStyle = b.st.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(b.st.label, b.x + 22 + pw / 2, drawY + 22.5);
+
+      ctx.font = "700 12px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = "#64748B";
+      ctx.textAlign = "right";
+      ctx.fillText(`ALERT #${String(i + 1).padStart(2, "0")}`, b.x + b.w - 22, drawY + 22.5);
+
+      ctx.font = textFont;
+      ctx.fillStyle = isActive || isSettle ? "#0F172A" : "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      b.lines.forEach((ln, li) => ctx.fillText(ln, b.x + 26, drawY + hdrBandH + 18 + li * lineH));
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
+  }
+
+  /**
+   * 9) Corporate Bento Revision Grid
+   */
+  function drawBentoLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "REVISION GRID", (actor.heading || "AT-A-GLANCE REVISION").trim(), timeMs, actor.headingStartMs, isSettle);
+    if (items.length === 0) return;
+
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const BENTO_ACCENTS = ["#1D4ED8", "#0284C7", "#047857", "#B45309", "#BE185D", "#6D28D9"];
+    const BENTO_BGS     = ["#EFF6FF", "#F0F9FF", "#ECFDF5", "#FFFBEB", "#FDF2F8", "#F5F3FF"];
+    const total = items.length;
+    const cols = total <= 4 ? 2 : 3;
+    const rows = Math.ceil(total / cols);
+    const gx = 70, gw = 1140, gap = 22;
+    const tileW = (gw - gap * (cols - 1)) / cols;
+
+    const textFont = cols === 2 ? "500 21px 'Inter', -apple-system, sans-serif" : "500 18.5px 'Inter', -apple-system, sans-serif";
+    const lineH = cols === 2 ? 31 : 27;
+
+    let maxLines = 2;
+    const wrappedAll = items.map(it => {
+      const lines = wrapMindMapText(ctx, it.text || "", tileW - 44, textFont);
+      if (lines.length > maxLines) maxLines = lines.length;
+      return lines;
+    });
+
+    const headerBandH = 48;
+    const idealTileH = Math.max(168, headerBandH + 22 + Math.min(6, maxLines) * lineH + 24);
+    const maxAvailH = (580 - gap * (rows - 1)) / Math.max(1, rows);
+    const tileH = Math.min(idealTileH, maxAvailH);
+    const totalGridH = rows * tileH + (rows - 1) * gap;
+    const gy = 104 + Math.max(8, Math.round((584 - totalGridH) / 2));
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const it = items[i];
+      const r = Math.floor(i / cols), c = i % cols;
+      if (r >= 3) break;
+
+      const sMs = it.startMs || 0, eMs = it.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 340));
+      const eased = window.TWEEN.ease.easeOutBack(enterT);
+
+      const tx = gx + c * (tileW + gap), ty = gy + r * (tileH + gap);
+      const accent = BENTO_ACCENTS[i % BENTO_ACCENTS.length];
+      const activeBg = BENTO_BGS[i % BENTO_BGS.length];
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1.0, enterT * 1.4);
+      ctx.translate(tx + tileW / 2, ty + tileH / 2);
+      if (!isSettle && enterT < 1.0) {
+        const sc = 0.93 + 0.07 * eased;
+        ctx.scale(sc, sc);
+      }
+
+      const rx = -tileW / 2, ry = -tileH / 2;
+      ctx.shadowColor = isActive ? "rgba(15, 23, 42, 0.14)" : "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = isActive ? 18 : 10;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = isActive ? activeBg : "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, tileW, tileH, 14);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = isActive ? 2.2 : 1.0;
+      ctx.strokeStyle = isActive ? accent : "#CBD5E1";
+      ctx.stroke();
+
+      ctx.fillStyle = "#F8FAFC";
+      ctx.beginPath();
+      ctx.roundRect(rx + 1, ry + 1, tileW - 2, headerBandH, [13, 13, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(rx + 16, ry + 13, 5, 22, 2.5);
+      ctx.fill();
+
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(rx + tileW - 48, ry + 12, 32, 24, 6);
+      ctx.fill();
+      ctx.font = "800 12px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(i + 1).padStart(2, "0"), rx + tileW - 32, ry + 24.5);
+
+      ctx.font = "800 14.5px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText((it.label || `POINT ${i + 1}`).toUpperCase(), rx + 30, ry + 24.5, tileW - 92);
+
+      const lines = wrappedAll[i].slice(0, 6);
+      const bodyAreaH = tileH - headerBandH;
+      const startTextY = ry + headerBandH + Math.max(16, (bodyAreaH - lines.length * lineH) / 2);
+
+      ctx.font = textFont;
+      ctx.fillStyle = "#1E293B";
+      ctx.textBaseline = "top";
+      lines.forEach((ln, li) => ctx.fillText(ln, rx + 22, startTextY + li * lineH, tileW - 44));
+      ctx.restore();
+    }
+  }
+
+  /**
+   * 10) Corporate Proforma Computation Statement
+   */
+  function drawComputationLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle) {
+    const items = actor.items || [];
+    drawLayoutStickyHeader(ctx, "PROFORMA STATEMENT", (actor.heading || "PROFORMA COMPUTATION").trim(), timeMs, actor.headingStartMs, isSettle);
+
+    const bx = 90, bw = 1100, hdrY = 96, hdrH = 44;
+    const amtColW = 240;
+    const labelColW = bw - amtColW;
+
+    ctx.save();
+    ctx.fillStyle = "#1E293B";
+    ctx.beginPath();
+    ctx.roundRect(bx, hdrY, bw, hdrH, [10, 10, 0, 0]);
+    ctx.fill();
+    ctx.font = "700 14px 'Inter', -apple-system, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillText((actor.leftCol || "PARTICULARS").toUpperCase(), bx + 74, hdrY + hdrH / 2 + 0.5, labelColW - 92);
+    ctx.textAlign = "right";
+    ctx.fillText((actor.rightCol || "AMOUNT (₹)").toUpperCase(), bx + bw - 26, hdrY + hdrH / 2 + 0.5, amtColW - 32);
+    ctx.restore();
+
+    if (items.length === 0) return;
+    const lastIdx = getLastVisibleIdx(items, timeMs, isSettle);
+    if (lastIdx < 0) return;
+
+    const viewTop = hdrY + hdrH, viewBottom = 692, viewH = viewBottom - viewTop;
+    const textFont = "500 18.5px 'Inter', -apple-system, sans-serif";
+    const totalFont = "700 18.5px 'Inter', -apple-system, sans-serif";
+    const amtFont = "700 18px 'JetBrains Mono', 'Consolas', monospace";
+    const lineH = 26;
+
+    let curY = viewTop;
+    const measured = items.map((item, idx) => {
+      const isTotal = item.op === "=";
+      const lines = wrapMindMapText(ctx, item.label || "", labelColW - 104, isTotal ? totalFont : textFont);
+      const rowH = Math.max(56, lines.length * lineH + 24);
+      const box = { item, idx, isTotal, lines, x: bx, y: curY, w: bw, h: rowH };
+      curY += rowH;
+      return box;
+    });
+
+    const totalContentH = curY - viewTop;
+    const scrollY = computeLayoutAutoScroll(measured, "item", lastIdx, timeMs, viewBottom, isSettle);
+
+    const OP_STYLE = {
+      "+": { sym: "+", color: "#047857", bg: "#D1FAE5" },
+      "-": { sym: "−", color: "#DC2626", bg: "#FEE2E2" },
+      "×": { sym: "×", color: "#B45309", bg: "#FEF3C7" },
+      "÷": { sym: "÷", color: "#B45309", bg: "#FEF3C7" },
+      "=": { sym: "=", color: "#1D4ED8", bg: "#DBEAFE" }
+    };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, viewTop, 1280, viewH + 4);
+    ctx.clip();
+
+    for (let i = 0; i <= lastIdx; i++) {
+      const b = measured[i];
+      const sMs = b.item.startMs || 0, eMs = b.item.endMs || (sMs + 2500);
+      const isActive = !isSettle && timeMs >= sMs && timeMs <= eMs;
+      const enterT = isSettle ? 1.0 : Math.min(1.0, Math.max(0.0, (timeMs - sMs) / 300));
+      const eased = window.TWEEN.ease.easeOutCubic(enterT);
+      const drawY = b.y - scrollY;
+      if (drawY + b.h < viewTop - 10 || drawY > viewBottom + 10) continue;
+
+      const opSt = OP_STYLE[b.item.op] || OP_STYLE["+"];
+      const isLastRow = (i === lastIdx);
+
+      ctx.save();
+      ctx.globalAlpha = eased;
+      ctx.fillStyle = isActive ? "#EFF6FF" : (b.isTotal ? "#F1F5F9" : (i % 2 === 0 ? "#FFFFFF" : "#F8FAFC"));
+      ctx.beginPath();
+      ctx.roundRect(b.x, drawY, b.w, b.h, isLastRow ? [0, 0, 10, 10] : 0);
+      ctx.fill();
+
+      ctx.strokeStyle = isActive ? "#2563EB" : "#CBD5E1";
+      ctx.lineWidth = isActive || b.isTotal ? 1.4 : 1.0;
+      ctx.stroke();
+
+      if (isActive) {
+        ctx.fillStyle = "#2563EB";
+        ctx.fillRect(b.x, drawY, 4, b.h);
+      }
+
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(b.x + labelColW, drawY);
+      ctx.lineTo(b.x + labelColW, drawY + b.h);
+      ctx.stroke();
+
+      ctx.fillStyle = opSt.bg;
+      ctx.beginPath();
+      ctx.roundRect(b.x + 22, drawY + (b.h - 30) / 2, 34, 30, 7);
+      ctx.fill();
+      ctx.font = "800 17px 'Inter', -apple-system, sans-serif";
+      ctx.fillStyle = opSt.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(opSt.sym, b.x + 39, drawY + b.h / 2 + 0.5);
+
+      ctx.font = b.isTotal ? totalFont : textFont;
+      ctx.fillStyle = b.isTotal ? "#1E3A8A" : "#0F172A";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      const startTY = drawY + Math.max(12, (b.h - b.lines.length * lineH) / 2);
+      b.lines.forEach((ln, li) => ctx.fillText(ln, b.x + 74, startTY + li * lineH, labelColW - 92));
+
+      const rawAmt = (b.item.amount || "XXX").trim();
+      const dispAmt = (b.item.op === "-" && !rawAmt.startsWith("(")) ? `(${rawAmt})` : rawAmt;
+      ctx.font = amtFont;
+      ctx.fillStyle = b.isTotal ? "#047857" : (b.item.op === "-" ? "#DC2626" : "#334155");
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(dispAmt, b.x + b.w - 26, drawY + b.h / 2 + 0.5, amtColW - 36);
+
+      if (b.isTotal) {
+        ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(b.x + labelColW + 24, drawY + b.h - 10);
+        ctx.lineTo(b.x + b.w - 22, drawY + b.h - 10);
+        ctx.moveTo(b.x + labelColW + 24, drawY + b.h - 6);
+        ctx.lineTo(b.x + b.w - 22, drawY + b.h - 6);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+    ctx.restore();
+    drawLayoutScrollbar(ctx, scrollY, totalContentH, viewTop, viewH);
   }
 
   /**
@@ -6599,25 +9075,29 @@
    */
   function renderCustomScriptEngine(ctx, payload = {}, bounds, phaseState, themeColors) {
     const actors = payload.actors || [];
-    const p = phaseState.progress;
-    const isSettle = p >= 0.98;
+    const p = (phaseState && phaseState.progress !== undefined) ? phaseState.progress : 1.0;
+    const isSettle = Boolean((phaseState && phaseState.isSettle) || (p >= 0.98) || (window.__HEADLESS_SIMULATION__ === true));
     const effectiveP = isSettle ? 1.0 : window.TWEEN.remap(p, 0.10, 0.98, 0, 1);
     const durationMs = payload.duration_ms || 5400;
     const timeMs = p * durationMs;
 
     ctx.save();
 
-    // EXCLUSIVITY: If this slide contains a Heading shape, render ONLY the Heading shape!
-    // No other shapes, motion conduits, or avatars are permitted on this slide.
+    // Draw the heading shape first: full hero card if solo slide, compact top banner if other shapes coexist.
     const headingActor = actors.find(a => a.isHeading || a.shapeType === "heading" || a.shapeType === "title");
     if (headingActor) {
-      drawHeadingShape(ctx, headingActor, timeMs, durationMs, themeColors, isSettle);
-      ctx.restore();
-      return;
+      const hasOtherShapes = actors.some(a => a !== headingActor);
+      if (hasOtherShapes) {
+        drawHeadingBanner(ctx, headingActor, timeMs, durationMs, themeColors, isSettle);
+      } else {
+        drawHeadingShape(ctx, headingActor, timeMs, durationMs, themeColors, isSettle);
+      }
     }
 
     // 1. Draw motion conduit trails for all moving or popping actors
     actors.forEach(actor => {
+      // Skip heading — already rendered as banner
+      if (actor.isHeading || actor.shapeType === "heading" || actor.shapeType === "title") return;
       // Pop-up animated curved conduit while popping out from parent anchor
       if (actor.popup && actor.popup.active && timeMs >= (actor.startMs || 0)) {
         const { from, to } = actor.popup;
@@ -6687,8 +9167,54 @@
 
     // 2. Render each actor card / token
     actors.forEach((actor, aIdx) => {
+      // Skip the heading actor — already drawn above as a banner
+      if (actor.isHeading || actor.shapeType === "heading" || actor.shapeType === "title") return;
       if (actor.isMindMap || actor.shapeType === "mind" || actor.shapeType === "mindmap") {
         drawMindMapShape(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isPara || actor.shapeType === "para") {
+        drawParaLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isCompare || actor.shapeType === "compare") {
+        drawCompareLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isTimelineLayout || actor.shapeType === "timeline_layout") {
+        drawTimelineLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isProviso || actor.shapeType === "proviso") {
+        drawProvisoLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isTable || actor.shapeType === "table") {
+        drawTableLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isCase || actor.shapeType === "case") {
+        drawCaseLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isFlow || actor.shapeType === "flow") {
+        drawFlowLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isFormulaLayout || actor.shapeType === "formula") {
+        drawFormulaLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isTrap || actor.shapeType === "trap") {
+        drawTrapLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isBento || actor.shapeType === "bento") {
+        drawBentoLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        return;
+      }
+      if (actor.isComputationLayout || actor.shapeType === "computation_layout") {
+        drawComputationLayout(ctx, actor, timeMs, durationMs, themeColors, isSettle);
         return;
       }
       if (actor.isChecklist || actor.shapeType === "checklist") {
@@ -6704,7 +9230,8 @@
         return;
       }
       if (actor.isCalculation || actor.shapeType === "calculation_multiple") {
-        drawCalculationMultipleShape(ctx, actor, timeMs, durationMs, themeColors, isSettle);
+        const isSolo = actors.length === 1;
+        drawCalculationMultipleShape(ctx, actor, timeMs, durationMs, themeColors, isSettle, isSolo);
         return;
       }
 
@@ -6715,10 +9242,9 @@
       let curY = startPos.y;
 
       // Actor Appearance Gate:
-      // In a slide, don't show every shape at once!
-      // Next shape only appears after the dialogue voice of the previous shape is complete.
+      // In settled simulation mode or static scene inspection, all actors are immediately visible
       const actorStartMs = actor.startMs !== undefined ? actor.startMs : (aIdx * 150);
-      if (timeMs < actorStartMs) {
+      if (!isSettle && timeMs < actorStartMs) {
         return; // NOT SPAWNED YET! Remain completely hidden until its turn.
       }
 
@@ -6730,59 +9256,69 @@
 
       const timeSinceSpawn = timeMs - actorStartMs;
 
-      // A. Pop-Up Motion & Elastic Entrance
-      if (popup && popup.active) {
-        const popupDur = popup.durationMs || 950;
-        if (timeSinceSpawn < popupDur) {
-          const t = Math.min(1.0, Math.max(0.0, timeSinceSpawn / popupDur));
-          const easedPos = window.TWEEN.ease.easeOutCubic(t);
-          curX = window.TWEEN.lerp(popup.from.x, popup.to.x, easedPos);
-          curY = window.TWEEN.lerp(popup.from.y, popup.to.y, easedPos);
+      if (isSettle) {
+        introT = 1.0;
+        introAlpha = 1.0;
+        introScale = 1.0;
+        introOffsetY = 0;
+        curX = (motion && motion.hasMotion) ? motion.to.x : ((popup && popup.active) ? popup.to.x : startPos.x);
+        curY = (motion && motion.hasMotion) ? motion.to.y : ((popup && popup.active) ? popup.to.y : startPos.y);
+      } else {
+        // A. Pop-Up Motion & Elastic Entrance
+        if (popup && popup.active) {
+          const popupDur = popup.durationMs || 950;
+          if (timeSinceSpawn < popupDur) {
+            const t = Math.min(1.0, Math.max(0.0, timeSinceSpawn / popupDur));
+            const easedPos = window.TWEEN.ease.easeOutCubic(t);
+            curX = window.TWEEN.lerp(popup.from.x, popup.to.x, easedPos);
+            curY = window.TWEEN.lerp(popup.from.y, popup.to.y, easedPos);
 
-          const scaleT = Math.min(1.0, t * 1.25);
-          introScale = 0.25 + 0.75 * window.TWEEN.ease.easeOutBack(scaleT);
-          introAlpha = Math.min(1.0, t * 2.5);
-        } else {
-          curX = popup.to.x;
-          curY = popup.to.y;
-          introScale = 1.0;
-          introAlpha = 1.0;
+            const scaleT = Math.min(1.0, t * 1.25);
+            introScale = 0.25 + 0.75 * window.TWEEN.ease.easeOutBack(scaleT);
+            introAlpha = Math.max(0.1, Math.min(1.0, t * 2.5));
+          } else {
+            curX = popup.to.x;
+            curY = popup.to.y;
+            introScale = 1.0;
+            introAlpha = 1.0;
+          }
+        } else if (motion && motion.hasMotion) {
+          if (timeMs >= motion.endMs) {
+            curX = motion.to.x;
+            curY = motion.to.y;
+          } else if (timeMs >= motion.startMs) {
+            const t = (timeMs - motion.startMs) / (motion.endMs - motion.startMs);
+            const easedT = window.TWEEN.ease.easeInOutCubic(Math.min(1.0, Math.max(0.0, t)));
+            curX = window.TWEEN.lerp(motion.from.x, motion.to.x, easedT);
+            curY = window.TWEEN.lerp(motion.from.y, motion.to.y, easedT);
+          } else {
+            curX = motion.from.x;
+            curY = motion.from.y;
+          }
         }
-      } else if (motion && motion.hasMotion) {
-        if (timeMs >= motion.endMs) {
-          curX = motion.to.x;
-          curY = motion.to.y;
-        } else if (timeMs >= motion.startMs) {
-          const t = (timeMs - motion.startMs) / (motion.endMs - motion.startMs);
-          const easedT = window.TWEEN.ease.easeInOutCubic(Math.min(1.0, Math.max(0.0, t)));
-          curX = window.TWEEN.lerp(motion.from.x, motion.to.x, easedT);
-          curY = window.TWEEN.lerp(motion.from.y, motion.to.y, easedT);
-        } else {
-          curX = motion.from.x;
-          curY = motion.from.y;
-        }
-      }
 
-      if (!popup || !popup.active) {
-        if (timeSinceSpawn < introDurationMs) {
-          introT = Math.min(1.0, Math.max(0.0, timeSinceSpawn / introDurationMs));
-          if (intro.includes("fade")) {
-            introAlpha = introT;
-          } else if (intro.includes("pop") || intro.includes("scale")) {
-            introAlpha = Math.min(1.0, introT * 1.5);
-            introScale = window.TWEEN.ease.easeOutBack(introT);
-          } else if (intro.includes("drop") || intro.includes("fall")) {
-            introAlpha = Math.min(1.0, introT * 1.5);
-            introOffsetY = (1.0 - window.TWEEN.ease.easeOutBack(introT)) * -40;
-          } else if (intro.includes("slide")) {
-            introAlpha = introT;
-            introOffsetY = (1.0 - window.TWEEN.ease.easeOutCubic(introT)) * 25;
+        const safeIntro = String(intro || "fade").toLowerCase();
+        if (!popup || !popup.active) {
+          if (timeSinceSpawn < introDurationMs) {
+            introT = Math.min(1.0, Math.max(0.0, timeSinceSpawn / introDurationMs));
+            if (safeIntro.includes("fade")) {
+              introAlpha = Math.max(0.1, introT);
+            } else if (intro.includes("pop") || intro.includes("scale")) {
+              introAlpha = Math.max(0.1, Math.min(1.0, introT * 1.5));
+              introScale = window.TWEEN.ease.easeOutBack(introT);
+            } else if (intro.includes("drop") || intro.includes("fall")) {
+              introAlpha = Math.max(0.1, Math.min(1.0, introT * 1.5));
+              introOffsetY = (1.0 - window.TWEEN.ease.easeOutBack(introT)) * -40;
+            } else if (intro.includes("slide")) {
+              introAlpha = Math.max(0.1, introT);
+              introOffsetY = (1.0 - window.TWEEN.ease.easeOutCubic(introT)) * 25;
+            }
           }
         }
       }
 
       ctx.save();
-      ctx.globalAlpha = introAlpha;
+      ctx.globalAlpha = isSettle ? 1.0 : Math.max(0.1, introAlpha);
       ctx.translate(curX, curY + introOffsetY);
       
       // Professional scale boost (1.45x) so shapes boldly fill the enlarged canvas area
@@ -6793,7 +9329,8 @@
       const accentTheme = (window.THEME && window.THEME.colors.accent[accent]) ||
                           (window.THEME ? window.THEME.colors.accent.indigo : { main: "#4F46E5", light: "#EEF2FF", border: "#C7D2FE", dark: "#3730A3" });
 
-      const isPill = shapeType.toLowerCase() === "pill" || shapeType.toLowerCase() === "badge";
+      const isPill = (shapeType.toLowerCase() === "badge") ||
+                     (shapeType.toLowerCase() === "pill" && (!window.SHAPE_CATALOG || !window.SHAPE_CATALOG.drawPillShape));
 
       if (isPill) {
         // Render as clean, prominent Pill / Stamp Chip
@@ -6946,25 +9483,17 @@ shape (Pill) (Section 148: Temporary Possession Delivered) (center bottom) (drop
     },
 
     switchMode(mode) {
-      const btnLaw = document.getElementById("tab_btn_law");
-      const btnScript = document.getElementById("tab_btn_script");
-      const lawSection = document.getElementById("input_section");
-      const storyReview = document.getElementById("output_section");
-      const scriptSection = document.getElementById("prompt_studio_section");
-      const animSection = document.getElementById("animation_section");
-
-      if (mode === "script") {
-        if (btnLaw) btnLaw.classList.remove("active");
-        if (btnScript) btnScript.classList.add("active");
-        if (lawSection) lawSection.style.display = "none";
-        if (storyReview) storyReview.style.display = "none";
-        if (scriptSection) scriptSection.style.display = "flex";
-      } else {
-        if (btnScript) btnScript.classList.remove("active");
-        if (btnLaw) btnLaw.classList.add("active");
-        if (scriptSection) scriptSection.style.display = "none";
-        if (lawSection) lawSection.style.display = "flex";
+      // Legacy: now delegates to PROMPT_CREATOR.switchStudioTab for unified tab handling
+      if (window.PROMPT_CREATOR && typeof window.PROMPT_CREATOR.switchStudioTab === "function") {
+        window.PROMPT_CREATOR.switchStudioTab(mode === "law" ? "pdf" : "script");
+        return;
       }
+      const btnScript = document.getElementById("tab_btn_script");
+      const scriptSection = document.getElementById("prompt_studio_section");
+      const pdfSection = document.getElementById("pdf_prompt_section");
+      if (btnScript) btnScript.classList.add("active");
+      if (scriptSection) scriptSection.style.display = "flex";
+      if (pdfSection) pdfSection.style.display = "none";
     },
 
     toggleShapeCatalog() {
@@ -7003,7 +9532,7 @@ shape (Pill) (Section 148: Temporary Possession Delivered) (center bottom) (drop
 
     initCatalogUI() {
       const grid = document.getElementById("shape_catalog_grid");
-      if (!grid || grid.children.length > 0) return; // already initialized
+      if (!grid || !grid.children || grid.children.length > 0) return; // already initialized
 
       if (!window.SHAPE_CATALOG) return;
 
@@ -7056,7 +9585,9 @@ shape (Pill) (Section 148: Temporary Possession Delivered) (center bottom) (drop
       });
     },
 
-    parseScriptPrompt: parseScriptPrompt
+    parseScriptPrompt: parseScriptPrompt,
+    resolveShapeMeta: resolveShapeMeta,
+    SHAPE_PALETTES: SHAPE_PALETTES
   };
 
   // Auto-init catalog UI on page load if container exists

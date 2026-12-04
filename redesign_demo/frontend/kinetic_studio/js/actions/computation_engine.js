@@ -187,29 +187,24 @@
         radius: window.THEME.radii.lg
       });
 
-      // Header Banner (42px)
-      ctx.fillStyle = themeColors.bgSubtle;
-      ctx.beginPath();
-      ctx.roundRect(cardX, cardY, cardW, 42, [window.THEME.radii.lg, window.THEME.radii.lg, 0, 0]);
-      ctx.fill();
-      ctx.strokeStyle = themeColors.border;
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      // Header: Custom title centered, or no header if no title
+      const hasTitle = title && title !== "Statutory Computation Ledger";
+      const headerH = hasTitle ? 36 : 8;
 
-      window.ICONS.draw(ctx, "calculator", cardX + 22, cardY + 21, 18, window.THEME.colors.accent.indigo.main);
+      if (hasTitle) {
+        ctx.font = "800 14px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = themeColors.textPrimary;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(title.toUpperCase(), cardX + cardW / 2, cardY + 20);
 
-      ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillStyle = themeColors.textPrimary;
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(title.toUpperCase(), cardX + 44, cardY + 21);
-
-      // Currency indicator on right
-      window.SHARED_DRAW.pill(ctx, currency, cardX + cardW - 74, cardY + 10, {
-        fill: themeColors.bgCard,
-        textFill: themeColors.textSecondary,
-        stroke: themeColors.border
-      });
+        ctx.strokeStyle = themeColors.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cardX + 16, cardY + headerH);
+        ctx.lineTo(cardX + cardW - 16, cardY + headerH);
+        ctx.stroke();
+      }
 
       // 2. Fixed Result Box (Bottom 52px)
       const resultBoxH = 50;
@@ -222,7 +217,7 @@
       const showResult = isSettle || resultP > 0;
 
       // Available height for items between header and result box
-      const listStartY = cardY + 48;
+      const listStartY = cardY + headerH + 6;
       const availH = resultBoxY - listStartY - 8;
 
       // Compute row heights

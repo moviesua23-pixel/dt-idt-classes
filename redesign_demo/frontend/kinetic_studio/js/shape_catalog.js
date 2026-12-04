@@ -38,7 +38,7 @@
     const list = Array.isArray(keywords) ? keywords : [keywords];
     const cat = CATEGORIES[categoryId] || CATEGORIES.goods;
     list.forEach(k => {
-      const clean = k.toLowerCase().replace(/[\\s\\-_]+/g, "");
+      const clean = k.toLowerCase().replace(/[\s\-_]+/g, "");
       REGISTRY[clean] = {
         key: k,
         cleanKey: clean,
@@ -117,7 +117,8 @@
   reg(["watch", "luxury_watch"], "goods", "watch", "watch");
 
   // 5. Documents & Instruments
-  reg(["contract", "deed", "agreement"], "documents", "file-text", "document");
+  reg(["contract", "deed", "agreement", "document", "legal_document"], "documents", "file-text", "document");
+  reg(["clause", "subclause", "proviso", "legal_clause", "article_clause", "clause_card"], "documents", "file-text", "clause");
   reg(["cheque", "check", "bank_cheque"], "documents", "credit-card", "cheque");
   reg(["cheque_crossed", "crossed_cheque", "stop_sign_cheque", "dishonoured_cheque", "bounced_cheque"], "documents", "credit-card", "cheque_crossed");
   reg(["promissory_note", "demand_note", "will", "testament"], "documents", "file-text", "promissory_note");
@@ -151,6 +152,7 @@
   reg(["tax_office", "revenue_dept", "it_dept"], "law", "building", "building");
   reg(["handcuffs", "arrest", "penal_action", "lock_warrant", "seizure_order"], "law", "lock", "handcuffs");
   reg(["customs_scanner", "customs"], "law", "scan", "customs_scanner");
+  reg(["pill", "badge_chip", "status_capsule", "statutory_pill", "legal_pill"], "law", "check-circle", "pill");
 
   // 8. Corporate Governance
   reg(["mind", "mindmap", "mind_map", "mind map", "concept_map", "tree_map", "hierarchy_map"], "corporate", "network", "mind");
@@ -185,6 +187,7 @@
   reg(["calendar", "assessment_year", "financial_year", "year_badge", "3_year_limitation"], "time", "calendar", "calendar");
   reg(["hourglass", "expiry", "time_barred"], "time", "hourglass", "hourglass");
   reg(["deadline_flag", "due_date", "timeline_dot", "milestone", "180_day_badge", "180_days", "half_year"], "time", "flag", "deadline");
+  reg(["timeline", "stepped_timeline", "chronology", "timeline_axis", "timeline_track"], "time", "clock", "timeline");
 
   // 12. Direct & Indirect Tax
   reg(["itr_form", "income_tax_return", "itr", "gst_return", "gstr1", "gstr3b", "gstin", "tds_certificate", "form_16", "form_26as"], "tax", "file-text", "tax_doc");
@@ -249,13 +252,13 @@
     const str = rawShapeStr.trim();
     let overlayType = null;
     let baseName = str;
-    const overlayMatch = str.match(/^(.*?)\\s*\\[(.*?)\\]$/);
+    const overlayMatch = str.match(/^(.*?)\s*\[(.*?)\]$/);
     if (overlayMatch) {
       baseName = overlayMatch[1].trim();
       overlayType = overlayMatch[2].trim().toLowerCase();
     }
 
-    const clean = baseName.toLowerCase().replace(/[\\s\\-_]+/g, "");
+    const clean = baseName.toLowerCase().replace(/[\s\-_]+/g, "");
 
     // 1. Direct match in registry
     let found = REGISTRY[clean];
@@ -272,7 +275,7 @@
 
     // 3. Fallback to raw Lucide icon if name exists directly in window.COLORFUL_SHAPES_DATA
     if (!found && window.COLORFUL_SHAPES_DATA) {
-      const hyphenKey = baseName.toLowerCase().replace(/[\\s_]+/g, "-");
+      const hyphenKey = baseName.toLowerCase().replace(/[\s_]+/g, "-");
       if (window.COLORFUL_SHAPES_DATA[hyphenKey]) {
         found = {
           key: baseName,
@@ -1033,6 +1036,83 @@ function drawDocumentShape(ctx, accentTheme = {}) {
     circ(ctx, x + w - 13, y + h - 12, 8, C.red, C.redLo, 1.3);
     circ(ctx, x + w - 13, y + h - 12, 5, null, "rgba(255,255,255,0.55)", 1);
     sparkle(ctx, x + w - 13, y + h - 12, 3, "rgba(255,255,255,0.85)");
+    ctx.restore();
+  }
+
+function drawTimelineShape(ctx, accentTheme = {}) {
+    const t = T(accentTheme);
+    ctx.save(); ctx.translate(0, -6);
+    ground(ctx, 0, 28, 44, 4);
+    // Main horizontal track bar
+    const barW = 72, barH = 10;
+    box(ctx, -barW / 2, -barH / 2, barW, barH, 5, grad(ctx, -barW / 2, 0, barW / 2, 0, t.hi, t.lo), t.line, 1.3);
+    // 3 Milestone nodes with connecting rings and stems
+    const nodes = [-24, 0, 24];
+    nodes.forEach((nx, idx) => {
+      // Vertical stem
+      line(ctx, nx, -18, nx, 18, t.line, 1.4);
+      // Milestone dot / pin
+      circ(ctx, nx, -18, 6.5, C.white, t.line, 1.3);
+      circ(ctx, nx, -18, 3.5, idx === 1 ? C.gold : t.m, null);
+      // Base tick
+      circ(ctx, nx, 18, 4, t.soft, t.ring, 1.1);
+    });
+    // Floating milestone flag at center node
+    poly(ctx, [[0, -18], [14, -24], [0, -30]], C.red, C.redLo, 1.1);
+    line(ctx, 0, -18, 0, -32, C.s500, 1.3);
+    ctx.restore();
+  }
+
+function drawClauseShape(ctx, accentTheme = {}) {
+    const t = T(accentTheme);
+    ctx.save(); ctx.translate(0, -10);
+    ground(ctx, 0, 32, 34, 3.5);
+    // Clause parchment sheet
+    const w = 54, h = 64, x = -w / 2, y = -h / 2;
+    lift(ctx);
+    box(ctx, x, y, w, h, 4, grad(ctx, x, y, x + w, y + h, C.paper, C.paperLo), C.s300, 1.3);
+    noShadow(ctx);
+    // Section symbol header badge
+    box(ctx, x + 8, y + 8, 20, 14, 2, t.soft, t.ring, 1);
+    ctx.fillStyle = t.deep; ctx.font = "800 11px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("\u00A7", x + 18, y + 15); ctx.textBaseline = "alphabetic";
+    // Title rule
+    line(ctx, x + 32, y + 15, x + w - 8, y + 15, t.m, 2);
+    // Clause indented text lines
+    for (let i = 0; i < 4; i++) {
+      const lineY = y + 28 + i * 7;
+      circ(ctx, x + 11, lineY - 1, 1.6, t.m, null);
+      line(ctx, x + 16, lineY - 1, x + w - 10, lineY - 1, C.s300, 1.3);
+    }
+    // Verified check stamp in corner
+    circ(ctx, x + w - 12, y + h - 12, 6.5, C.emerald, C.emeraldLo, 1);
+    ctx.strokeStyle = C.white; ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(x + w - 15, y + h - 12); ctx.lineTo(x + w - 13, y + h - 10); ctx.lineTo(x + w - 9, y + h - 14); ctx.stroke();
+    ctx.restore();
+  }
+
+function drawPillShape(ctx, accentTheme = {}) {
+    const t = T(accentTheme);
+    ctx.save(); ctx.translate(0, -6);
+    ground(ctx, 0, 24, 38, 4);
+    // Horizontal capsule pill
+    const w = 68, h = 28, x = -w / 2, y = -h / 2;
+    lift(ctx);
+    box(ctx, x, y, w, h, h / 2, grad(ctx, x, y, x + w, y + h, t.hi, t.lo), t.line, 1.4);
+    noShadow(ctx);
+    // Left half accent tint
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.clip();
+    box(ctx, x, y, w / 2, h, 0, "rgba(255,255,255,0.22)", null);
+    ctx.restore();
+    // Inner check-circle emblem
+    circ(ctx, x + 16, 0, 8, C.white, t.line, 1.2);
+    ctx.strokeStyle = t.deep || t.m; ctx.lineWidth = 1.8; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(x + 13, 0); ctx.lineTo(x + 15.5, 2.5); ctx.lineTo(x + 19.5, -2.5); ctx.stroke();
+    // Pill divider & status bars
+    line(ctx, 0, -h / 2 + 3, 0, h / 2 - 3, "rgba(255,255,255,0.45)", 1.2);
+    box(ctx, 8, -5, 18, 4, 1.5, C.white, null);
+    box(ctx, 8, 3, 12, 3, 1, "rgba(255,255,255,0.75)", null);
     ctx.restore();
   }
 
@@ -2530,6 +2610,30 @@ function drawLegalSymbolShape(ctx, sub, accentTheme = {}) {
       drawPersonShape(ctx, custom, accentTheme);
       return true;
     }
+    if (custom === "timeline" && typeof drawTimelineShape === "function") {
+      drawTimelineShape(ctx, accentTheme);
+      return true;
+    }
+    if (custom === "clause" && typeof drawClauseShape === "function") {
+      drawClauseShape(ctx, accentTheme);
+      return true;
+    }
+    if (custom === "pill" && typeof drawPillShape === "function") {
+      drawPillShape(ctx, accentTheme);
+      return true;
+    }
+    if (custom === "document" && typeof drawDocumentShape === "function") {
+      drawDocumentShape(ctx, accentTheme);
+      return true;
+    }
+    if (custom === "building" && typeof drawBuildingShape === "function") {
+      drawBuildingShape(ctx, "building", accentTheme);
+      return true;
+    }
+    if (custom === "factory" && typeof drawFactoryShape === "function") {
+      drawFactoryShape(ctx, accentTheme);
+      return true;
+    }
 
     const parts = custom.split("_");
     const camel = parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join("");
@@ -2555,6 +2659,9 @@ function drawLegalSymbolShape(ctx, sub, accentTheme = {}) {
     OVERLAYS,
     lookup,
     drawShape,
+    drawClauseShape,
+    drawPillShape,
+    drawTimelineShape,
     drawAccountantShape,
     drawAircraftShape,
     drawApartmentShape,

@@ -6,28 +6,12 @@ on:
     - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
-      subject:
-        description: 'Subject to process (DT / IDT / BOTH)'
+      stage:
+        description: 'Pipeline stage (all / sm_summary / sm / presentations / qb / corrigendum)'
         required: true
-        default: 'BOTH'
-      chapter:
-        description: 'Specific Chapter number to process (leave blank for sequential)'
-        required: false
-        default: ''
-      question:
-        description: 'Specific Question number to process (e.g. 32)'
-        required: false
-        default: ''
-      force:
-        description: 'Force re-generation even if already exists (true/false)'
-        required: false
-        default: 'false'
-      only_new:
-        description: 'Process strictly brand new questions not yet in Google Sheets (true/false)'
-        required: false
-        default: 'false'
+        default: 'all'
       limit:
-        description: 'Max new questions to process in this run (leave blank for unlimited)'
+        description: 'Max presentations to synthesize in Stage 3 (leave blank for unlimited)'
         required: false
         default: ''
 
@@ -69,25 +53,14 @@ jobs:
           DRIVE_ROOT_ID: ${{ secrets.DRIVE_ROOT_ID }}
           SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
         run: |
-          CLI_ARGS=""
-          if [ -n "${{ github.event.inputs.subject }}" ] && [ "${{ github.event.inputs.subject }}" != "BOTH" ]; then
-            CLI_ARGS="$CLI_ARGS --subject ${{ github.event.inputs.subject }}"
-          fi
-          if [ -n "${{ github.event.inputs.chapter }}" ]; then
-            CLI_ARGS="$CLI_ARGS --chapter ${{ github.event.inputs.chapter }}"
-          fi
-          if [ -n "${{ github.event.inputs.question }}" ]; then
-            CLI_ARGS="$CLI_ARGS --question ${{ github.event.inputs.question }}"
-          fi
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
-            CLI_ARGS="$CLI_ARGS --force"
-          elif [ "${{ github.event.inputs.only_new }}" = "true" ]; then
-            CLI_ARGS="$CLI_ARGS --only-new"
+          CLI_ARGS="--stage ${GITHUB_STAGE:-all}"
+          if [ -n "${{ github.event.inputs.stage }}" ]; then
+            CLI_ARGS="--stage ${{ github.event.inputs.stage }}"
           fi
           if [ -n "${{ github.event.inputs.limit }}" ]; then
             CLI_ARGS="$CLI_ARGS --limit ${{ github.event.inputs.limit }}"
           fi
-          python -u pipeline/cloud_pipeline_runner.py $CLI_ARGS
+          python -u pipeline/sm_qb_corrigendum_pipeline.py $CLI_ARGS
 
       - name: Commit & Push Updated Data Files (if any)
         run: |
