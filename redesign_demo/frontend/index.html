@@ -6267,10 +6267,19 @@ function makePlayer(p, q){
  }
 
  let masterAudioIdx = 0;
+ if (window.__currAudio) {
+  try {
+   window.__currAudio.onended = null;
+   window.__currAudio.onerror = null;
+   window.__currAudio.pause();
+   window.__currAudio.src = "";
+  } catch(e) {}
+ }
  const audio = new Audio();
  audio.preload = "auto";
  audio.src = isDiscreteMode ? (getDiscreteAudioUrl(discretePlaylist[0]) || audioUrl) : audioUrl;
  audio.addEventListener("error", () => {
+  if (window.__kineticSeqActive) return;
   if (!isDiscreteMode && masterAudioIdx < masterAudioCandidates.length - 1) {
    masterAudioIdx++;
    console.warn("[AUDIO] Switching to next fallback candidate:", masterAudioCandidates[masterAudioIdx]);
@@ -7687,13 +7696,37 @@ function makePlayer(p, q){
     if (vtdLabel) {
      vtdLabel.textContent = `Slide ${sIdx + 1} · 🎙️ ${cue.label || 'Voice'} (${idx + 1}/${flatCues.length})`;
     }
-    const url = cue.stream_url || ("https://drive.google.com/uc?export=download&id=" + cue.drive_file_id);
-    audio.onended = () => {
-     if (playing && window.__kineticSeqActive) playSeqAt(idx + 1);
+    const fid = cue.drive_file_id || "";
+    const cueUrls = [];
+    if (fid) {
+     cueUrls.push("https://drive.usercontent.google.com/download?id=" + fid + "&export=download");
+     cueUrls.push("https://docs.google.com/uc?export=open&id=" + fid);
+     cueUrls.push("https://drive.google.com/uc?export=download&id=" + fid);
+    } else if (cue.stream_url) {
+     cueUrls.push(cue.stream_url);
+    }
+    let cueUrlIdx = 0;
+    const tryCueUrl = async () => {
+     if (!playing || !window.__kineticSeqActive) return;
+     if (cueUrlIdx >= cueUrls.length) {
+      console.warn("All Drive URLs failed for cue:", cue);
+      return;
+     }
+     const nextUrl = cueUrls[cueUrlIdx++];
+     audio.onerror = () => {
+      if (playing && window.__kineticSeqActive) tryCueUrl();
+     };
+     audio.onended = () => {
+      if (playing && window.__kineticSeqActive) playSeqAt(idx + 1);
+     };
+     audio.src = nextUrl;
+     audio.playbackRate = speeds[si];
+     try { await audio.play(); } catch(e) {
+      console.warn("Discrete cue play error, trying next URL:", e);
+      if (playing && window.__kineticSeqActive && cueUrlIdx < cueUrls.length) tryCueUrl();
+     }
     };
-    audio.src = url;
-    audio.playbackRate = speeds[si];
-    try { await audio.play(); } catch(e) { console.warn("Discrete cue play error:", e); }
+    tryCueUrl();
    };
 
    root.classList.add("playing");
@@ -8173,6 +8206,7 @@ function makePlayer(p, q){
   }
  };
  audio.onerror = () => {
+  if (window.__kineticSeqActive) return;
   // If audio is actively playing or has already played past t=0, ignore aborted switch events
   if (audio.currentTime > 0 && !audio.paused) return;
   if (audio.src && audio.src.includes("drive.google.com") && localAudioUrl && audio.src !== localAudioUrl) {
