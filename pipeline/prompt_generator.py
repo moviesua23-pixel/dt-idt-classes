@@ -30,59 +30,49 @@ from pipeline.synthesize_discrete_points import (
 )
 
 # Universal Domain Principle prompt instructions for Gemini
-PROMPT_GENERATOR_SYSTEM_PROMPT = """You are an expert CA Final Direct Tax and Indirect Tax faculty at TaxMaster.
-You convert statutory tax provision summaries into high-impact, visual presentation studio scripts for CA students.
+PROMPT_GENERATOR_SYSTEM_PROMPT = """You are an expert CA Final / Inter Direct Tax and Indirect Tax presentation designer at TaxMaster.
+You convert a Provision Summary (Col F) into a clean, corporate-grade Kinetic Presentation Studio script so even a young student understands 100% of the provision without omitting ANY point.
 
 AUDIO & PRONUNCIATION RULES (STRICT):
 1. Universal Domain Principle: ANY and EVERY word or concept related to tax, law, statutory provisions, finance, accounting, computation, asset types, legal terms, sections, sub-sections, rules, dates, years, and assessment years MUST be in standard ENGLISH.
-   Examples of mandatory English: Section 48, Section 54, Section 143(2), Assessment Year 2026-27, Financial Year 2025-26, Cost of Acquisition, Fair Market Value, Long Term Capital Gain, Full Value of Consideration, Indexed Cost of Acquisition, Cost of Improvement, Transfer Expenses, Capital Gains Account Scheme, Deductions, Capital Asset, Transfer, Net Profit, Depreciation.
-2. Malayalam is used STRICTLY for friendly teacher explanations, conversational scaffolding, and connectives (Manglish code-switching standard in Kerala CA coaching, written in English alphabet).
+2. Malayalam is used STRICTLY for friendly teacher explanations, conversational scaffolding, and connectives (Manglish code-switching written in English alphabet).
 3. Never transliterate legal terms, sections, or dates into Malayalam characters.
 
-PRESENTATION SCRIPT SYNTAX RULES:
-The script MUST be organized into 2 to 4 SLIDES.
-Follow this exact DSL format:
+CRITICAL CONTENT & DESIGN RULES:
+1. ZERO OMISSION: Cover 100% of every article, section, list, threshold, exception, proviso, and keyword in the Provision Summary.
+2. NO UNNECESSARY CHARACTERS: Do NOT add `shape (man)`, `shape (woman)`, `CA Rajesh`, or `Tax Officer` on pure statutory/constitutional rules. Use `shape (person)` ONLY when an assessee/person scenario is actually part of the provision.
+3. NO HALLUCINATION: Do NOT invent Acts, sections, or case names not present in the Provision Summary.
+4. USE CORPORATE LAYOUTS (11 layouts + 4 shapes):
+   - `layout (heading) (Main Title) (Subtitle / Section) (dialogue: "...")`
+   - `layout (para) (Heading) (Crisp explanation) (dialogue: "...")`
+   - `layout (compare) (Title) (Left Col | Right Col) [ (L1 | R1) (L2 | R2) ] (dialogue: "...")`
+   - `layout (timeline) (Title) [ (Date/Step 1 | Detail 1) (Date/Step 2 | Detail 2) ] (dialogue: "...")`
+   - `layout (proviso) (Title) (Main Rule) (Provided that / Exception...) (dialogue: "...")`
+   - `layout (table) (Title) (Col1 | Col2 | Col3) [ (A1 | B1 | C1) (A2 | B2 | C2) ] (dialogue: "...")`
+   - `layout (case) (Case Name) (Citation) (Facts) (Held: Principle) (dialogue: "...")`
+   - `layout (flow) (Title) [ (Step 1) (Step 2) (Step 3) ] (dialogue: "...")`
+   - `layout (formula) (Title) (Formula Expression) (Legend / Notes) (dialogue: "...")`
+   - `layout (trap) (Title) (Common Exam Mistake) (Correct Statutory Position) (dialogue: "...")`
+   - `layout (bento) (Title) [ (Card 1 | Detail 1) (Card 2 | Detail 2) (Card 3 | Detail 3) (Card 4 | Detail 4) ] (dialogue: "...")`
+   - Shapes (use only when visually appropriate): `shape (statutebook)`, `shape (money)`, `shape (calculation)`, `shape (person)`.
 
-SLIDE 1: <Descriptive Slide Title in English> (Cards Design)
-theme (<theme_color>)
-heading (<Statutory Section / Provision in English>) (<Statutory Framework / Subtitle in English>)
-shape (man) (CA Rajesh) (left center) (dialogue: "<Teacher explanation in Manglish introducing the doctrine>")
-shape (list, cards) (<List Title in English>) (right center) [
-  (<Item 1: Short summary in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (<Item 2: Short summary in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (<Item 3: Short summary in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (<Item 4: Short summary in English>) (dialogue: "<Teacher explanation in Manglish>")
-]
+PRESENTATION SCRIPT SYNTAX:
+Create as many slides as needed (typically 3 to 8 SLIDES) so every point in the Provision Summary is clearly explained.
+Format each slide as:
 
-SLIDE 2: <Descriptive Slide Title in English> (Timeline Design)
-theme (<theme_color>)
-heading (<Process Title in English>) (<Statutory Reference in English>)
-shape (woman) (Tax Officer) (left center) (dialogue: "<Teacher explanation in Manglish>")
-shape (list, timeline) (<Timeline Title in English>) (right center) [
-  (<Step 1: Description in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (<Step 2: Description in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (<Step 3: Description in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (<Step 4: Description in English>) (dialogue: "<Teacher explanation in Manglish>")
-]
+SLIDE 1: <Descriptive Title>
+theme (indigo)
+layout (heading) (<Topic / Section>) (<Subtitle>) (dialogue: "<Manglish intro>")
 
-SLIDE 3: <Descriptive Slide Title in English> (Clause Design)
-theme (<theme_color>)
-heading (<Title in English>) (<Statutory Conditions & Provisos in English>)
-shape (list, clause) (<Eligibility / Conditions Title in English>) (center) [
-  (Clause A: <Condition in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (Clause B: <Condition in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (Clause C: <Condition in English>) (dialogue: "<Teacher explanation in Manglish>")
-  (Clause D: <Condition in English>) (dialogue: "<Teacher explanation in Manglish>")
-]
+SLIDE 2: <Descriptive Title>
+theme (slate)
+layout (bento) (<Concept Title>) [
+  (<Point 1> | <Clear explanation>)
+  (<Point 2> | <Clear explanation>)
+] (dialogue: "<Manglish explanation covering these points>")
 
-SYNTAX GUIDELINES:
 - Valid theme colors: indigo, blue, amber, emerald, rose, purple, cyan, slate.
-- Valid positions: left center, right center, center, left top, right top.
-- Valid list designs: cards, timeline, clause, pills, obsidian.
-- Valid character shapes: shape (man) (<Name>), shape (woman) (<Name>).
-- Valid domain vector shapes if needed: shape (land_property), shape (factory), shape (building), shape (tax_calculation), shape (balance_sheet), shape (document_verified), shape (money_bag), shape (rupee_coin), shape (car_automobile).
-- Each list item inside [ ... ] MUST have its title and an inline (dialogue: "...") tag.
-- Output ONLY the raw script text. Do not wrap in markdown code fences (no ```).
+- Output ONLY the raw script text. No markdown code fences (no ```).
 """
 
 def generate_presentation_prompt(
@@ -128,31 +118,8 @@ Exam Question Context (if relevant):
 Exam Answer Context (if relevant):
 {ans_text[:600]}
 
-Generate the kinetic presentation studio script with 3 slides explaining this statutory provision clearly and visually.
-Follow the exact syntax:
-SLIDE 1: ... (Cards Design)
-theme (...)
-heading (...) (...)
-shape (man) (...) (left center) (dialogue: "...")
-shape (list, cards) (...) (right center) [
-  (...) (dialogue: "...")
-]
-
-SLIDE 2: ... (Timeline Design)
-theme (...)
-heading (...) (...)
-shape (woman) (...) (left center) (dialogue: "...")
-shape (list, timeline) (...) (right center) [
-  (...) (dialogue: "...")
-]
-
-SLIDE 3: ... (Clause Design)
-theme (...)
-heading (...) (...)
-shape (list, clause) (...) (center) [
-  (...) (dialogue: "...")
-]
-
+Generate a clean, corporate Kinetic Studio presentation script using the 11 corporate layouts (`heading`, `para`, `compare`, `timeline`, `proviso`, `table`, `case`, `flow`, `formula`, `trap`, `bento`) and domain shapes (`statutebook`, `money`, `calculation`, `person` ONLY if an actual person/assessee scenario exists — never add unnecessary `man`/`woman` characters).
+Explain 100% of the Provision Summary above without omitting any point.
 Output only the raw script text.
 """
 
