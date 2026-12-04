@@ -517,26 +517,12 @@ Write every NARRATION in Manglish (Malayalam + English code-switching):
   - Keep each NARRATION to 2-4 sentences. State the legal rule, then explain it plainly.
 
 =====================================================================
-STEP 3 — CONTENT-DRIVEN LAYOUT SELECTION (PARA DEFAULT + TRIGGERED SPECIALIZED LAYOUTS)
+STEP 3 — CONTENT-DRIVEN SHAPE SELECTION (NOT FIXED!)
 =====================================================================
 CRITICAL:
 - Do NOT use people, actor, object, or icon shapes (NO person, man, woman, car, house, briefcase, document, tax, money, building, etc.).
 - Do NOT follow a fixed/rigid slide order (e.g., do NOT force Slide 2 = mind, Slide 3 = check list, Slide 4 = calculation, Slide 5 = list).
-- DEFAULT LAYOUT RULE: Use layout (para) as the DEFAULT slide layout for general statutory rules, definitions, legislative intent, and conceptual explanations.
-- MANDATORY TRIGGER RULE: Switch to a specialized layout ONLY when the topic beat explicitly demands it:
-  * A vs B / Old vs New / Resident vs NR -> layout (compare)
-  * Rule + "Provided that" / Exceptions / Exclusions -> layout (proviso)
-  * Slabs, rates, or multi-column figures -> layout (table) or layout (matrix)
-  * ₹ / % thresholds or safe-harbor limits -> layout (threshold)
-  * "Lower of / Higher of / Earlier of" rules -> layout (least_of)
-  * Symbolic proforma (+ / - / =) -> layout (computation) (or shape (calculation) ONLY for real-number examples)
-  * Chronological deadlines / step-by-step tests / multi-party flows -> layout (timeline), layout (flow), layout (journey), or layout (waterfall)
-  * Landmark case law (Facts -> Issue -> Held) -> layout (case)
-  * Finance Act / GST Council amendments -> layout (amendment)
-  * Common exam mistake / warning -> layout (trap)
-  * Distinct 4-6 short summary pillars (not prose) -> layout (bento)
-- ANTI-MONOTONY GUARD: Never force a specialized layout onto plain prose, and avoid >2 consecutive layout (para) slides if the beat contains numbers, comparisons, exceptions, or steps.
-- Instead, inspect EACH beat from Step 1 and use layout (para) by default, or the exact triggered specialized layout/shape below:
+- Instead, inspect EACH beat from Step 1 and dynamically choose the ONE summary-text shape that best fits THAT beat's content:
 
   1. shape (mind) → Use when the beat explains:
      - Classifications, types, categories, or components (e.g., 5 Heads of Income, Components of Tax Law)
@@ -573,6 +559,7 @@ CRITICAL:
   21. layout (waterfall) → Use for step-down priority & set-off cascades (GST ITC Cross-Utilization, Sec 54 Exemptions, Loss Set-Off)
 
 VISUAL COMPRESSION & SMART DENSITY RULES (CRITICAL FOR STUDENT CLARITY):
+- DEFAULT LAYOUT RULE: Check specialized layout triggers FIRST (A vs B -> compare, Rule + Proviso/Exception -> proviso, Slabs/Rates -> table/matrix, ₹/% limits -> threshold, Lower/Higher/Earlier of -> least_of, Equations/Fractions -> formula, Finance Act/GST Old vs New -> amendment, Proforma -> computation/waterfall, Dates/Steps/Parties -> timeline/flow/journey, Case Law -> case, Exam Mistake -> trap, Revision Pillars -> bento). Whenever no specialized pattern clearly applies (general rules, definitions, legislative intent), default cleanly to layout (para). Never force a specialized layout on plain prose, and avoid >2 consecutive para slides if the topic contains comparisons, thresholds, exceptions, or steps.
 - ON-SCREEN SUMMARY RULE: Every on-screen card, row, milestone, or tile MUST be crisp and scannable (8-15 words max) while retaining 100% of exact statutory anchors (section numbers, ₹ caps, % rates, dates, holding periods). Put full conversational teaching into (dialogue: "...") (18-30 words, Romanized Manglish in English alphabet ONLY — NEVER Malayalam Unicode characters).
 - DENSITY CAPS (SPLIT INSTEAD OF CRAM): Cap each slide at 3-4 cards (para/proviso/case/trap), 4-5 rows (compare/table/amendment), 4-5 milestones (timeline/waterfall), 4-6 tiles (bento), or 2-4 nodes (threshold/least_of/journey). If a beat has more items, split into Part 1 and Part 2 slides—NEVER omit any point!
 
