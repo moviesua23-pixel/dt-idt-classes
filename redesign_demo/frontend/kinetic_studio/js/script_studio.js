@@ -1744,7 +1744,8 @@
 
     if (activeCompare && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      const clean = (rawClean.length === 1 && rawClean[0].includes("|")) ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean) : rawClean;
       if (clean.length >= 2) {
         if (clean.length >= 3) {
           return { isDeclaration: false, row: { basis: clean[0], left: clean[1], right: clean.slice(2).join(" "), dialogue } };
@@ -1783,7 +1784,8 @@
 
     if (activeTimeline && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      const clean = (rawClean.length === 1 && rawClean[0].includes("|")) ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean) : rawClean;
       if (clean.length >= 2) {
         return { isDeclaration: false, milestone: { dateLabel: clean[0], text: clean.slice(1).join(" "), dialogue } };
       } else if (clean.length === 1) {
@@ -1832,7 +1834,8 @@
 
     if (activeProviso && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      const clean = (rawClean.length === 1 && rawClean[0].includes("|")) ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean) : rawClean;
       if (clean.length === 0) return null;
 
       let kind = "rule";
@@ -1892,9 +1895,16 @@
 
     if (activeTable && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
-      if (clean.length >= 1) {
-        return { isDeclaration: false, row: { cells: clean, dialogue } };
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      let cells = (rawClean.length === 1 && rawClean[0].includes("|"))
+        ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean)
+        : rawClean;
+      const colCount = (activeTable.columns && activeTable.columns.length) || 2;
+      if (cells.length > colCount && colCount === 2) {
+        cells = [cells[0] + " — " + cells[1], cells.slice(2).join(" — ")];
+      }
+      if (cells.length >= 1) {
+        return { isDeclaration: false, row: { cells, dialogue } };
       }
     }
     return null;
@@ -1940,7 +1950,8 @@
 
     if (activeCase && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      const clean = (rawClean.length === 1 && rawClean[0].includes("|")) ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean) : rawClean;
       if (clean.length === 0) return null;
 
       let stage = "facts";
@@ -2001,7 +2012,8 @@
 
     if (activeFlow && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      const clean = (rawClean.length === 1 && rawClean[0].includes("|")) ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean) : rawClean;
       if (clean.length === 0) return null;
 
       let kind = "step";
@@ -2060,7 +2072,8 @@
 
     if (activeFormula && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      const clean = (rawClean.length === 1 && rawClean[0].includes("|")) ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean) : rawClean;
       if (clean.length >= 2) {
         return { isDeclaration: false, item: { label: clean[0], text: clean.slice(1).join(" "), dialogue } };
       } else if (clean.length === 1) {
@@ -2111,7 +2124,8 @@
 
     if (activeTrap && !lower.startsWith("shape ") && !lower.startsWith("shape(") && !lower.startsWith("layout ") && !lower.startsWith("layout(")) {
       const raw = (tokens && tokens.length > 0) ? tokens : extractBalancedParentheses(line);
-      const { dialogue, clean } = extractDialogueAndCleanTokens(raw);
+      const { dialogue, clean: rawClean } = extractDialogueAndCleanTokens(raw);
+      const clean = (rawClean.length === 1 && rawClean[0].includes("|")) ? rawClean[0].split("|").map(s => s.trim()).filter(Boolean) : rawClean;
       if (clean.length === 0) return null;
 
       let kind = "trap";
