@@ -1,0 +1,30 @@
+SLIDE 1:
+NARRATION: Section 2 sub-section 52-il Income-tax Act-il 'India' nn define cheythirikkunnadh enganeyaanennu detailed-ayi nokkam.
+layout (heading) (Definition of 'India' — Section 2(52))
+
+
+
+SLIDE 2:
+layout (para) (Land Mass & Maritime Limits — Section 2(52)) (dialogue: "Section 2 sub-section 52 prakaram India-yil first 3 primary components enthellamanennu nokkam.")
+(Article 1 Territory) (Territory of India as specified under Article 1 of Constitution) (dialogue: "First point, Constitution of India-yude Article 1-il parayunna complete land territory India-yude part aanu.")
+(Territorial Waters & Seabed) (Territorial waters of India, seabed, and underlying subsoil) (dialogue: "Second point, Indian territorial waters, athinte seabed, and subsoil ellam Income-tax Act-il India-yude definition-il varum.")
+(Continental Shelf) (Continental shelf extending beyond territorial waters under Indian law) (dialogue: "Third point, territorial waters-nu purathullu continental shelf-um section 2 sub-section 52 scope-il include cheythittundu.")
+
+
+
+SLIDE 3:
+layout (para) (Economic Zones & Airspace — Section 2(52)) (dialogue: "Ini Section 2 sub-section 52-ile remaining 3 elements detailed-ayi parayam.")
+(Exclusive Economic Zone) (Exclusive Economic Zone (EEZ) of India as per maritime law) (dialogue: "Fourth element, India-yude Exclusive Economic Zone, allenkil EEZ, section 2 sub-section 52 definition-il Include aakum.")
+(Other Maritime Zones) (Any other maritime zone specified under Maritime Zones Act, 1976) (dialogue: "Fifth element, Maritime Zones Act, 1976-il mention cheythittulla all other maritime zones-um India aanu.")
+(Airspace Sovereignty) (Air space above Indian territory and its territorial waters) (dialogue: "Sixth element, Indian land territory and territorial waters-nu mukalilulla complete air space-um India-yude definition-il varum.")
+
+
+
+SLIDE 4:
+layout (bento) (Scope of India At-a-Glance — Section 2(52)) (dialogue: "Section 2 sub-section 52-ile 6 core elements Quick Revision grid-il summary aayi ormmavekkam.")
+(Art. 1 Constitution) (Land territory of India under Article 1) (dialogue: "Article 1 Constitutional territory of India complete-ayi cover aakum.")
+(Territorial Waters) (Waters, seabed, and subsoil up to maritime limit) (dialogue: "Territorial waters, seabed, and underlying subsoil clear-ayi include cheythittundu.")
+(Continental Shelf) (Continental shelf as per statutory maritime limits) (dialogue: "Continental shelf section 2 sub-section 52-il clearly specified aanu.")
+(EEZ) (Exclusive Economic Zone under Indian maritime laws) (dialogue: "Exclusive Economic Zone allenkil EEZ definition-il varum.")
+(Maritime Act 1976) (Other maritime zones under Maritime Zones Act, 1976) (dialogue: "Maritime Zones Act, 1976 under-ilulla maritime zones fully covered aanu.")
+(Air Space) (Air space above land territory and territorial waters) (dialogue: "Land territory and territorial waters-nu mukalilulla air space complete-ayi section 2 sub-section 52-il varum.")
